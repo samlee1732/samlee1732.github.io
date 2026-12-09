@@ -375,6 +375,7 @@ a { color: inherit; }
 .aic-result-evidence .paper-figure { width: fit-content; max-width: 100%; margin: .65em 0; padding: 12px; }
 .aic-result-evidence .paper-figure > a { display: block; }
 .aic-result-evidence .paper-figure img { width: auto; max-width: 100%; }
+.aic-result-evidence .aic-finalist-post img { max-height: none; }
 .aic-result-evidence figcaption { margin-top: .4em; color: var(--muted); font-size: .8em; }
 .aic-submission-figures { display: flex; flex-wrap: wrap; align-items: start; gap: 0 16px; }
 

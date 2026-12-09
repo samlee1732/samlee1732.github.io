@@ -499,7 +499,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if slug in {'teaching', f'teaching/{CAR_RACE_SLUG}'}:
         styles_version = '20261209-competition-cover-frame'
     elif slug == f'news/{AIC_RESULTS_SLUG}':
-        styles_version = '20261209-aic-result-evidence'
+        styles_version = '20261209-aic-finalist-post'
     header = site_header(homepage, prefix, section + '/')
     back_path, back_label = back or (('teaching/', 'Teaching') if is_course else ('', 'Homepage'))
     source = source or slug
