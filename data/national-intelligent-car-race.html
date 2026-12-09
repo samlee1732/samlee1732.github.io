@@ -1,59 +1,82 @@
-      <section id="national-intelligent-car-race" class="news competition-guide" aria-labelledby="national-intelligent-car-race-heading" tabindex="-1">
-        <h1 id="national-intelligent-car-race-heading">National University Students Intelligent Car Race</h1>
-        <div lang="zh-CN">
-          <p>第 22 届（2027 年）备赛资料，更新于 <time datetime="2026-11-24">2026 年 11 月 24 日</time>。当前规则为编辑版，三个组别均为 3 人组队，本科与专科分别排名。车模、主控和器材选型以正式细则为准。<a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171017946">比赛总规则</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171038777">答疑总入口</a></p>
+      <section id="national-intelligent-car-race" class="news competition-guide" aria-labelledby="liyue-longmen" lang="zh-CN" tabindex="-1">
+        <h1 id="liyue-longmen">鲤跃龙门专项备赛</h1>
+        <p>第二十二届全国大学生智能汽车竞赛（2027 年） · 规则与资料核对于 <time datetime="2026-12-08">2026 年 12 月 8 日</time></p>
 
-          <h2 id="preparation-overview">赛题难度与起步任务</h2>
-          <p>难度以三人队从原型做到稳定完赛为基准，满分 5 分。</p>
-          <table aria-labelledby="preparation-overview">
-            <thead>
-              <tr><th scope="col">赛题</th><th scope="col">难度</th><th scope="col">起步验证</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row"><a href="#qujing-tongyou">曲径通幽</a></th><td>3.5 / 5</td><td>低速稳定跑一圈，再加断口，验证能重新进入赛道。</td></tr>
-              <tr><th scope="row"><a href="#chuanzhen-yinxian">穿针引线</a></th><td>4 / 5</td><td>从不同方向稳定穿过单门，再练多门切换和过障碍。</td></tr>
-              <tr><th scope="row"><a href="#liyue-longmen">鲤跃龙门</a></th><td>5 / 5</td><td>先跑稳平地，再练起跳和落地恢复，最后接入单门导航。</td></tr>
-            </tbody>
-          </table>
-          <p>有 PVC 赛道和视觉基础时可优先考虑曲径通幽。有缩微车和电磁采集基础时可优先考虑穿针引线。鲤跃龙门适合已有轮腿样机和调试经验的队伍。</p>
+        <figure class="paper-figure">
+          <img src="../../assets/teaching/dragon-gate-leap.webp" alt="双轮轮腿机器人腾空跃过室外赛道上的低矮挡板" width="1200" height="600" decoding="async">
+          <figcaption class="publication-media-caption">轮腿机器人越障示意图</figcaption>
+        </figure>
 
-          <section id="qujing-tongyou" aria-labelledby="qujing-heading" tabindex="-1">
-            <h2 id="qujing-heading">曲径通幽</h2>
-            <p>当前总表采用三轮车模和 Infineon TRAVEO。车模从车库进入 PVC 赛道，完成一圈后驶离，再重新入场跑第二圈。技术难点在于断路后的导航恢复，以及进出赛道与八字环岛、十字路口的状态切换。</p>
-            <ul>
-              <li><strong>规则与答疑。</strong> 彩色摄像头可用，电磁门目前为可选辅助导航。车模、CYT 平台和比赛用门体安排仍待细则确认。<a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171079634">任务页</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171081120">专项答疑</a></li>
-              <li><strong>主控开发。</strong> 先练定时器、PWM、ADC 和摄像头采集，例程需与实际芯片匹配。<a href="https://documentation.infineon.com/traveo/docs/sqb1678868258368">TRAVEO 官方例程</a> · <a href="https://gitee.com/seekfree/CYT4BB7_Library">逐飞 CYT4BB7 开源库</a></li>
-              <li><strong>往届整车与代码。</strong> 第 21 届「走马观碑」提供三轮布局、外设接入和可编辑 PCB。源码基于龙芯平台，移植时按本届主控适配。<a href="https://oshwhub.com/lukestery/project_udnldgrw">往届整车方案</a> · <a href="https://gitee.com/wuwusama/SmartCar_99Pai_OpenSource">代码与 PCB 工程</a></li>
-            </ul>
-          </section>
+        <p>首版样机采用 Infineon AURIX 主控、双轮轮腿底盘、普通 GPS、正交电磁线圈和符合本届要求的 IMU。先验证平地平衡、单门跳跃和落地恢复，再联调多门搜索。机构定型前，优先测量跳跃各阶段的整车外廓与过门净空。</p>
 
-          <section id="chuanzhen-yinxian" aria-labelledby="chuanzhen-heading" tabindex="-1">
-            <h2 id="chuanzhen-heading">穿针引线</h2>
-            <p>当前方案为 STC 自制缩微车，地面投影小于 15 × 15 cm。车模按交变电磁场信号随机穿门，场地包含坡道、圆柱障碍和颠簸路面。重点是在小车空间内布置电源、电机与传感器，并在车速和车身姿态变化时保持定向稳定。</p>
-            <ul>
-              <li><strong>规则与答疑。</strong> 总表列出电磁线圈、光电管和 ToF。专项答疑说明赛道不保留传统地面电磁引导线，训练可自制门，比赛使用组委会布置的门。<a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171078834">任务细则</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171080730">专项答疑</a></li>
-              <li><strong>结构与电控。</strong> 参考轻量化车模的底盘布置和结构文件，以及 STC 工程的原理图、封装与基础例程。<a href="https://gitee.com/seekfree/Lightweight_Car_Chassis">逐飞缩微车模</a> · <a href="https://gitee.com/seekfree/STC32G144K246_100Pin_Library">STC32G 开源库</a></li>
-              <li><strong>定向与调试。</strong> 往届挑战赛资料含正交线圈布置、角度与信号强度输出和串口解析，可参考设计单门对准及多门切换。<a href="https://www.eet-china.com/mp/a505803.html">电磁门定向感应模块与示例</a></li>
-            </ul>
-          </section>
+        <nav aria-label="备赛页面导航">
+          <ul>
+            <li><a href="#race-requirements">比赛要求</a> · <a href="#prototype-design">样机与硬件</a> · <a href="#navigation-and-control">导航与控制</a></li>
+            <li><a href="#six-week-plan">六周训练</a> · <a href="#team-deliverables">三人分工</a> · <a href="#race-resources">规则与技术资料</a></li>
+          </ul>
+        </nav>
 
-          <section id="liyue-longmen" aria-labelledby="liyue-heading" tabindex="-1">
-            <h2 id="liyue-heading">鲤跃龙门</h2>
-            <p>当前总表采用 Infineon AURIX 和自制轮腿车。车模在室外对准电磁门，跳过门中的 5 cm 挡板，落地后恢复平衡。机构强度、执行器响应和跳跃时序需要联调。</p>
-            <ul>
-              <li><strong>规则与答疑。</strong> 当前答疑给出的导航方式为电磁感应与 GPS，并说明允许的电机范围会包括部分无刷系列。主控、电机和舵机的具体型号以正式细则为准。<a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171080539">任务细则</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171081915">专项答疑</a></li>
-              <li><strong>结构与主控。</strong> 逐飞六无刷轮腿项目提供可编辑的 SolidWorks 文件和材料清单。AURIX 原厂例程覆盖定时器、PWM 和 ADC。<a href="https://gitee.com/seekfree/six_brushless_Wheel_Legged_Chassis">轮腿 CAD 与材料清单</a> · <a href="https://github.com/Infineon/AURIX_code_examples">AURIX 官方例程</a></li>
-              <li><strong>平衡与跳跃。</strong> 往届车队公开了 IMU 姿态估计、多环 PID、跳跃状态机和落地缓冲，可先从平衡回路和动作时序入手。<a href="https://github.com/boatchanting/Wheel-legged-autocar">第 21 届轮腿车队源码</a> · <a href="https://www.eet-china.com/mp/a525433.html">国赛车队调试经验</a></li>
-            </ul>
-          </section>
+        <section id="race-requirements" aria-labelledby="race-requirements-heading">
+          <h2 id="race-requirements-heading">比赛要求</h2>
+          <p>比赛采用室外场地，每队最多 3 人，本科组与专科组分别排名。车模为自制双轮轮腿机器人，整车主控采用 Infineon AURIX。</p>
+          <ul>
+            <li><strong>搜索与跳跃。</strong> 赛前按规则记录候选门的位置。车模使用普通 GPS 巡查，在近场检测到有效电磁信号后对准工作门并跳跃通过。通过后由场地系统切换下一扇工作门，车辆继续搜索。</li>
+            <li><strong>计时与罚时。</strong> 从车模驶出发车区开始计时，到最后一个信标关闭为止。工作门可以双向通过。误穿未开启的门或碰倒门，每次罚 30 秒。</li>
+            <li><strong>导航限制。</strong> 允许普通 GPS、电磁线圈、相机、光电管、ToF 和合规 IMU。任务细则禁用 RTK 导航，组别答疑禁用室外 LiDAR。</li>
+            <li><strong>定型前核查。</strong> 室外门体尺寸、布置和净空仍需按组委会更新确认。电机、舵机、电调和传感器以本届专项细则、答疑及硬件限定配件为准。</li>
+          </ul>
+        </section>
 
-          <section aria-labelledby="shared-resources-heading">
-            <h2 id="shared-resources-heading">共用资料</h2>
-            <ul>
-              <li><strong>电磁门训练场地。</strong> 资料包括门体尺寸、线圈、接口和发射驱动，150 kHz 为文中的参考发射频率。新版门体模型库的开放进度见穿针引线专项答疑。<a href="https://www.eet-china.com/mp/a540577.html">第 22 届电磁门技术规格</a></li>
-              <li><strong>往届技术报告。</strong> 可查第 21 届「走马观碑」「飞檐走壁」和「轮腿穿越」，分别参考三轮视觉车、缩微电控和轮腿整车调试。<a href="https://www.eet-china.com/mp/a524048.html">技术报告下载索引</a></li>
-              <li><strong>PCB 教学样例。</strong> 可用嘉立创 EDA 工程和两套打样包了解主控、电源与双路 H 桥的集成。<a href="../pcb-design/motor-drive-control-board/#reference-designs">电机驱动与主控一体板小实践</a></li>
-            </ul>
-          </section>
-        </div>
+        <section id="prototype-design" aria-labelledby="prototype-design-heading">
+          <h2 id="prototype-design-heading">样机与硬件</h2>
+          <p>首版优先采用左右对称的舵机连杆轮腿，将电池和主控布置在车体中心附近，预留轮距调整和可换安装孔。验证机械零位、左右同步、行程限位及峰值电流后，再决定是否采用无刷腿关节。往届样车可用于验证控制算法和采集动作数据。</p>
+          <ul>
+            <li><strong>主控与轮驱。</strong> 从现有 AURIX 开发板验证定时器、PWM、ADC、SPI 和串口，完成双轮测速、编码器方向校验及过流保护。参赛车板与轮驱器件按当届清单复核。</li>
+            <li><strong>姿态与定位。</strong> 选用 ST LSM6DSV16XTR 或 LSM6DSRTR，刚性安装并校准零偏和坐标轴。普通 GPS 提供远程定位，正交电磁线圈提供门的信号强度和方向。可按需使用合规相机或 VL53L8CX 辅助判断起跳距离。</li>
+            <li><strong>电源与台架。</strong> 分配动力与逻辑电源，记录起跳时的电流峰值和主控电压跌落。设置急停和机械限位。用可调门座与软挡块测量直立、预压、伸腿、落地回收的外廓和间隙。</li>
+          </ul>
+        </section>
+
+        <section id="navigation-and-control" aria-labelledby="navigation-and-control-heading">
+          <h2 id="navigation-and-control-heading">导航与控制</h2>
+          <ol>
+            <li><strong>GPS 巡查。</strong> 根据门的位置和掉头成本规划巡查顺序，结合轮速和 IMU 短时估计航向。每次成功过门后，从当前位置重新规划剩余候选点。</li>
+            <li><strong>电磁对门。</strong> 连续多帧方向和强度有效后切换到磁导航，减速并收敛航向偏差。设置切换迟滞，信号丢失时限速或重新搜索。</li>
+            <li><strong>预压与起跳。</strong> 先整定角速度环，再依次加入姿态环和速度环。工作门可信、速度进入标定窗口且姿态稳定时，左右轮腿同步预压和伸展。用侧视视频与 IMU、轮速和执行器时间戳对齐，逐项标定起跳距离与动作时延。</li>
+            <li><strong>落地与续航。</strong> 用加速度、轮速变化和动作时序确认触地，收腿缓冲并恢复姿态闭环，稳定后重新接入速度环。结合位移和信号变化复核通过情况。欠压、过流、跌倒或关键数据超时时停机并保留日志。</li>
+          </ol>
+        </section>
+
+        <section id="six-week-plan" aria-labelledby="six-week-plan-heading">
+          <h2 id="six-week-plan-heading">六周训练与验收</h2>
+          <p>以下次数为队伍训练目标，可随样机迭代调整。每轮保留固件与机构版本、电量、路面、来向、状态时间戳和失败原因。</p>
+          <ul>
+            <li><strong>第 1 周 · 外设和供电。</strong> 建立 AURIX 工程，验证电源、双轮测速、IMU 和 GPS。记录零偏、编码器方向及电机零指令行为。</li>
+            <li><strong>第 2 周 · 平衡与移动。</strong> 完成低速直行、转向和急停，记录至少 10 次从起步到稳定停机的测试。</li>
+            <li><strong>第 3 周 · 低障跳跃。</strong> 从软垫和低挡块开始，逐级提高到约 5 cm 的训练障碍。记录 20 次尝试，目标至少 18 次越障并恢复稳定。</li>
+            <li><strong>第 4 周 · 单门联调。</strong> 覆盖不同来向和横向偏差，记录 20 次尝试，目标至少 18 次有效通过且无碰倒门。加入未激活门测试。</li>
+            <li><strong>第 5 周 · 多门搜索。</strong> 用三扇训练门或可复现的等效布置随机激活，统计搜索用时、误穿次数和成功过门数。</li>
+            <li><strong>第 6 周 · 室外演练。</strong> 在不同路面和电量下跑完整流程，复核车检器件、异常停机和无外部人工输入后，冻结通过测试的硬件及固件版本。</li>
+          </ul>
+        </section>
+
+        <section id="team-deliverables" aria-labelledby="team-deliverables-heading">
+          <h2 id="team-deliverables-heading">三人分工与交付物</h2>
+          <ul>
+            <li><strong>机构与动力。</strong> 提交轮腿 CAD、装配图、配件清单与门框包络检查记录。</li>
+            <li><strong>嵌入式与电路。</strong> 提交原理图、可编译工程、接口说明和电源、急停测试记录。</li>
+            <li><strong>控制与联调。</strong> 提交控制参数、状态机、逐轮日志、失败复现步骤和赛前回归测试记录。</li>
+          </ul>
+        </section>
+
+        <section id="race-resources" aria-labelledby="race-resources-heading">
+          <h2 id="race-resources-heading">规则与技术资料</h2>
+          <ul>
+            <li><strong>组委会文件。</strong> <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171017946">比赛总则</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171080539">鲤跃龙门任务细则</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171081915">组别答疑</a></li>
+            <li><strong>器件与场地。</strong> <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171411637">限定配件</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171408899">电磁门标准</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171435581">ST 芯片支持计划</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171998086">车模形态汇总</a></li>
+            <li><strong>底层开发。</strong> <a href="https://github.com/Infineon/AURIX_code_examples">AURIX 原厂例程</a> · <a href="https://www.st.com/en/embedded-software/stsw-img040.html">VL53L8CX 驱动</a> · <a href="../pcb-design/motor-drive-control-board/#reference-designs">电机驱动与主控一体板教学样例</a></li>
+            <li><strong>车模与训练门。</strong> <a href="https://gitee.com/seekfree/six_brushless_Wheel_Legged_Chassis">逐飞轮腿 CAD</a> · <a href="https://gitee.com/seekfree/Electromagnetic_Door_Project">逐飞电磁门工程</a> · <a href="https://gitee.com/lq-tech/Electromagnetic-Door-Beacon-Navigation">龙邱电磁门工程</a></li>
+            <li><strong>往届经验。</strong> <a href="https://github.com/boatchanting/Wheel-legged-autocar">第 21 届轮腿车队源码</a> · <a href="https://www.eet-china.com/mp/a525433.html">国赛车队调试经验</a>。可参考姿态估计、串级控制和落地缓冲，外设驱动按本届 AURIX 平台适配。</li>
+          </ul>
+        </section>
       </section>

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/publications.json'
 NAV_SCRIPT_VERSION = '20261124-smartcar-guide'
 CAR_RACE_SLUG = 'national-intelligent-car-race'
-CAR_RACE_TITLE = 'National University Students Intelligent Car Race'
+CAR_RACE_TITLE = 'Dragon Gate Leap · 鲤跃龙门专项备赛'
 PCB_COURSE_ROUTE = 'teaching/pcb-design'
 PCB_PRACTICES = {
     'led-indicator-board': (
@@ -795,7 +795,7 @@ def main():
     car_race_folder.mkdir(exist_ok=True)
     (car_race_folder / 'index.html').write_text(content_page(
         homepage, car_race_content, f'teaching/{CAR_RACE_SLUG}', CAR_RACE_TITLE,
-        'Difficulty, preparation tasks, and reference resources for three events in the 22nd intelligent car race.',
+        'Rules, a wheel-legged robot design, and a six-week preparation plan for Dragon Gate Leap in the 22nd intelligent car race.',
         source=CAR_RACE_SLUG, back=(f'teaching/#{CAR_RACE_SLUG}', 'Teaching')))
     teaching_content += '\n' + car_race_content
     for course_id, (title, _) in COURSES.items():
