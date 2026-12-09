@@ -10,6 +10,8 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/publications.json'
 NAV_SCRIPT_VERSION = '20261124-smartcar-guide'
+AIC_RESULTS_SLUG = 'ai-for-industry-challenge-results'
+AIC_RESULTS_TITLE = 'AI for Industry Challenge Results'
 CAR_RACE_SLUG = 'national-intelligent-car-race'
 CAR_RACE_TITLE = 'Dragon Gate Leap · 鲤跃龙门专项备赛'
 PCB_COURSE_ROUTE = 'teaching/pcb-design'
@@ -47,7 +49,7 @@ class SearchTextParser(HTMLParser):
     VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
                  'link', 'meta', 'param', 'source', 'track', 'wbr'}
     SECTION_IDS = {'contact', 'research-interests', 'news', 'competitions', 'team', 'teaching',
-                   CAR_RACE_SLUG} | COURSES.keys() | PCB_PRACTICES.keys()
+                   AIC_RESULTS_SLUG, CAR_RACE_SLUG} | COURSES.keys() | PCB_PRACTICES.keys()
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -176,6 +178,7 @@ def search_index(papers, reviews, patents, projects, homepage, news_content, com
          '比赛 竞赛 学生 团队 指导教师 成果 图片 数控机床装调与技术改造 吴雨清 宗德宁 邝伟源 魏胜 李森 全国大学生智能汽车竞赛'),
         (CAR_RACE_SLUG, CAR_RACE_TITLE, 'Teaching', '全国大学生智能汽车竞赛 智能车 备赛 赛题'),
         ('news', 'News · 最新动态', 'News', '新闻 动态 消息'),
+        (AIC_RESULTS_SLUG, AIC_RESULTS_TITLE, 'News', 'AIC 资格赛 决赛 排名 成绩'),
         ('team', 'Team · 团队', 'Team', '团队 成员 实验室 合作者 合作 collaborators affiliation'),
         ('teaching', 'Teaching', 'Teaching', '教学 课程 授课 责任教师'),
     ) + tuple(
@@ -202,6 +205,8 @@ def search_index(papers, reviews, patents, projects, homepage, news_content, com
             url = 'teaching/' + block + '/'
         elif block in PCB_PRACTICES:
             url = f'{PCB_COURSE_ROUTE}/{block}/'
+        elif block == AIC_RESULTS_SLUG:
+            url = f'news/{block}/'
         elif block == 'competitions':
             url = 'teaching/#competitions'
         else:
@@ -484,7 +489,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     prefix = '../' * (slug.count('/') + 1)
     is_course = slug.startswith('teaching/')
     is_publications = slug == 'publications'
-    section = 'teaching' if is_course else slug
+    section = slug.split('/', 1)[0]
     compact = section in {'publications', 'team', 'teaching', 'news'}
     styles_version = {
         'news': '20261124-news-images',
@@ -778,6 +783,14 @@ def main():
     news_folder = ROOT / 'news'
     news_folder.mkdir(exist_ok=True)
     (news_folder / 'index.html').write_text(news_page(homepage, news_content))
+    aic_results_content = (ROOT / 'data' / f'{AIC_RESULTS_SLUG}.html').read_text()
+    aic_results_folder = news_folder / AIC_RESULTS_SLUG
+    aic_results_folder.mkdir(exist_ok=True)
+    (aic_results_folder / 'index.html').write_text(content_page(
+        homepage, aic_results_content, f'news/{AIC_RESULTS_SLUG}', AIC_RESULTS_TITLE,
+        'The qualification, Phase 1, and final results for asMagicForce in Intrinsic’s 2026 AI for Industry Challenge.',
+        source=AIC_RESULTS_SLUG, back=('news/#aic-qualification-2026', 'News')))
+    news_content += '\n' + aic_results_content
     competitions_content = (ROOT / 'data/competitions.html').read_text()
     competitions_folder = ROOT / 'competitions'
     competitions_folder.mkdir(exist_ok=True)
