@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" class="compact-page">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="轮腿机器人电机选型教学笔记，含关节扭矩交互演示、轮速计算和电机规格对比。">
+    <meta name="theme-color" content="#92316f">
+    <title>Motor Selection · 电机选型 | SenseDex Lab</title>
+    <link rel="icon" href="../../../assets/sensedex-mark-small.png" type="image/png">
+    <link rel="apple-touch-icon" href="../../../assets/sensedex-mark-small.png">
+    <link rel="stylesheet" href="../../../assets/styles.css?v=20261124-smartcar-guide">
+    <link rel="stylesheet" href="../../../assets/motor-selection.css">
+    <script src="../../../assets/motor-selection.js" defer></script>
+    <script src="../../../assets/main.js?v=20261124-smartcar-guide" defer></script>
+    <script src="../../../assets/visits.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../../../" aria-label="SenseDex Lab homepage">
+          <span class="brand-heading">
+            <img class="brand-mark" src="../../../assets/sensedex-mark-small.png" alt="" width="192" height="192">
+            <span class="brand-name">SenseDex Lab</span>
+          </span>
+          <span class="brand-subtitle">Sensing and Dexterous Manipulation Laboratory</span>
+          <span class="brand-subtitle-zh" lang="zh-CN">感知与灵巧操作实验室</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
+          <a class="nav-link" href="../../../">Homepage</a>
+          <a class="nav-link" href="../../../publications/">Publication</a>
+          <a class="nav-link" href="../../../team/">Team</a>
+          <a class="nav-link is-current" href="../../../teaching/" aria-current="page">Teaching</a>
+          <a class="nav-link" href="../../../news/">News</a>
+        </nav>
+        <div class="site-search">
+          <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search-panel" aria-label="Open search">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><defs><linearGradient id="search-gradient" x1="0" x2="1"><stop offset="0" stop-color="#d41465"/><stop offset="1" stop-color="#1756a5"/></linearGradient></defs><circle cx="13.5" cy="13.5" r="9.5"/><path d="m21 21 7 7"/></svg>
+          </button>
+          <div id="site-search-panel" class="search-panel" hidden>
+            <form class="search-form" role="search">
+              <label class="visually-hidden" for="site-search-input">Search this website / 搜索本站</label>
+              <input id="site-search-input" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false" maxlength="200" aria-describedby="search-status">
+              <button class="search-submit" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+            </form>
+            <p id="search-status" class="search-status" role="status" aria-live="polite" hidden></p>
+            <ol class="search-results" aria-label="Search results" hidden></ol>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="container main-content news-page">
+      <a class="paper-back" href="../../../teaching/automatic-control/#motor-selection-lesson">← 自动控制原理</a>
+      <!-- Page content is maintained in data/motor-selection.html. -->
+      <article class="news course-page motor-selection" lang="zh-CN" aria-labelledby="motor-selection-title">
+        <section id="motor-selection" aria-labelledby="motor-selection-title" tabindex="-1">
+          <h1 id="motor-selection-title">电机选型</h1>
+          <p>以双轮轮腿机器人为例，从整车重量、腿部姿态和目标车速，算出关节与行进轮需要的扭矩和转速，再结合电机手册选型。</p>
+
+          <nav class="motor-section-nav" aria-label="本页目录">
+            <a href="#torque-demo">扭矩演示</a>
+            <a href="#joint-sizing">腿关节</a>
+            <a href="#wheel-sizing">行进轮</a>
+            <a href="#motor-validation">台架验证</a>
+          </nav>
+
+          <section id="torque-demo" class="torque-demo" data-torque-demo aria-labelledby="torque-demo-heading">
+            <h2 id="torque-demo-heading">腿部姿态怎样改变关节扭矩？</h2>
+            <p>拖动滑块，或播放姿态变化。两条腿平均承重，单侧用一根等效连杆表示。</p>
+            <div class="torque-demo-layout">
+              <figure class="torque-visual">
+                <canvas data-torque-canvas width="480" height="320" role="img" aria-label="等效单腿受力图。力从轮地接触点竖直向上，关节中心到力作用线的水平距离是力臂。">有效力臂为连杆长度乘以姿态角的正弦，姿态角从竖直方向量起。</canvas>
+                <figcaption>θ 从竖直方向量起。力臂是关节中心到地面支撑力作用线的水平距离。</figcaption>
+              </figure>
+              <div class="torque-controls">
+                <label class="torque-slider">
+                  <span class="torque-label"><span>整车质量</span><span><span data-value="mass">6.0</span> kg</span></span>
+                  <input type="range" data-input="mass" min="1" max="10" step="0.1" value="6" aria-label="整车质量，千克">
+                </label>
+                <label class="torque-slider">
+                  <span class="torque-label"><span>等效连杆长度</span><span><span data-value="length">20</span> cm</span></span>
+                  <input type="range" data-input="length" min="8" max="30" step="1" value="20" aria-label="等效连杆长度，厘米">
+                </label>
+                <label class="torque-slider">
+                  <span class="torque-label"><span>腿相对竖直的角度</span><span><span data-value="angle">30</span>°</span></span>
+                  <input type="range" data-input="angle" min="0" max="70" step="1" value="30" aria-label="腿相对竖直的角度，度">
+                </label>
+                <dl class="torque-results">
+                  <div><dt>单腿支撑力</dt><dd><span data-result="force">29.43</span> N</dd></div>
+                  <div><dt>有效力臂</dt><dd><span data-result="arm">10.0</span> cm</dd></div>
+                  <div><dt>静态关节扭矩</dt><dd><span data-result="torque">2.94</span> N·m</dd></div>
+                </dl>
+                <div class="torque-actions">
+                  <button type="button" data-action="play">播放姿态变化</button>
+                  <button type="button" data-action="reset">恢复默认</button>
+                </div>
+                <p class="torque-announcement" data-torque-announcement aria-live="polite"></p>
+              </div>
+            </div>
+            <noscript><p>启用 JavaScript 后可操作演示。下文保留了默认参数的计算过程。</p></noscript>
+          </section>
+
+          <section id="joint-sizing" aria-labelledby="joint-sizing-heading">
+            <h2 id="joint-sizing-heading">腿关节从扭矩和动作时间算起</h2>
+            <p><strong>静态支撑。</strong> 6 kg 整车由两腿平均承重时，单腿约承受 29.43 N。取 20 cm 等效连杆和 30° 姿态，有效力臂为 10 cm，关节静态扭矩为 2.94 N·m。</p>
+            <p class="motor-formula"><var>F</var> = <var>mg</var>/2，<var>d</var> = <var>L</var> sin <var>θ</var>，<var>τ</var> = <var>Fd</var></p>
+            <p><strong>五连杆和起跳。</strong> 从 CAD 取各姿态下驱动关节到轮端的有效雅可比矩阵 <var>J</var>，用 <var>τ</var> = <var>J</var><sup>T</sup><var>F</var> 将轮端力映射到驱动关节。沿预压、伸腿和落地的轨迹检查载荷分配、关节速度和力矩，并考虑加速惯量与落地冲击。上面的静态模型只用于支撑力矩估算。</p>
+            <p><strong>动作速度。</strong> 0.25 s 转过 90°，平均输出转速为 60 rpm。若由静止出发、到位时停下，并用对称的三角速度曲线，峰值为 120 rpm。选型时要核对实际轨迹中同时出现的扭矩和转速。</p>
+
+            <h3>读关节电机的额定值</h3>
+            <p>下表按达妙样本的规格整理。扭矩和转速都以减速器输出端计，减速比已体现在这些参数中。额定扭矩对应厂商指定的连续工况，峰值扭矩要再核对持续时间、相电流和散热条件。</p>
+            <div class="motor-table-wrap" role="region" aria-label="达妙关节电机型号比较" tabindex="0">
+              <table class="motor-table">
+                <caption>关节电机示例 · 默认 24 V 型号</caption>
+                <thead>
+                  <tr><th scope="col">型号</th><th scope="col">额定扭矩<br>(N·m)</th><th scope="col">峰值扭矩<br>(N·m)</th><th scope="col">额定转速<br>(rpm)</th><th scope="col">减速比</th><th scope="col">质量<br>(g)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">DM-J3507-2EC</th><td>0.8</td><td>3</td><td>150</td><td>7∶1</td><td>约 150</td></tr>
+                  <tr><th scope="row">DM-J4310-2EC V1.2</th><td>3.5</td><td>12.5</td><td>120</td><td>10∶1</td><td>约 325</td></tr>
+                  <tr><th scope="row">DM-J6006-2EC</th><td>4</td><td>11</td><td>150</td><td>6∶1</td><td>约 335</td></tr>
+                  <tr><th scope="row">DM-J4340-2EC V1.1</th><td>12</td><td>40</td><td>36</td><td>40∶1</td><td>约 362</td></tr>
+                  <tr><th scope="row">DM-J8006-2EC V1.1</th><td>8</td><td>20</td><td>120</td><td>6∶1</td><td>约 559</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>在 2.94 N·m 的静态算例中，J4310 V1.2 已用到约 84% 的额定扭矩。J6006 的额定转速更高，可一起比较带载伸腿时间。若四个关节从 J4310 换为 J8006，仅关节电机就增重约 0.94 kg，需要把增重计回整车负载。</p>
+          </section>
+
+          <section id="wheel-sizing" aria-labelledby="wheel-sizing-heading">
+            <h2 id="wheel-sizing-heading">行进轮按带载车速选</h2>
+            <p>车轮直径为 <var>D</var>、目标车速为 <var>v</var>，轮端转速 <var>n</var> = 60<var>v</var>/(π<var>D</var>)。直径 120 mm、车速 1.5 m/s 时，轮端约需 239 rpm。扭矩的初算可把加速、坡度及滚阻所需的总牵引力乘以轮半径，再按左右轮分配，另外校核平衡纠偏和制动。</p>
+            <ul>
+              <li><strong>DM-H6215。</strong> 厂商 V2 手册给出的额定点为 1 N·m、120 rpm，320 rpm 为空载最大转速。120 mm 轮在额定转速下约为 0.75 m/s。若需在 1.5 m/s 时持续牵引，应核对 239 rpm 对应的可用扭矩。</li>
+              <li><strong>DM-H3510。</strong> V2.1 手册给出的额定点为 0.10 N·m、500 rpm，空载最大 1700 rpm。采购或复现实验时记录型号和手册版本，避免把旧图册与新版电机的参数混用。</li>
+            </ul>
+          </section>
+
+          <section id="motor-validation" aria-labelledby="motor-validation-heading">
+            <h2 id="motor-validation-heading">批量采购前完成一次单轴验证</h2>
+            <ol>
+              <li><strong>列出工作点。</strong> 记录最重工况下的关节角度、扭矩和速度，区分持续支撑和短时起跳。把电机、齿轮、支架和电池质量计入整车。</li>
+              <li><strong>核对驱动与电源。</strong> 确认母线电压、相电流限值和反馈接口。J3507 与 J4310 自带驱动，可用 CAN 测试关节响应。若实验目标是开发 FOC，选裸无刷电机、匹配的转子角度传感器和外置驱动。</li>
+              <li><strong>逐步加载。</strong> 固定电机和机构，从低速空载开始，逐步增加负载。记录同一工况下的扭矩、动作时间、母线跌落和重复动作后的温升。</li>
+            </ol>
+            <p><strong>比赛应用。</strong> 第 22 届“鲤跃龙门”还要按专项细则核对限定配件和自制驱动电路。博思配件表列明 BDS3620 行进无刷电机与 BDS300 舵机适用于该组，可作为首版轮驱和腿部连杆的起点。达妙型号可作为课堂实验候选，采购比赛用电机前需核实准用料号。 <a href="../../national-intelligent-car-race/">鲤跃龙门专项备赛</a></p>
+          </section>
+
+          <section aria-labelledby="motor-references-heading">
+            <h2 id="motor-references-heading">参考资料</h2>
+            <ul>
+              <li><a href="https://www.dmbot.cn/index.php?c=category&amp;id=22">达妙关节电机产品目录</a> · <a href="https://wiki.aifitlab.com/damiao-docs/dm-j4310-2ec-v12-motor-instruction-manual">J4310 V1.2 使用手册</a></li>
+              <li><a href="https://gitee.com/kit-miao/DM-H6215/blob/master/%E8%AF%B4%E6%98%8E%E4%B9%A6/DM-H6215%E8%BD%AE%E6%AF%82%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8BV2.pdf">H6215 V2 手册</a> · <a href="https://gitee.com/kit-miao/DM-H3510/blob/master/%E8%AF%B4%E6%98%8E%E4%B9%A6/DM-H3510%20%E8%BD%AE%E6%AF%82%E7%94%B5%E6%9C%BA%E8%AF%B4%E6%98%8E%E4%B9%A6%20V2.1%202026-09-17.pdf">H3510 V2.1 手册</a></li>
+              <li><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/">Modern Robotics · 雅可比转置与静力学</a></li>
+              <li><a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171411637?sharerId=171411637&amp;sharerefer=PC&amp;sharesource=zhuoqingjoking97298&amp;sharetype=blogdetail">第 22 届竞赛车模限定配件</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171997757?sharerId=171997757&amp;sharerefer=PC&amp;sharesource=zhuoqingjoking97298&amp;sharetype=blogdetail">博思车模配件表</a></li>
+            </ul>
+          </section>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>

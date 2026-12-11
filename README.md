@@ -40,6 +40,7 @@ Open [http://127.0.0.1:8080](http://127.0.0.1:8080). Use the local server so tha
 | `data/teaching.html` | Teaching overview |
 | `data/robotics-applications.html` | Robotics and Applications course |
 | `data/automatic-control.html` | Automatic Control course |
+| `data/motor-selection.html` | Automatic Control lesson on motor selection and joint torque |
 | `data/robot-vision.html` | Robot Vision course |
 | `data/machine-learning.html` | Machine Learning course |
 | `data/mechanical-design.html` | Mechanical Design course |

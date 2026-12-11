@@ -14,6 +14,9 @@ AIC_RESULTS_SLUG = 'ai-for-industry-challenge-results'
 AIC_RESULTS_TITLE = 'AI for Industry Challenge Results'
 CAR_RACE_SLUG = 'national-intelligent-car-race'
 CAR_RACE_TITLE = 'Dragon Gate Leap · 鲤跃龙门专项备赛'
+MOTOR_SELECTION_SLUG = 'motor-selection'
+MOTOR_SELECTION_ROUTE = f'teaching/automatic-control/{MOTOR_SELECTION_SLUG}'
+MOTOR_SELECTION_TITLE = 'Motor Selection · 电机选型'
 PCB_COURSE_ROUTE = 'teaching/pcb-design'
 PCB_PRACTICES = {
     'led-indicator-board': (
@@ -49,7 +52,7 @@ class SearchTextParser(HTMLParser):
     VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
                  'link', 'meta', 'param', 'source', 'track', 'wbr'}
     SECTION_IDS = {'contact', 'research-interests', 'news', 'competitions', 'team', 'teaching',
-                   AIC_RESULTS_SLUG, CAR_RACE_SLUG} | COURSES.keys() | PCB_PRACTICES.keys()
+                   AIC_RESULTS_SLUG, CAR_RACE_SLUG, MOTOR_SELECTION_SLUG} | COURSES.keys() | PCB_PRACTICES.keys()
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -177,6 +180,7 @@ def search_index(papers, reviews, patents, projects, homepage, news_content, com
         ('competitions', 'Student Competitions · 指导学生竞赛', 'Teaching',
          '比赛 竞赛 学生 团队 指导教师 成果 图片 数控机床装调与技术改造 吴雨清 宗德宁 邝伟源 魏胜 李森 全国大学生智能汽车竞赛'),
         (CAR_RACE_SLUG, CAR_RACE_TITLE, 'Teaching', '全国大学生智能汽车竞赛 智能车 备赛 赛题'),
+        (MOTOR_SELECTION_SLUG, MOTOR_SELECTION_TITLE, 'Teaching', '自动控制 电机 关节 轮毂 扭矩 转速 轮腿机器人'),
         ('news', 'News · 最新动态', 'News', '新闻 动态 消息'),
         (AIC_RESULTS_SLUG, AIC_RESULTS_TITLE, 'News', 'AIC 资格赛 决赛 排名 成绩'),
         ('team', 'Team · 团队', 'Team', '团队 成员 实验室 合作者 合作 collaborators affiliation'),
@@ -203,6 +207,8 @@ def search_index(papers, reviews, patents, projects, homepage, news_content, com
                 description = ' · '.join(emails) + ' · ' + text
         if block in COURSES or block == CAR_RACE_SLUG:
             url = 'teaching/' + block + '/'
+        elif block == MOTOR_SELECTION_SLUG:
+            url = f'{MOTOR_SELECTION_ROUTE}/'
         elif block in PCB_PRACTICES:
             url = f'{PCB_COURSE_ROUTE}/{block}/'
         elif block == AIC_RESULTS_SLUG:
@@ -507,6 +513,10 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     html_class = ' class="compact-page"' if compact else ''
     course_styles = (f'\n    <link rel="stylesheet" href="{prefix}assets/course-syllabus.css?v=20261124-robotics-lecture-resources">'
                      if source == 'robotics-applications' else '')
+    lesson_assets = ''
+    if source == MOTOR_SELECTION_SLUG:
+        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css">'
+                         f'\n    <script src="{prefix}assets/motor-selection.js" defer></script>')
     return f'''<!doctype html>
 <html lang="en"{html_class}>
   <head>
@@ -517,7 +527,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     <title>{esc(title)} | SenseDex Lab</title>
     <link rel="icon" href="{prefix}assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="{prefix}assets/sensedex-mark-small.png">
-    <link rel="stylesheet" href="{prefix}assets/styles.css?v={styles_version}">{course_styles}
+    <link rel="stylesheet" href="{prefix}assets/styles.css?v={styles_version}">{course_styles}{lesson_assets}
     <script src="{prefix}assets/main.js?v={NAV_SCRIPT_VERSION}" defer></script>
     <script src="{prefix}assets/visits.js" defer></script>
   </head>
@@ -821,12 +831,21 @@ def main():
         course_folder.mkdir(exist_ok=True)
         summary = {
             'robotics-applications': 'Course introduction, instructor information, teaching schedule, and robot platform resources.',
+            'automatic-control': 'A motor selection lesson and an interactive wheel-legged robot torque example.',
             'pcb-design': 'PCB mini labs on STM32 sensor acquisition, integrated motor drive and control, and USB expansion for Raspberry Pi.',
         }.get(course_id, 'Course details and materials will be added.')
         description = f'{title} at Shenzhen Polytechnic University. {summary}'
         (course_folder / 'index.html').write_text(content_page(homepage, course_content,
             'teaching/' + course_id, title, description, source=course_id))
         teaching_content += '\n' + course_content
+    motor_selection_content = (ROOT / 'data' / f'{MOTOR_SELECTION_SLUG}.html').read_text()
+    motor_selection_folder = ROOT / MOTOR_SELECTION_ROUTE
+    motor_selection_folder.mkdir(parents=True, exist_ok=True)
+    (motor_selection_folder / 'index.html').write_text(content_page(
+        homepage, motor_selection_content, MOTOR_SELECTION_ROUTE, MOTOR_SELECTION_TITLE,
+        '轮腿机器人电机选型教学笔记，含关节扭矩交互演示、轮速计算和电机规格对比。',
+        source=MOTOR_SELECTION_SLUG, back=('teaching/automatic-control/#motor-selection-lesson', '自动控制原理')))
+    teaching_content += '\n' + motor_selection_content
     for lab_id, (title, description, course_anchor) in PCB_PRACTICES.items():
         source = f'pcb-{lab_id}'
         lab_content = (ROOT / 'data' / (source + '.html')).read_text()

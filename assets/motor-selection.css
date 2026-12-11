@@ -1,0 +1,142 @@
+.motor-selection {
+  --motor-title: #302636;
+  --motor-muted: #62566a;
+  --motor-border: #e9dce7;
+  --motor-surface: #faf6f9;
+  max-width: 1060px;
+  line-height: 1.7;
+}
+
+.motor-selection h1 {
+  margin: 0 0 12px;
+  color: var(--motor-title);
+  font-size: clamp(29px, 3.1vw, 43px);
+  line-height: 1.22;
+}
+
+.motor-selection h2,
+.motor-selection h3 {
+  color: var(--motor-title);
+  line-height: 1.35;
+}
+
+.motor-selection h2 { margin: 0 0 .55em; font-size: clamp(21px, 2.1vw, 28px); }
+.motor-selection h3 { margin: 1.25em 0 .45em; font-size: 1.12em; }
+.motor-selection p { color: var(--motor-muted); }
+.motor-selection p + p { margin-top: .72em; }
+.motor-selection li + li { margin-top: .4em; }
+.motor-selection a { color: var(--accent); }
+.motor-selection > section > section { margin-top: clamp(30px, 5vw, 60px); }
+
+.motor-section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 18px;
+  font-size: .92em;
+}
+
+.motor-section-nav a {
+  padding: 5px 11px;
+  border: 1px solid var(--motor-border);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.motor-section-nav a:hover { background: var(--motor-surface); text-decoration: underline; }
+
+.motor-selection p.motor-formula {
+  padding: .6em 1em;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--motor-surface);
+  color: var(--motor-title);
+}
+
+.motor-table-wrap { overflow-x: auto; margin: 12px 0; }
+.motor-table { width: 100%; min-width: 560px; border-collapse: collapse; }
+.motor-table caption { padding: 0 0 6px; color: var(--motor-muted); text-align: start; font-size: .86em; }
+.motor-table th, .motor-table td { padding: .62em .65em; border-bottom: 1px solid var(--motor-border); text-align: start; }
+.motor-table thead { background: var(--motor-surface); }
+.motor-table th[scope="row"] { white-space: nowrap; }
+.motor-table td { font-variant-numeric: tabular-nums; }
+
+.torque-demo {
+  padding: clamp(14px, 2.5vw, 28px);
+  border: 1px solid var(--motor-border);
+  border-radius: 14px;
+  background: var(--motor-surface);
+}
+
+.torque-demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 22px);
+  margin-top: 18px;
+}
+
+.torque-visual,
+.torque-controls {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--motor-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.torque-visual { align-self: start; overflow: hidden; }
+.torque-visual canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.torque-visual figcaption {
+  padding: 9px 13px;
+  border-top: 1px solid var(--motor-border);
+  color: var(--motor-muted);
+  font-size: .81em;
+  line-height: 1.45;
+}
+
+.torque-controls { display: grid; align-content: center; gap: 9px; padding: clamp(10px, 1.7vw, 19px); }
+.torque-slider { display: grid; gap: 1px; min-width: 0; }
+.torque-label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: .91em; }
+.torque-label > :last-child { flex-shrink: 0; color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.torque-slider input { width: 100%; height: 27px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.torque-slider input:focus-visible { outline-offset: 1px; }
+
+.torque-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 3px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.torque-results > div { padding: 6px; border-radius: 6px; background: var(--motor-surface); text-align: center; }
+.torque-results dt { font-size: .75em; color: var(--motor-muted); }
+.torque-results dd { margin: 2px 0 0; color: var(--motor-title); font-size: .9em; font-weight: 700; white-space: nowrap; }
+.torque-results > div:last-child { background: #f2e2ee; }
+.torque-results > div:last-child dd { color: #7f235b; }
+
+.torque-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+.torque-actions button {
+  min-height: 44px;
+  padding: 6px 11px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .86em;
+  font-weight: 700;
+}
+
+.torque-actions button:hover { background: #772454; }
+.torque-actions [data-action="reset"] { border-color: var(--motor-border); background: #fff; color: var(--motor-title); }
+.torque-actions [data-action="reset"]:hover { background: var(--motor-surface); }
+.torque-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 840px) {
+  .torque-demo-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 420px) {
+  .torque-controls { padding-inline: 8px; }
+  .torque-results { gap: 4px; }
+  .torque-results > div { padding-inline: 2px; }
+}
