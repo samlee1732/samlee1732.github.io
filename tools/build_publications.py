@@ -611,7 +611,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if slug == READING_ROUTE:
         styles_version = '20261211-reading-images'
     elif slug == 'teaching':
-        styles_version = '20261211-reading-teaching'
+        styles_version = '20261211-reading-section'
     elif slug == f'teaching/{CAR_RACE_SLUG}':
         styles_version = '20261209-competition-cover-frame'
     elif slug == f'news/{AIC_RESULTS_SLUG}':
@@ -993,10 +993,11 @@ def main():
     teaching_content = (ROOT / 'data/teaching.html').read_text()
     teaching_folder = ROOT / 'teaching'
     teaching_folder.mkdir(exist_ok=True)
-    reading_link = ('      <p id="reading-resources" class="teaching-reading" data-contents-label="Reading">'
-                    '<a href="./reading/">Reading</a></p>')
+    reading_section = '''      <section id="reading-resources" class="news teaching-reading" aria-labelledby="reading-resources-heading">
+        <h2 id="reading-resources-heading"><a href="./reading/">Reading</a></h2>
+      </section>'''
     (teaching_folder / 'index.html').write_text(content_page(
-        homepage, '\n'.join((teaching_content, competitions_content, reading_link)), 'teaching', 'Teaching',
+        homepage, '\n'.join((teaching_content, competitions_content, reading_section)), 'teaching', 'Teaching',
         'Courses and student competition mentorship at Shenzhen Polytechnic University.'))
     reading_folder = ROOT / READING_ROUTE
     reading_folder.mkdir(exist_ok=True)
