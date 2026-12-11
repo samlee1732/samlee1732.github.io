@@ -590,12 +590,20 @@ def reading_overview():
 
 
 def reading_detail():
-    return '''      <section class="publications reading-detail-page" aria-labelledby="reading-note-title">
-        <h1 id="reading-note-title">Reading Note</h1>
-        <p id="reading-status" class="reading-empty" role="status" hidden></p>
-        <article id="reading-detail" hidden></article>
-        <noscript><p>Enable JavaScript to view the reading note.</p></noscript>
-      </section>'''
+    return '''      <div class="reading-detail-layout">
+        <nav id="reading-outline" class="page-contents" aria-label="导读目录" lang="zh-CN" hidden>
+          <details>
+            <summary>导读目录</summary>
+            <ul id="reading-outline-list" role="list"></ul>
+          </details>
+        </nav>
+        <section class="publications reading-detail-page" aria-labelledby="reading-note-title">
+          <h1 id="reading-note-title">Reading Note</h1>
+          <p id="reading-status" class="reading-empty" role="status" hidden></p>
+          <article id="reading-detail" hidden></article>
+          <noscript><p>Enable JavaScript to view the reading note.</p></noscript>
+        </section>
+      </div>'''
 
 
 def site_header(homepage, prefix, current):
@@ -619,7 +627,9 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         'team': '20261126-team-photo-backgrounds',
         'teaching': '20261124-smartcar-guide',
     }.get(section, '20261124-compact-pages-2' if compact else '20261114-teaching-competitions')
-    if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
+    if slug == READING_DETAIL_ROUTE:
+        styles_version = '20261211-reading-outline'
+    elif slug == READING_ROUTE:
         styles_version = '20261211-reading-details'
     elif slug == 'teaching':
         styles_version = '20261211-teaching-reading-light-gray'
@@ -637,7 +647,10 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     course_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/course-syllabus.css?v=20261124-robotics-lecture-resources">'
                      if source == 'robotics-applications' else '')
     contents_class = ''
-    if source in CONTENTS_SOURCES:
+    if slug == READING_DETAIL_ROUTE:
+        contents_class = ' reading-detail-main'
+        course_assets += f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
+    elif source in CONTENTS_SOURCES:
         contents_class = ' contents-page'
         title_in_chinese = source in {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG} or slug.startswith(f'{PCB_COURSE_ROUTE}/')
         content = with_page_contents(content, '目录' if title_in_chinese else 'On this page')
@@ -651,7 +664,9 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if source == CONTROL_LECTURE_TEMPLATE:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/lecture-notes.css">'
                          f'\n    <script type="module" src="{prefix}assets/lecture-notes.mjs?v={LECTURE_NOTES_VERSION}"></script>')
-    if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
+    if slug == READING_DETAIL_ROUTE:
+        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-reading-outline"></script>'
+    elif slug == READING_ROUTE:
         lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-reading-categories"></script>'
     return f'''<!doctype html>
 <html lang="en"{html_class}>

@@ -207,22 +207,87 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     status.textContent = shown.length > 0 ? '' : 'No reading notes yet.';
   }
 
+  function readingHeading(text) {
+    const markdown = text.match(/^(#{1,3})[ \t]+(\S.*)$/u);
+    if (markdown) return { level: markdown[1].length + 1, title: markdown[2] };
+
+    // Infer only short numbered labels with an ending colon, not numbered prose.
+    const numbered = text.match(/^(\d+(?:\.\d+){0,2})(?:[.．、][ \t]*|[ \t]+)[^。；：:？！!?]{1,64}[：:]$/u);
+    return numbered ? { level: numbered[1].split('.').length + 1, title: text } : null;
+  }
+
   function readingNote(note, images) {
     const content = textElement('div', '', 'reading-note');
     const placed = new Set();
+    const sections = [];
+    const lines = [];
     const imagesByCode = new Map(images.map(image => [image.path.split('/').at(-1).slice(0, 16), image]));
     const segments = note.split(inlineImagePattern);
+
+    function appendParagraph() {
+      if (!lines.length) return;
+      content.append(textElement('p', lines.join('\n').trim()));
+      lines.length = 0;
+    }
+
     for (let index = 0; index < segments.length; index += 2) {
-      for (const paragraph of segments[index].split(/\r?\n[\t ]*\r?\n/)) {
-        if (paragraph.trim()) content.append(textElement('p', paragraph.trim()));
+      for (const line of segments[index].split(/\r?\n/)) {
+        const text = line.trim();
+        const section = readingHeading(text);
+        if (section) {
+          appendParagraph();
+          const heading = textElement(`h${section.level}`, section.title);
+          heading.id = `reading-section-${sections.length + 1}`;
+          heading.tabIndex = -1;
+          content.append(heading);
+          sections.push({ ...section, id: heading.id });
+        } else if (text) {
+          lines.push(line);
+        } else {
+          appendParagraph();
+        }
       }
+      appendParagraph();
       const image = imagesByCode.get(segments[index + 1]);
       if (image) {
         content.append(readingFigure(image));
         placed.add(image.path);
       }
     }
-    return { content, placed };
+    return { content, placed, sections };
+  }
+
+  function renderReadingOutline(sections) {
+    const outline = document.querySelector('#reading-outline');
+    if (!outline || !sections.length) return;
+
+    const outlineList = outline.querySelector('#reading-outline-list');
+    const details = outline.querySelector('details');
+    const ancestors = [];
+    for (const { id, level, title } of sections) {
+      while (ancestors.length && ancestors.at(-1).level >= level) ancestors.pop();
+      const parent = ancestors.at(-1);
+      if (parent && !parent.children) {
+        parent.children = document.createElement('ul');
+        parent.item.append(parent.children);
+      }
+
+      const item = document.createElement('li');
+      const link = textElement('a', title);
+      link.href = `#${id}`;
+      item.append(link);
+      (parent?.children ?? outlineList).append(item);
+      ancestors.push({ item, level });
+    }
+
+    const desktop = window.matchMedia('(min-width: 961px)');
+    details.open = desktop.matches;
+    details.addEventListener('click', event => {
+      if (!desktop.matches && event.target.closest('a') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        details.open = false;
+      }
+    });
+    outline.hidden = false;
   }
 
   function renderDetail(entries) {
@@ -240,7 +305,7 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     const metadata = readingMetadata(entry, true);
     if (metadata) detail.append(metadata);
     const images = readingImages(entry);
-    const { content, placed } = readingNote(trimmedText(entry.note), images);
+    const { content, placed, sections } = readingNote(trimmedText(entry.note), images);
     const [cover, ...additional] = images;
     if (cover && !placed.has(cover.path)) detail.append(readingFigure(cover));
     if (content.hasChildNodes()) detail.append(content);
@@ -248,6 +313,9 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     if (gallery.length) detail.append(readingGallery(gallery));
     detail.hidden = false;
     status.hidden = true;
+    renderReadingOutline(sections);
+    const section = sections.find(({ id }) => location.hash === `#${id}`);
+    if (section) document.getElementById(section.id).scrollIntoView();
   }
 
   function prepareFilter(entries) {

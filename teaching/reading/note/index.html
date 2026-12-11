@@ -9,8 +9,9 @@
     <title>Reading Note | SenseDex Lab</title>
     <link rel="icon" href="../../../assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="../../../assets/sensedex-mark-small.png">
-    <link rel="stylesheet" href="../../../assets/styles.css?v=20261211-reading-details">
-    <script type="module" src="../../../assets/reading.js?v=20261211-reading-categories"></script>
+    <link rel="stylesheet" href="../../../assets/styles.css?v=20261211-reading-outline">
+    <link rel="stylesheet" href="../../../assets/page-contents.css?v=20261211-shared-contents">
+    <script type="module" src="../../../assets/reading.js?v=20261211-reading-outline"></script>
     <script src="../../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../../assets/visits.js" defer></script>
   </head>
@@ -52,15 +53,23 @@
         </div>
       </div>
     </header>
-    <main id="main-content" class="container main-content news-page">
+    <main id="main-content" class="container main-content news-page reading-detail-main">
       <a class="paper-back" href="../../../teaching/reading/">← Recent Reads</a>
       <!-- Page content is maintained in data/reading.json. -->
-      <section class="publications reading-detail-page" aria-labelledby="reading-note-title">
-        <h1 id="reading-note-title">Reading Note</h1>
-        <p id="reading-status" class="reading-empty" role="status" hidden></p>
-        <article id="reading-detail" hidden></article>
-        <noscript><p>Enable JavaScript to view the reading note.</p></noscript>
-      </section>
+      <div class="reading-detail-layout">
+        <nav id="reading-outline" class="page-contents" aria-label="导读目录" lang="zh-CN" hidden>
+          <details>
+            <summary>导读目录</summary>
+            <ul id="reading-outline-list" role="list"></ul>
+          </details>
+        </nav>
+        <section class="publications reading-detail-page" aria-labelledby="reading-note-title">
+          <h1 id="reading-note-title">Reading Note</h1>
+          <p id="reading-status" class="reading-empty" role="status" hidden></p>
+          <article id="reading-detail" hidden></article>
+          <noscript><p>Enable JavaScript to view the reading note.</p></noscript>
+        </section>
+      </div>
     </main>
   </body>
 </html>
