@@ -107,12 +107,19 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr id="joint-motor-models"><th scope="rowgroup" colspan="7">达妙关节模组</th></tr>
-                  <tr><th scope="row"><a href="https://wiki.aifitlab.com/damiao-docs/dm-j4310-2ec-v12-motor-instruction-manual">DM-J4310-2EC V1.2</a></th><td>额定 3.5<br>峰值 12.5</td><td>额定 120 rpm</td><td>10∶1</td><td>约 325</td><td>24 V 型</td><td>轮腿关节算例</td></tr>
+                  <tr id="brushless-motor-models"><th scope="rowgroup" colspan="7">赛用无刷行进电机</th></tr>
+                  <tr><th scope="row">BDS3620</th><td>—</td><td><math><mrow><msub><mi>K</mi><mi>v</mi></msub><mo>=</mo><mn>500</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">V</mi></mrow></mrow></math></td><td>—</td><td>—</td><td>7.4–12.4 V</td><td>第 22 届“鲤跃龙门”行进轮</td></tr>
+                  <tr><th scope="row">03-364-3</th><td>—</td><td><math><mrow><msub><mi>K</mi><mi>v</mi></msub><mo>=</mo><mn>3450</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">V</mi></mrow></mrow></math></td><td>—</td><td>—</td><td>1–3S 锂电池</td><td>C1/D1/F 车模，三相有感驱动</td></tr>
                 </tbody>
                 <tbody>
-                  <tr id="hub-motor-models"><th scope="rowgroup" colspan="7">达妙轮毂电机</th></tr>
-                  <tr><th scope="row">DM-H6215</th><td>额定 1<br>峰值 2</td><td>额定 120 rpm<br>最高空载 320 rpm</td><td>1∶1</td><td>360</td><td>额定 24 V</td><td>轮端直驱，V2 手册</td></tr>
+                  <tr><th scope="rowgroup" colspan="7">赛用有刷行进电机</th></tr>
+                  <tr><th scope="row">RS-380<br><small>03-364-1</small></th><td>—</td><td>电机轴空载<br>15,000 rpm</td><td>—</td><td>—</td><td>额定 7.2 V</td><td>“曲径通幽”等组，配 H 桥</td></tr>
+                  <tr><th scope="row">RS370 减速电机</th><td>—</td><td>4000 rpm<br><small>车模目录值</small></td><td>4.4∶1</td><td>—</td><td>12 V</td><td>往届 Q 型独轮信标车模</td></tr>
+                </tbody>
+                <tbody>
+                  <tr><th scope="rowgroup" colspan="7">赛用位置舵机</th></tr>
+                  <tr><th scope="row">BDS300</th><td>—</td><td>0.13 s/60°<br><small>7.4 V</small></td><td>—</td><td>60</td><td>7.4 V</td><td>第 22 届“鲤跃龙门”腿部机构</td></tr>
+                  <tr><th scope="row">S-U400</th><td>目录约 0.77<br><small>7.4 V</small></td><td>0.13 s/60°<br><small>7.4 V</small></td><td>—</td><td>—</td><td>6.0–7.4 V</td><td>“曲径通幽”等组车模转向</td></tr>
                 </tbody>
                 <tbody>
                   <tr id="dynamixel-motor-models"><th scope="rowgroup" colspan="7">DYNAMIXEL 总线舵机</th></tr>
@@ -134,19 +141,12 @@
                   </tr>
                 </tbody>
                 <tbody>
-                  <tr id="brushless-motor-models"><th scope="rowgroup" colspan="7">赛用无刷行进电机</th></tr>
-                  <tr><th scope="row">BDS3620</th><td>—</td><td><math><mrow><msub><mi>K</mi><mi>v</mi></msub><mo>=</mo><mn>500</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">V</mi></mrow></mrow></math></td><td>—</td><td>—</td><td>7.4–12.4 V</td><td>第 22 届“鲤跃龙门”行进轮</td></tr>
-                  <tr><th scope="row">03-364-3</th><td>—</td><td><math><mrow><msub><mi>K</mi><mi>v</mi></msub><mo>=</mo><mn>3450</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">V</mi></mrow></mrow></math></td><td>—</td><td>—</td><td>1–3S 锂电池</td><td>C1/D1/F 车模，三相有感驱动</td></tr>
+                  <tr id="joint-motor-models"><th scope="rowgroup" colspan="7">达妙关节模组</th></tr>
+                  <tr><th scope="row"><a href="https://wiki.aifitlab.com/damiao-docs/dm-j4310-2ec-v12-motor-instruction-manual">DM-J4310-2EC V1.2</a></th><td>额定 3.5<br>峰值 12.5</td><td>额定 120 rpm</td><td>10∶1</td><td>约 325</td><td>24 V 型</td><td>轮腿关节算例</td></tr>
                 </tbody>
                 <tbody>
-                  <tr><th scope="rowgroup" colspan="7">赛用有刷行进电机</th></tr>
-                  <tr><th scope="row">RS-380<br><small>03-364-1</small></th><td>—</td><td>电机轴空载<br>15,000 rpm</td><td>—</td><td>—</td><td>额定 7.2 V</td><td>“曲径通幽”等组，配 H 桥</td></tr>
-                  <tr><th scope="row">RS370 减速电机</th><td>—</td><td>4000 rpm<br><small>车模目录值</small></td><td>4.4∶1</td><td>—</td><td>12 V</td><td>往届 Q 型独轮信标车模</td></tr>
-                </tbody>
-                <tbody>
-                  <tr><th scope="rowgroup" colspan="7">赛用位置舵机</th></tr>
-                  <tr><th scope="row">BDS300</th><td>—</td><td>0.13 s/60°<br><small>7.4 V</small></td><td>—</td><td>60</td><td>7.4 V</td><td>第 22 届“鲤跃龙门”腿部机构</td></tr>
-                  <tr><th scope="row">S-U400</th><td>目录约 0.77<br><small>7.4 V</small></td><td>0.13 s/60°<br><small>7.4 V</small></td><td>—</td><td>—</td><td>6.0–7.4 V</td><td>“曲径通幽”等组车模转向</td></tr>
+                  <tr id="hub-motor-models"><th scope="rowgroup" colspan="7">达妙轮毂电机</th></tr>
+                  <tr><th scope="row">DM-H6215</th><td>额定 1<br>峰值 2</td><td>额定 120 rpm<br>最高空载 320 rpm</td><td>1∶1</td><td>360</td><td>额定 24 V</td><td>轮端直驱，V2 手册</td></tr>
                 </tbody>
               </table>
             </div>
