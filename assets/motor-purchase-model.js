@@ -26,11 +26,16 @@ function verticalReach(footX, pivots, thigh, shin) {
   return { lower, upper };
 }
 
-function serialKinematics(x, y, thigh, shin) {
+function serialAngles(x, y, thigh, shin) {
   const kneeCosine = (x * x + y * y - thigh * thigh - shin * shin) / (2 * thigh * shin);
   if (!(Math.abs(kneeCosine) < 1)) throw geometryError();
   const knee = Math.acos(kneeCosine);
   const hip = Math.atan2(y, x) - Math.atan2(shin * Math.sin(knee), thigh + shin * kneeCosine);
+  return { hip, knee };
+}
+
+function serialKinematics(x, y, thigh, shin) {
+  const { hip, knee } = serialAngles(x, y, thigh, shin);
   const shinX = shin * Math.cos(hip + knee);
   const shinY = shin * Math.sin(hip + knee);
 
@@ -98,6 +103,37 @@ function fiveBarKinematics(x, y, spacing, thigh, shin) {
   };
 }
 
+function legGeometry(structure, thigh, shin) {
+  const fiveBar = structure === 'five-bar';
+  const spacing = fiveBar ? 0.30 * thigh : 0;
+  const footX = 0.10 * (thigh + shin);
+  const pivots = fiveBar ? [spacing / 2, -spacing / 2] : [0];
+  const geometricReach = verticalReach(footX, pivots, thigh, shin);
+  if (!(geometricReach.upper - geometricReach.lower > singularityTolerance * (thigh + shin))) throw geometryError();
+  const reach = fiveBar ? fiveBarWorkingReach(footX, geometricReach, spacing, thigh, shin) : geometricReach;
+  const workingSpan = reach.upper - reach.lower;
+  if (!(workingSpan > singularityTolerance * (thigh + shin))) throw geometryError();
+  return { spacing, footX, pivots, start: reach.lower + 0.35 * workingSpan, stroke: 0.45 * workingSpan };
+}
+
+export function representativeLegPose({ thighCm, shinCm, structure }) {
+  if (![thighCm, shinCm].every(value => Number.isFinite(value) && value > 0)) throw geometryError();
+  const thigh = thighCm / 100;
+  const shin = shinCm / 100;
+  const { spacing, footX, pivots, start, stroke } = legGeometry(structure, thigh, shin);
+  const wheel = { x: footX, y: start + stroke / 2 };
+  let knees;
+  if (structure === 'five-bar') {
+    const { front, rear, regular } = fiveBarState(wheel.x, wheel.y, spacing, thigh, shin);
+    if (!regular) throw geometryError();
+    knees = [front, rear].map(branch => ({ x: wheel.x - branch.shinX, y: wheel.y - branch.shinY }));
+  } else {
+    const { hip } = serialAngles(wheel.x, wheel.y, thigh, shin);
+    knees = [{ x: thigh * Math.cos(hip), y: thigh * Math.sin(hip) }];
+  }
+  return { pivots: pivots.map(x => ({ x, y: 0 })), knees, wheel };
+}
+
 export function estimateMotorRequirements({ massKg, thighCm, shinCm, structure, jumpCm, speedMps }) {
   if (![massKg, thighCm, shinCm].every(value => Number.isFinite(value) && value > 0) ||
       ![jumpCm, speedMps].every(value => Number.isFinite(value) && value >= 0)) {
@@ -109,15 +145,7 @@ export function estimateMotorRequirements({ massKg, thighCm, shinCm, structure, 
   const shin = shinCm / 100;
   const jump = jumpCm / 100;
   const fiveBar = structure === 'five-bar';
-  const spacing = fiveBar ? 0.30 * thigh : 0;
-  const footX = 0.10 * (thigh + shin);
-  const geometricReach = verticalReach(footX, fiveBar ? [-spacing / 2, spacing / 2] : [0], thigh, shin);
-  if (!(geometricReach.upper - geometricReach.lower > singularityTolerance * (thigh + shin))) throw geometryError();
-  const reach = fiveBar ? fiveBarWorkingReach(footX, geometricReach, spacing, thigh, shin) : geometricReach;
-  const workingSpan = reach.upper - reach.lower;
-  if (!(workingSpan > singularityTolerance * (thigh + shin))) throw geometryError();
-  const start = reach.lower + 0.35 * workingSpan;
-  const stroke = 0.45 * workingSpan;
+  const { spacing, footX, start, stroke } = legGeometry(structure, thigh, shin);
   const takeoffSpeedMps = Math.sqrt(2 * gravity * jump);
   const weightPerLeg = massKg * gravity / 2;
   const jumpForceN = weightPerLeg * (1 + jump / stroke);

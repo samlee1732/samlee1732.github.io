@@ -18,49 +18,63 @@
             <h2 id="motor-purchase-heading" data-contents-label="采购建议">采购建议</h2>
             <p>填入整机目标和腿部尺寸，按单个关节、单个行进轮的输出端指标初筛电机。</p>
             <form id="motor-purchase-form" class="motor-purchase-form">
-              <div class="purchase-fields">
-                <div class="purchase-field">
-                  <label for="purchase-mass">整机目标重量</label>
-                  <select id="purchase-mass" name="massKg">
-                    <option value="3">3 kg</option>
-                    <option value="5" selected>5 kg</option>
-                    <option value="8">8 kg</option>
-                  </select>
-                </div>
-                <fieldset class="purchase-lengths">
-                  <legend>大腿与小腿长度</legend>
-                  <div class="purchase-length-fields">
+              <div class="purchase-layout">
+                <div>
+                  <div class="purchase-fields">
                     <div class="purchase-field">
-                      <label for="purchase-thigh">大腿 (cm)</label>
-                      <input id="purchase-thigh" name="thighCm" type="number" min="3" max="40" step="any" value="10" inputmode="decimal" required>
+                      <label for="purchase-mass">整机目标重量 (kg)</label>
+                      <input id="purchase-mass" name="massKg" type="number" min="0" step="any" value="5" inputmode="decimal" required>
+                    </div>
+                    <fieldset class="purchase-lengths">
+                      <legend>大腿与小腿长度</legend>
+                      <div class="purchase-length-fields">
+                        <div class="purchase-field">
+                          <label for="purchase-thigh">大腿 (cm)</label>
+                          <input id="purchase-thigh" name="thighCm" type="number" min="3" max="40" step="any" value="10" inputmode="decimal" required>
+                        </div>
+                        <div class="purchase-field">
+                          <label for="purchase-shin">小腿 (cm)</label>
+                          <input id="purchase-shin" name="shinCm" type="number" min="3" max="40" step="any" value="10" inputmode="decimal" required>
+                        </div>
+                      </div>
+                    </fieldset>
+                    <div class="purchase-field">
+                      <label for="purchase-structure">腿部结构</label>
+                      <select id="purchase-structure" name="structure">
+                        <option value="serial" selected>串联</option>
+                        <option value="five-bar">五连杆并联</option>
+                      </select>
                     </div>
                     <div class="purchase-field">
-                      <label for="purchase-shin">小腿 (cm)</label>
-                      <input id="purchase-shin" name="shinCm" type="number" min="3" max="40" step="any" value="10" inputmode="decimal" required>
+                      <label for="purchase-jump">期望跳跃高度 (cm)</label>
+                      <input id="purchase-jump" name="jumpCm" type="number" min="0" step="any" value="10" inputmode="decimal" required>
+                    </div>
+                    <div class="purchase-field">
+                      <label for="purchase-speed">最大行驶速度 (m/s)</label>
+                      <input id="purchase-speed" name="speedMps" type="number" min="0.1" max="10" step="any" value="1.5" inputmode="decimal" required>
                     </div>
                   </div>
-                </fieldset>
-                <div class="purchase-field">
-                  <label for="purchase-structure">腿部结构</label>
-                  <select id="purchase-structure" name="structure">
-                    <option value="serial" selected>串联</option>
-                    <option value="five-bar">五连杆并联</option>
-                  </select>
+                  <button type="submit" class="purchase-submit">计算采购建议</button>
                 </div>
+                <figure class="purchase-diagram">
+                  <canvas id="motor-purchase-diagram" width="400" height="300" role="img" aria-label="串联腿部结构示意图"></canvas>
+                </figure>
+              </div>
+              <div class="purchase-presets">
                 <div class="purchase-field">
-                  <label for="purchase-jump">期望跳跃高度</label>
-                  <select id="purchase-jump" name="jumpCm">
-                    <option value="10" selected>10 cm</option>
-                    <option value="20">20 cm</option>
-                    <option value="30">30 cm</option>
-                  </select>
+                  <label for="purchase-preset-name">方案名称</label>
+                  <input id="purchase-preset-name" data-purchase-preset-name type="text" maxlength="60" placeholder="如 5 kg 轮腿车">
                 </div>
+                <button type="button" class="purchase-save" data-purchase-preset-save>保存方案</button>
                 <div class="purchase-field">
-                  <label for="purchase-speed">最大行驶速度 (m/s)</label>
-                  <input id="purchase-speed" name="speedMps" type="number" min="0.1" max="10" step="any" value="1.5" inputmode="decimal" required>
+                  <label for="purchase-preset-list">已保存方案</label>
+                  <select id="purchase-preset-list" data-purchase-preset-list>
+                    <option value="">选择并载入方案</option>
+                  </select>
                 </div>
               </div>
-              <button type="submit" class="purchase-submit">计算采购建议</button>
+              <p class="purchase-storage-note">方案保存在当前浏览器。</p>
+              <p class="purchase-status" data-purchase-preset-status role="status"></p>
             </form>
             <p id="motor-purchase-status" class="purchase-status" role="status" aria-live="polite"></p>
             <div id="motor-purchase-results" class="purchase-results" hidden></div>

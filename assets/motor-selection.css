@@ -84,6 +84,13 @@
   background: var(--motor-surface);
 }
 
+.purchase-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .56fr);
+  align-items: start;
+  gap: clamp(14px, 2vw, 22px);
+}
+
 .purchase-fields {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -117,19 +124,43 @@
   font-weight: 400;
 }
 
-.purchase-submit {
+.purchase-submit,
+.purchase-save {
   min-height: 44px;
-  margin-top: 14px;
   padding: 6px 12px;
   border: 1px solid var(--accent);
   border-radius: 7px;
-  background: var(--accent);
-  color: #fff;
   font-size: .9em;
   font-weight: 700;
   cursor: pointer;
 }
+.purchase-submit { margin-top: 14px; background: var(--accent); color: #fff; }
 .purchase-submit:hover { background: #772454; }
+.purchase-save { background: #fff; color: var(--accent); }
+.purchase-save:hover { background: #f4eaf2; }
+
+.purchase-diagram {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--motor-border);
+  border-radius: 9px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.purchase-diagram canvas { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; }
+
+.purchase-presets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--motor-border);
+}
+
+.motor-selection .purchase-storage-note { margin-top: .35em; font-size: .8em; }
 .purchase-status:not(:empty) { margin-top: .55em; }
 .purchase-results { margin-top: .8em; }
 .purchase-summary { font-variant-numeric: tabular-nums; }
@@ -217,12 +248,16 @@
 .torque-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 840px) {
+  .purchase-layout { grid-template-columns: minmax(0, 1fr); }
+  .purchase-diagram { width: min(100%, 360px); }
   .torque-demo-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 650px) {
   .purchase-fields { grid-template-columns: minmax(0, 1fr); }
   .purchase-lengths { grid-column: auto; }
+  .purchase-presets { grid-template-columns: minmax(0, 1fr) auto; }
+  .purchase-presets > :last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 420px) {

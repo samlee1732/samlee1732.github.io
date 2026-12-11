@@ -1,4 +1,6 @@
-import { estimateMotorRequirements } from './motor-purchase-model.js?v=20261211-motor-purchase';
+import { renderLegDiagram } from './motor-purchase-diagram.js?v=20261211-leg-diagram';
+import { estimateMotorRequirements } from './motor-purchase-model.js?v=20261211-leg-diagram';
+import { initializeMotorPresets } from './motor-purchase-presets.js?v=20261211-leg-diagram';
 
 const damiaoCatalog = 'https://raw.githubusercontent.com/dmBots/dmBot/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf';
 
@@ -101,11 +103,13 @@ function motorCandidate(name, motors, target, speed) {
 }
 
 function showRequirements(container, { geometry, takeoffSpeedMps, jumpForceN, joints, wheel }) {
-  const pushSeconds = takeoffSpeedMps > 0 ? 2 * geometry.strokeCm / 100 / takeoffSpeedMps : 0;
-  const summary = element('p',
-    `估算推蹬行程 ${decimal.format(geometry.strokeCm)} cm，用时约 ${decimal.format(pushSeconds)} s，离地速度 ${decimal.format(takeoffSpeedMps)} m/s，`
-    + `每条腿推蹬力约 ${decimal.format(jumpForceN)} N。下表每行按单台电机输出端给出初选指标。`,
-    'purchase-summary');
+  let motion = '跳高设为 0 cm，腿部按静态承重估算。';
+  if (takeoffSpeedMps > 0) {
+    const pushSeconds = 2 * geometry.strokeCm / 100 / takeoffSpeedMps;
+    motion = `估算推蹬行程 ${decimal.format(geometry.strokeCm)} cm，用时约 ${decimal.format(pushSeconds)} s，`
+      + `离地速度 ${decimal.format(takeoffSpeedMps)} m/s，每条腿推蹬力约 ${decimal.format(jumpForceN)} N。`;
+  }
+  const summary = element('p', motion + '下表每行按单台电机输出端给出初选指标。', 'purchase-summary');
   const candidates = element('ul', undefined, 'purchase-candidates');
   for (const joint of joints) {
     candidates.append(motorCandidate(joint.name, jointMotors, joint, joint.peakSpeedRpm));
@@ -122,29 +126,46 @@ const form = document.getElementById('motor-purchase-form');
 if (form) {
   const results = document.getElementById('motor-purchase-results');
   const status = document.getElementById('motor-purchase-status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
+  const diagram = document.getElementById('motor-purchase-diagram');
+
+  function parameters() {
     const values = new FormData(form);
     const number = name => Number(values.get(name));
+    return {
+      massKg: number('massKg'),
+      thighCm: number('thighCm'),
+      shinCm: number('shinCm'),
+      structure: values.get('structure'),
+      jumpCm: number('jumpCm'),
+      speedMps: number('speedMps'),
+    };
+  }
+
+  function calculate() {
+    if (!form.reportValidity()) return;
     try {
-      const estimation = estimateMotorRequirements({
-        massKg: number('massKg'),
-        thighCm: number('thighCm'),
-        shinCm: number('shinCm'),
-        structure: values.get('structure'),
-        jumpCm: number('jumpCm'),
-        speedMps: number('speedMps'),
-      });
-      showRequirements(results, estimation);
+      showRequirements(results, estimateMotorRequirements(parameters()));
       status.textContent = '采购建议已更新。';
     } catch (error) {
       results.hidden = true;
       status.textContent = error.message;
     }
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    calculate();
   });
-  form.addEventListener('input', () => {
-    if (results.hidden) return;
+  form.addEventListener('input', event => {
+    const { name } = event.target;
+    if (['structure', 'thighCm', 'shinCm'].includes(name)) renderLegDiagram(diagram, parameters());
+    if (!name || results.hidden) return;
     results.hidden = true;
     status.textContent = '参数已修改，请重新计算。';
   });
+  initializeMotorPresets(form, () => {
+    renderLegDiagram(diagram, parameters());
+    calculate();
+  });
+  renderLegDiagram(diagram, parameters());
 }
