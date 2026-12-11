@@ -609,7 +609,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         'teaching': '20261124-smartcar-guide',
     }.get(section, '20261124-compact-pages-2' if compact else '20261114-teaching-competitions')
     if slug == READING_ROUTE:
-        styles_version = '20261211-reading-gallery'
+        styles_version = '20261211-reading-preview-layout'
     elif slug == 'teaching':
         styles_version = '20261211-teaching-alignment'
     elif slug == f'teaching/{CAR_RACE_SLUG}':
@@ -640,7 +640,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/lecture-notes.css">'
                          f'\n    <script type="module" src="{prefix}assets/lecture-notes.mjs?v={LECTURE_NOTES_VERSION}"></script>')
     if slug == READING_ROUTE:
-        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-reading-gallery"></script>'
+        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-reading-preview-layout"></script>'
     return f'''<!doctype html>
 <html lang="en"{html_class}>
   <head>

@@ -27,25 +27,33 @@ import { READING_CATEGORIES } from './reading-categories.js';
     return typeof image?.path === 'string' && /^assets\/reading\/[a-f0-9]{64}\.webp$/.test(image.path);
   }
 
-  function readingFigure(image) {
+  function readingFigure(image, content) {
     const figure = textElement('figure', '', 'reading-figure');
     const photo = document.createElement('img');
-    photo.alt = typeof image.alt === 'string' ? image.alt : '';
+    const description = trimmedText(image.alt);
+    photo.alt = description;
     photo.loading = 'lazy';
     photo.decoding = 'async';
     if (Number.isInteger(image.width) && Number.isInteger(image.height) && image.width > 0 && image.height > 0) {
       photo.width = image.width;
       photo.height = image.height;
+      photo.style.width = `${image.width / 3}px`;
     }
     photo.src = `../../${image.path}`;
     figure.append(photo);
+    if (content || description) {
+      const caption = document.createElement('figcaption');
+      if (content) caption.append(content);
+      if (description) caption.append(textElement('p', description, 'reading-image-description'));
+      figure.append(caption);
+    }
     return figure;
   }
 
-  function appendReadingImages(article, entry) {
+  function appendReadingContent(article, entry, content) {
     const images = Array.isArray(entry.images) ? entry.images : [entry.image];
     const [cover, ...additional] = images.filter(validReadingImage);
-    if (cover) article.append(readingFigure(cover));
+    article.append(cover ? readingFigure(cover, content) : content);
     if (!additional.length) return;
 
     const gallery = document.createElement('details');
@@ -54,7 +62,7 @@ import { READING_CATEGORIES } from './reading-categories.js';
     gallery.append(textElement('summary', label));
     gallery.addEventListener('toggle', function loadImages() {
       if (!gallery.open) return;
-      gallery.append(...additional.map(readingFigure));
+      gallery.append(...additional.map(image => readingFigure(image)));
       gallery.removeEventListener('toggle', loadImages);
     });
     article.append(gallery);
@@ -75,6 +83,7 @@ import { READING_CATEGORIES } from './reading-categories.js';
     }
 
     const article = document.createElement('article');
+    const content = document.createElement('div');
     const title = trimmedText(entry.title) || 'Untitled note';
     const heading = textElement('h2', title);
     const url = trimmedText(entry.url);
@@ -83,10 +92,10 @@ import { READING_CATEGORIES } from './reading-categories.js';
       link.href = url;
       if (link.hostname) heading.replaceChildren(link);
     }
-    article.append(heading);
+    content.append(heading);
 
     const metadata = [trimmedText(entry.source), categoryLabels.get(entry.category)].filter(Boolean).join(' · ');
-    if (metadata) article.append(textElement('p', metadata, 'reading-source'));
+    if (metadata) content.append(textElement('p', metadata, 'reading-source'));
     const note = trimmedText(entry.note);
     if (note) {
       const notes = document.createElement('div');
@@ -94,10 +103,10 @@ import { READING_CATEGORIES } from './reading-categories.js';
       for (const paragraph of note.split(/\r?\n[\t ]*\r?\n/)) {
         if (paragraph.trim()) notes.append(textElement('p', paragraph.trim()));
       }
-      article.append(notes);
+      content.append(notes);
     }
 
-    appendReadingImages(article, entry);
+    appendReadingContent(article, entry, content);
     item.append(article);
     return item;
   }
