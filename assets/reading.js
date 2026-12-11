@@ -3,10 +3,13 @@ import { READING_CATEGORIES } from './reading-categories.js';
 (() => {
   const status = document.querySelector('#reading-status');
   const list = document.querySelector('#reading-list');
+  const detail = document.querySelector('#reading-detail');
   const filter = document.querySelector('#reading-filter');
   const select = document.querySelector('#reading-category');
   const categoryLabels = new Map(READING_CATEGORIES.map(category => [category.id, category.labelEn]));
   const uncategorized = 'uncategorized';
+  const noteIdPattern = /^[a-z0-9][a-z0-9-]{0,79}$/;
+  const inlineImagePattern = /【图片:([a-f0-9]{16})】/g;
 
   function categoryOf(entry) {
     return categoryLabels.has(entry.category) ? entry.category : uncategorized;
@@ -68,98 +71,183 @@ import { READING_CATEGORIES } from './reading-categories.js';
     return typeof image?.path === 'string' && /^assets\/reading\/[a-f0-9]{64}\.webp$/.test(image.path);
   }
 
-  function readingFigure(image, content) {
-    const figure = textElement('figure', '', 'reading-figure');
+  function readingImages(entry) {
+    const images = Array.isArray(entry.images) ? entry.images : [entry.image];
+    return images.filter(validReadingImage);
+  }
+
+  function readingPhoto(image) {
     const photo = document.createElement('img');
-    const description = trimmedText(image.alt);
-    photo.alt = description;
+    photo.alt = trimmedText(image.alt);
     photo.loading = 'lazy';
     photo.decoding = 'async';
     if (Number.isInteger(image.width) && Number.isInteger(image.height) && image.width > 0 && image.height > 0) {
       photo.width = image.width;
       photo.height = image.height;
-      photo.style.width = `${image.width / 3}px`;
     }
-    photo.src = `../../${image.path}`;
-    figure.append(photo);
-    if (content || description) {
-      const caption = document.createElement('figcaption');
-      if (content) caption.append(content);
-      if (description) caption.append(textElement('p', description, 'reading-image-description'));
-      figure.append(caption);
-    }
+    photo.src = new URL(`../${image.path}`, import.meta.url).href;
+    return photo;
+  }
+
+  function readingFigure(image) {
+    const figure = textElement('figure', '', 'reading-figure');
+    const photo = readingPhoto(image);
+    const enlarge = textElement('a', '', 'reading-image-link');
+    enlarge.href = photo.src;
+    enlarge.target = '_blank';
+    enlarge.rel = 'noopener';
+    enlarge.title = 'View larger image';
+    enlarge.setAttribute('aria-label', photo.alt ? `View larger image: ${photo.alt}` : 'View larger image');
+    enlarge.append(photo);
+    figure.append(enlarge);
+    if (photo.alt) figure.append(textElement('figcaption', photo.alt, 'reading-image-description'));
     return figure;
   }
 
-  function appendReadingContent(article, entry, content) {
-    const images = Array.isArray(entry.images) ? entry.images : [entry.image];
-    const [cover, ...additional] = images.filter(validReadingImage);
-    article.append(cover ? readingFigure(cover, content) : content);
-    if (!additional.length) return;
-
+  function readingGallery(images) {
     const gallery = document.createElement('details');
     gallery.className = 'reading-gallery';
-    const label = additional.length === 1 ? '1 more image' : `${additional.length} more images`;
+    const label = images.length === 1 ? '1 more image' : `${images.length} more images`;
     gallery.append(textElement('summary', label));
     gallery.addEventListener('toggle', function loadImages() {
       if (!gallery.open) return;
-      gallery.append(...additional.map(image => readingFigure(image)));
+      gallery.append(...images.map(readingFigure));
       gallery.removeEventListener('toggle', loadImages);
     });
-    article.append(gallery);
+    return gallery;
   }
 
-  function readingItem(entry) {
-    const item = document.createElement('li');
+  function readingYear(entry) {
     const yearValue = typeof entry.year === 'number' ? String(entry.year) : trimmedText(entry.year);
-    if (/^[1-9]\d{3}$/.test(yearValue)) {
-      const year = textElement('time', yearValue);
-      year.dateTime = yearValue;
-      item.append(year);
-    } else {
-      // Reserve the year column so undated entries align with dated ones.
-      const spacer = document.createElement('span');
-      spacer.setAttribute('aria-hidden', 'true');
-      item.append(spacer);
-    }
+    if (!/^[1-9]\d{3}$/.test(yearValue)) return null;
+    const year = textElement('time', yearValue);
+    year.dateTime = yearValue;
+    return year;
+  }
 
-    const article = document.createElement('article');
-    const content = document.createElement('div');
-    const title = publishedTitle(entry);
-    const heading = textElement('h2', title);
-    const titleLink = readingLink(trimmedText(entry.url), title);
-    if (titleLink) heading.replaceChildren(titleLink);
-    content.append(heading);
-
+  function readingMetadata(entry, full = false) {
     const source = trimmedText(entry.source);
+    const sourceLink = readingLink(source, trimmedText(entry.sourceLabel) || 'Source Link');
     const category = categoryLabels.get(entry.category);
-    if (source || category) {
-      const metadata = textElement('p', '', 'reading-source');
-      if (source) metadata.append(readingLink(source, trimmedText(entry.sourceLabel) || 'Source Link') ?? source);
-      if (category) metadata.append(source ? ' · ' : '', category);
-      content.append(metadata);
+    const year = full ? readingYear(entry) : null;
+    const original = full ? readingLink(trimmedText(entry.url), 'Original article') : null;
+    const parts = [sourceLink || source, category];
+    if (year) {
+      const read = textElement('span', 'Read in ');
+      read.append(year);
+      parts.push(read);
     }
-    const note = trimmedText(entry.note);
-    if (note) {
-      const notes = document.createElement('div');
-      notes.className = 'reading-note';
-      for (const paragraph of note.split(/\r?\n[\t ]*\r?\n/)) {
-        if (paragraph.trim()) notes.append(textElement('p', paragraph.trim()));
-      }
-      content.append(notes);
+    if (original && original.href !== sourceLink?.href) parts.push(original);
+    const values = parts.filter(Boolean);
+    if (!values.length) return null;
+    const metadata = textElement('p', '', 'reading-source');
+    values.forEach((value, index) => metadata.append(index ? ' · ' : '', value));
+    return metadata;
+  }
+
+  function noteUrl(entry, index) {
+    const query = typeof entry.id === 'string' && noteIdPattern.test(entry.id)
+      ? new URLSearchParams({ id: entry.id }) : new URLSearchParams({ index });
+    return `./note/?${query}`;
+  }
+
+  function readingItem(entry, index) {
+    const item = document.createElement('li');
+    item.append(readingYear(entry) || document.createElement('span'));
+
+    const article = textElement('article', '', 'reading-card');
+    const content = textElement('div', '', 'reading-summary');
+    const href = noteUrl(entry, index);
+    const [cover] = readingImages(entry);
+    if (cover) {
+      const thumbnail = textElement('a', '', 'reading-cover');
+      thumbnail.href = href;
+      thumbnail.tabIndex = -1;
+      thumbnail.setAttribute('aria-hidden', 'true');
+      const photo = readingPhoto(cover);
+      photo.alt = '';
+      if (photo.width) thumbnail.style.width = `${photo.width / 3}px`;
+      thumbnail.append(photo);
+      article.append(thumbnail);
     }
 
-    appendReadingContent(article, entry, content);
+    const title = publishedTitle(entry);
+    const heading = document.createElement('h2');
+    const titleLink = textElement('a', title);
+    titleLink.href = href;
+    heading.append(titleLink);
+    content.append(heading);
+    const metadata = readingMetadata(entry);
+    if (metadata) content.append(metadata);
+
+    const note = trimmedText(entry.note).replace(inlineImagePattern, ' ').replace(/\s+/gu, ' ').trim();
+    if (note) {
+      const characters = Array.from(note);
+      const limit = cover ? 160 : 220;
+      const excerpt = characters.length > limit ? `${characters.slice(0, limit).join('').trimEnd()}…` : note;
+      content.append(textElement('p', excerpt, 'reading-excerpt'));
+    }
+    const more = textElement('a', 'Read more', 'reading-more');
+    more.href = href;
+    more.setAttribute('aria-label', `Read more about ${title}`);
+    content.append(more);
+    article.append(content);
     item.append(article);
     return item;
   }
 
   function renderEntries(entries) {
-    const shown = select.value ? entries.filter(entry => categoryOf(entry) === select.value) : entries;
-    list.replaceChildren(...shown.map(readingItem));
+    const shown = [];
+    for (const [index, entry] of entries.entries()) {
+      if (!select.value || categoryOf(entry) === select.value) shown.push(readingItem(entry, index));
+    }
+    list.replaceChildren(...shown);
     list.hidden = shown.length === 0;
     status.hidden = shown.length > 0;
     status.textContent = shown.length > 0 ? '' : 'No reading notes yet.';
+  }
+
+  function readingNote(note, images) {
+    const content = textElement('div', '', 'reading-note');
+    const placed = new Set();
+    const imagesByCode = new Map(images.map(image => [image.path.split('/').at(-1).slice(0, 16), image]));
+    const segments = note.split(inlineImagePattern);
+    for (let index = 0; index < segments.length; index += 2) {
+      for (const paragraph of segments[index].split(/\r?\n[\t ]*\r?\n/)) {
+        if (paragraph.trim()) content.append(textElement('p', paragraph.trim()));
+      }
+      const image = imagesByCode.get(segments[index + 1]);
+      if (image) {
+        content.append(readingFigure(image));
+        placed.add(image.path);
+      }
+    }
+    return { content, placed };
+  }
+
+  function renderDetail(entries) {
+    const query = new URLSearchParams(location.search);
+    const id = query.get('id');
+    const index = query.get('index');
+    const entry = id ? entries.find(item => item.id === id) : /^\d+$/.test(index) ? entries[Number(index)] : null;
+    if (!entry) {
+      status.textContent = 'This reading note could not be found.';
+      return;
+    }
+    const title = publishedTitle(entry);
+    document.querySelector('#reading-note-title').textContent = title;
+    document.title = `${title} | SenseDex Lab`;
+    const metadata = readingMetadata(entry, true);
+    if (metadata) detail.append(metadata);
+    const images = readingImages(entry);
+    const { content, placed } = readingNote(trimmedText(entry.note), images);
+    const [cover, ...additional] = images;
+    if (cover && !placed.has(cover.path)) detail.append(readingFigure(cover));
+    if (content.hasChildNodes()) detail.append(content);
+    const gallery = additional.filter(image => !placed.has(image.path));
+    if (gallery.length) detail.append(readingGallery(gallery));
+    detail.hidden = false;
+    status.hidden = true;
   }
 
   function prepareFilter(entries) {
@@ -177,13 +265,17 @@ import { READING_CATEGORIES } from './reading-categories.js';
     status.textContent = 'Loading reading notes…';
     status.hidden = false;
     try {
-      const response = await fetch('../../data/reading.json', { cache: 'no-cache' });
+      const url = new URL('../data/reading.json', import.meta.url);
+      const response = await fetch(url, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Unable to load reading notes.');
       const data = await response.json();
       if (!Array.isArray(data)) throw new Error('Expected a reading list.');
       const entries = data.filter(entry => entry && typeof entry === 'object' && !Array.isArray(entry));
-      prepareFilter(entries);
-      renderEntries(entries);
+      if (detail) renderDetail(entries);
+      else {
+        prepareFilter(entries);
+        renderEntries(entries);
+      }
     } catch {
       status.textContent = 'Reading notes could not be loaded. Please try refreshing the page.';
     }

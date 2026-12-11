@@ -23,6 +23,7 @@ CONTROL_COURSE_ROUTE = 'teaching/automatic-control'
 CONTROL_LECTURE_TEMPLATE = 'automatic-control-lecture'
 LECTURE_NOTES_VERSION = '20261211-multiple-lectures'
 READING_ROUTE = 'teaching/reading'
+READING_DETAIL_ROUTE = f'{READING_ROUTE}/note'
 READING_TITLE = 'Recent Reads'
 READING_DESCRIPTION = 'Papers and articles I’ve been thinking about.'
 PCB_COURSE_ROUTE = 'teaching/pcb-design'
@@ -587,6 +588,15 @@ def reading_overview():
       </section>'''
 
 
+def reading_detail():
+    return '''      <section class="publications reading-detail-page" aria-labelledby="reading-note-title">
+        <h1 id="reading-note-title">Reading Note</h1>
+        <p id="reading-status" class="reading-empty" role="status" hidden></p>
+        <article id="reading-detail" hidden></article>
+        <noscript><p>Enable JavaScript to view the reading note.</p></noscript>
+      </section>'''
+
+
 def site_header(homepage, prefix, current):
     header = re.search(r'    <header\b.*?</header>', homepage, re.S).group()
     header = header.replace('href="./', f'href="{prefix}')
@@ -608,8 +618,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         'team': '20261126-team-photo-backgrounds',
         'teaching': '20261124-smartcar-guide',
     }.get(section, '20261124-compact-pages-2' if compact else '20261114-teaching-competitions')
-    if slug == READING_ROUTE:
-        styles_version = '20261211-reading-source-links'
+    if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
+        styles_version = '20261211-reading-details'
     elif slug == 'teaching':
         styles_version = '20261211-teaching-reading-light-gray'
     elif slug == f'teaching/{CAR_RACE_SLUG}':
@@ -619,7 +629,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     header = site_header(homepage, prefix, section + '/')
     back_path, back_label = back or (('teaching/', 'Teaching') if is_course else ('', 'Homepage'))
     source = source or slug
-    source_extension = 'json' if slug == READING_ROUTE else 'html'
+    source_extension = 'json' if slug in {READING_ROUTE, READING_DETAIL_ROUTE} else 'html'
     source_notice = '' if is_publications else f'      <!-- Page content is maintained in data/{esc(source)}.{source_extension}. -->\n'
     robots = '' if indexable else '\n    <meta name="robots" content="noindex">'
     html_class = ' class="compact-page"' if compact else ''
@@ -639,8 +649,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if source == CONTROL_LECTURE_TEMPLATE:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/lecture-notes.css">'
                          f'\n    <script type="module" src="{prefix}assets/lecture-notes.mjs?v={LECTURE_NOTES_VERSION}"></script>')
-    if slug == READING_ROUTE:
-        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-reading-publication"></script>'
+    if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
+        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-reading-details"></script>'
     return f'''<!doctype html>
 <html lang="en"{html_class}>
   <head>
@@ -1004,6 +1014,12 @@ def main():
     (reading_folder / 'index.html').write_text(content_page(
         homepage, reading_overview(), READING_ROUTE, READING_TITLE, READING_DESCRIPTION,
         source='reading', back=('teaching/#competitions', 'Teaching'), indexable=False))
+    reading_detail_folder = ROOT / READING_DETAIL_ROUTE
+    reading_detail_folder.mkdir(exist_ok=True)
+    (reading_detail_folder / 'index.html').write_text(content_page(
+        homepage, reading_detail(), READING_DETAIL_ROUTE, 'Reading Note',
+        'Full reading notes and references from SenseDex Lab.',
+        source='reading', back=(READING_ROUTE + '/', READING_TITLE), indexable=False))
     car_race_content = (ROOT / 'data' / f'{CAR_RACE_SLUG}.html').read_text()
     car_race_folder = teaching_folder / CAR_RACE_SLUG
     car_race_folder.mkdir(exist_ok=True)

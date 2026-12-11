@@ -130,14 +130,23 @@ a { color: inherit; }
 .reading-list h2 a:is(:hover, :focus-visible) { color: var(--accent); }
 .reading-source { margin: .2em 0 .55em; }
 .reading-source a { color: var(--accent); text-decoration: none; }
+.reading-card { display: flex; align-items: flex-start; gap: clamp(.55em, 2vw, 1em); }
+.reading-summary { flex: 1; min-width: 0; }
+.reading-cover { display: block; flex: 0 0 auto; width: 213px; max-width: min(33.333%, 213px); }
+.reading-cover img { display: block; width: 100%; height: auto; border-radius: .25em; }
+.reading-excerpt { display: -webkit-box; margin: .25em 0 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.reading-cover + .reading-summary .reading-excerpt { -webkit-line-clamp: 2; }
+.reading-more { display: inline-block; margin-top: .25em; color: var(--accent); font-size: .86em; text-decoration: none; }
+.reading-more:is(:hover, :focus-visible), .reading-source a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .15em; }
+.reading-detail-page #reading-detail { max-width: 74ch; overflow-wrap: anywhere; }
 .reading-note p { margin: 0; white-space: pre-line; }
-.reading-note p + p { margin-top: .65em; }
-.reading-figure { display: flex; align-items: flex-start; gap: clamp(.55em, 2vw, 1em); margin: 0; }
-.reading-figure img { display: block; flex: 0 0 auto; width: auto; max-width: min(33.333%, 213px); height: auto; border-radius: .25em; }
-.reading-figure figcaption { flex: 1; min-width: 0; }
+.reading-note > :not(:first-child) { margin-top: .8em; }
+.reading-figure { margin: 0 0 1em; }
+.reading-note .reading-figure { margin-bottom: 0; }
+.reading-image-link { display: inline-block; max-width: min(100%, 400px); vertical-align: top; }
+.reading-image-link img { display: block; width: auto; max-width: 100%; height: auto; border-radius: .25em; }
 .reading-image-description { margin: 0; color: var(--muted); font-size: .86em; }
-.reading-figure figcaption > div + .reading-image-description { margin-top: .35em; }
-.reading-gallery { margin-top: .55em; }
+.reading-gallery { margin-top: .85em; }
 .reading-gallery > summary { width: fit-content; color: var(--accent); font-size: .86em; cursor: pointer; }
 .reading-gallery .reading-figure { margin-top: .65em; }
 .research-interests-list { margin: 0; padding-inline-start: 1.5em; }
