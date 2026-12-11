@@ -17,7 +17,7 @@ CAR_RACE_TITLE = 'Dragon Gate Leap · 鲤跃龙门专项备赛'
 MOTOR_SELECTION_SLUG = 'motor-selection'
 MOTOR_SELECTION_ROUTE = f'teaching/automatic-control/{MOTOR_SELECTION_SLUG}'
 MOTOR_SELECTION_TITLE = 'Motor Selection · 电机选型'
-READING_ROUTE = 'publications/reading'
+READING_ROUTE = 'teaching/reading'
 READING_TITLE = 'Recent Reads'
 READING_DESCRIPTION = 'Papers and articles I’ve been thinking about.'
 PCB_COURSE_ROUTE = 'teaching/pcb-design'
@@ -481,38 +481,16 @@ def publication_overview(papers, reviews, patents, projects):
     return ('      <section id="publication" class="publications" aria-labelledby="publication-heading" tabindex="-1">\n'
             '        <h1 id="publication-heading">Publication</h1>\n'
             + '        ' + author_legend() + '\n'
-            + groups + '\n'
-            '        <p class="publication-reading"><a href="./reading/">Reading</a></p>\n'
-            '      </section>')
+            + groups + '\n      </section>')
 
 
-def reading_overview(reads):
-    items = []
-    for entry in reads:
-        year = esc(str(entry['year']))
-        title = esc(entry['title'])
-        if entry.get('url'):
-            if urlsplit(entry['url']).scheme not in {'http', 'https'}:
-                raise ValueError('Reading links must use http or https.')
-            title = f'<a href="{esc(entry["url"])}">{title}</a>'
-        notes = '\n'.join(f'                <p>{esc(note)}</p>'
-                          for note in entry['note'].split('\n\n') if note.strip())
-        items.append(f'''          <li>
-            <time datetime="{year}">{year}</time>
-            <article>
-              <h2>{title}</h2>
-              <p class="reading-source">{esc(entry['source'])}</p>
-              <div class="reading-note">
-{notes}
-              </div>
-            </article>
-          </li>''')
-    listing = ('        <ol class="reading-list" role="list">\n' + '\n'.join(items) + '\n        </ol>'
-               if items else '        <p class="reading-empty">No reading notes yet.</p>')
+def reading_overview():
     return f'''      <section class="publications reading-page" aria-labelledby="reading-heading">
         <h1 id="reading-heading">{READING_TITLE}</h1>
         <p class="reading-intro">{READING_DESCRIPTION}</p>
-{listing}
+        <p id="reading-status" class="reading-empty" role="status" hidden></p>
+        <ol id="reading-list" class="reading-list" role="list" hidden></ol>
+        <noscript><p>Enable JavaScript to view the reading notes.</p></noscript>
       </section>'''
 
 
@@ -537,12 +515,12 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         'team': '20261126-team-photo-backgrounds',
         'teaching': '20261124-smartcar-guide',
     }.get(section, '20261124-compact-pages-2' if compact else '20261114-teaching-competitions')
-    if slug in {'teaching', f'teaching/{CAR_RACE_SLUG}'}:
+    if slug in {'teaching', READING_ROUTE}:
+        styles_version = '20261211-reading-teaching'
+    elif slug == f'teaching/{CAR_RACE_SLUG}':
         styles_version = '20261209-competition-cover-frame'
     elif slug == f'news/{AIC_RESULTS_SLUG}':
         styles_version = '20261209-aic-finalist-post'
-    elif slug in {'publications', READING_ROUTE}:
-        styles_version = '20261211-reading'
     header = site_header(homepage, prefix, section + '/')
     back_path, back_label = back or (('teaching/', 'Teaching') if is_course else ('', 'Homepage'))
     source = source or slug
@@ -556,6 +534,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if source == MOTOR_SELECTION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css">'
                          f'\n    <script src="{prefix}assets/motor-selection.js" defer></script>')
+    if slug == READING_ROUTE:
+        lesson_assets = f'\n    <script src="{prefix}assets/reading.js" defer></script>'
     return f'''<!doctype html>
 <html lang="en"{html_class}>
   <head>
@@ -830,12 +810,6 @@ def main():
     (publications_folder / 'index.html').write_text(content_page(
         homepage, publications, 'publications', 'Publication',
         'Published papers, manuscripts under review, patents, and research projects from SenseDex Lab.'))
-    reads = json.loads((ROOT / 'data/reading.json').read_text(encoding='utf-8'))
-    reading_folder = ROOT / READING_ROUTE
-    reading_folder.mkdir(exist_ok=True)
-    (reading_folder / 'index.html').write_text(content_page(
-        homepage, reading_overview(reads), READING_ROUTE, READING_TITLE, READING_DESCRIPTION,
-        source='reading', back=('publications/#projects', 'Publication'), indexable=False))
     news_content = (ROOT / 'data/news.html').read_text()
     news_folder = ROOT / 'news'
     news_folder.mkdir(exist_ok=True)
@@ -860,8 +834,15 @@ def main():
     teaching_content = (ROOT / 'data/teaching.html').read_text()
     teaching_folder = ROOT / 'teaching'
     teaching_folder.mkdir(exist_ok=True)
-    (teaching_folder / 'index.html').write_text(content_page(homepage, teaching_content + '\n' + competitions_content, 'teaching', 'Teaching',
+    reading_link = '      <p class="teaching-reading"><a href="./reading/">Reading</a></p>'
+    (teaching_folder / 'index.html').write_text(content_page(
+        homepage, '\n'.join((teaching_content, competitions_content, reading_link)), 'teaching', 'Teaching',
         'Courses and student competition mentorship at Shenzhen Polytechnic University.'))
+    reading_folder = ROOT / READING_ROUTE
+    reading_folder.mkdir(exist_ok=True)
+    (reading_folder / 'index.html').write_text(content_page(
+        homepage, reading_overview(), READING_ROUTE, READING_TITLE, READING_DESCRIPTION,
+        source='reading', back=('teaching/#competitions', 'Teaching'), indexable=False))
     car_race_content = (ROOT / 'data' / f'{CAR_RACE_SLUG}.html').read_text()
     car_race_folder = teaching_folder / CAR_RACE_SLUG
     car_race_folder.mkdir(exist_ok=True)
