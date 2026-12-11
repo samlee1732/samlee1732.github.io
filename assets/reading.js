@@ -23,11 +23,13 @@ import { READING_CATEGORIES } from './reading-categories.js';
     return element;
   }
 
+  function validReadingImage(image) {
+    return typeof image?.path === 'string' && /^assets\/reading\/[a-f0-9]{64}\.webp$/.test(image.path);
+  }
+
   function readingFigure(image) {
-    if (!image || typeof image.path !== 'string' || !/^assets\/reading\/[a-f0-9]{64}\.webp$/.test(image.path)) return null;
     const figure = textElement('figure', '', 'reading-figure');
     const photo = document.createElement('img');
-    photo.src = `../../${image.path}`;
     photo.alt = typeof image.alt === 'string' ? image.alt : '';
     photo.loading = 'lazy';
     photo.decoding = 'async';
@@ -35,8 +37,27 @@ import { READING_CATEGORIES } from './reading-categories.js';
       photo.width = image.width;
       photo.height = image.height;
     }
+    photo.src = `../../${image.path}`;
     figure.append(photo);
     return figure;
+  }
+
+  function appendReadingImages(article, entry) {
+    const images = Array.isArray(entry.images) ? entry.images : [entry.image];
+    const [cover, ...additional] = images.filter(validReadingImage);
+    if (cover) article.append(readingFigure(cover));
+    if (!additional.length) return;
+
+    const gallery = document.createElement('details');
+    gallery.className = 'reading-gallery';
+    const label = additional.length === 1 ? '1 more image' : `${additional.length} more images`;
+    gallery.append(textElement('summary', label));
+    gallery.addEventListener('toggle', function loadImages() {
+      if (!gallery.open) return;
+      gallery.append(...additional.map(readingFigure));
+      gallery.removeEventListener('toggle', loadImages);
+    });
+    article.append(gallery);
   }
 
   function readingItem(entry) {
@@ -76,8 +97,7 @@ import { READING_CATEGORIES } from './reading-categories.js';
       article.append(notes);
     }
 
-    const figure = readingFigure(entry.image);
-    if (figure) article.append(figure);
+    appendReadingImages(article, entry);
     item.append(article);
     return item;
   }

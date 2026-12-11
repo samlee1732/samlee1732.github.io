@@ -133,6 +133,8 @@ a { color: inherit; }
 .reading-note p + p { margin-top: .65em; }
 .reading-figure { margin: .85em 0 0; }
 .reading-figure img { display: block; width: auto; max-width: min(100%, 640px); height: auto; border-radius: .25em; }
+.reading-gallery { margin-top: .55em; }
+.reading-gallery > summary { width: fit-content; color: var(--accent); font-size: .86em; cursor: pointer; }
 .research-interests-list { margin: 0; padding-inline-start: 1.5em; }
 .research-interests-list h3 { margin: .45em 0; color: #302c38; font-size: 1.05em; font-weight: 600; }
 .under-review .publication-title { color: #302c38; }
