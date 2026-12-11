@@ -54,7 +54,10 @@
   overflow-x: auto;
 }
 
-.motor-formula mjx-container[display="true"] { margin: .25em 0; }
+.motor-selection math { font-family: "Cambria Math", "STIX Two Math", math; }
+.motor-formula math { margin: .25em auto; }
+.motor-formula mtd:first-child { text-align: end; }
+.motor-formula mtd + mtd { text-align: start; }
 
 .motor-table-wrap { overflow-x: auto; margin: 12px 0; }
 .motor-table { width: 100%; min-width: 560px; border-collapse: collapse; }

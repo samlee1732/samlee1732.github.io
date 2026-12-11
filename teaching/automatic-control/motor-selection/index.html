@@ -89,7 +89,7 @@
             <div class="torque-demo-layout">
               <figure class="torque-visual">
                 <canvas data-torque-canvas width="480" height="320" role="img" aria-label="等效单腿受力图。力从轮地接触点竖直向上，关节中心到力作用线的水平距离是力臂。">有效力臂为连杆长度乘以姿态角的正弦，姿态角从竖直方向量起。</canvas>
-                <figcaption>\(\theta\) 从竖直方向量起。力臂是关节中心到地面支撑力作用线的水平距离。</figcaption>
+                <figcaption><math><mrow><mi>θ</mi></mrow></math> 从竖直方向量起。力臂是关节中心到地面支撑力作用线的水平距离。</figcaption>
               </figure>
               <div class="torque-controls">
                 <label class="torque-slider">
@@ -123,44 +123,44 @@
             <h2 id="joint-sizing-heading">腿关节从扭矩和动作时间算起</h2>
             <p><strong>静态支撑。</strong> 6 kg 整车由两腿平均承重。取 20 cm 等效连杆和 30° 姿态，依次求单腿支撑力、有效力臂和关节静态扭矩。</p>
             <div class="motor-formula">
-              \[
-              \begin{aligned}
-                F &amp;= \frac{mg}{2} = 29.43\,\mathrm{N} \\
-                d &amp;= L\sin\theta = 0.10\,\mathrm{m} \\
-                \tau &amp;= Fd \approx 2.94\,\mathrm{N{\cdot}m}
-              \end{aligned}
-              \]
+              <math display="block">
+                <mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em">
+                  <mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi>m</mi><mi>g</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mn>29.43</mn><mtext> </mtext><mi mathvariant="normal">N</mi></mrow></mstyle></mtd></mtr>
+                  <mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>d</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>L</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi><mo>=</mo><mn>0.10</mn><mtext> </mtext><mi mathvariant="normal">m</mi></mrow></mstyle></mtd></mtr>
+                  <mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>F</mi><mi>d</mi><mo>≈</mo><mn>2.94</mn><mtext> </mtext><mrow><mi mathvariant="normal">N</mi><mo lspace="0em" rspace="0em">⋅</mo><mi mathvariant="normal">m</mi></mrow></mrow></mstyle></mtd></mtr>
+                </mtable>
+              </math>
             </div>
-            <p><strong>五连杆和起跳。</strong> 从 CAD 取各姿态下驱动关节到轮端的有效雅可比矩阵 \(J\)，用 \(\boldsymbol{\tau}=J^{\mathsf{T}}\mathbf{F}\) 将轮端力映射到驱动关节。沿预压、伸腿和落地的轨迹检查载荷分配、关节速度和力矩，并考虑加速惯量与落地冲击。上面的静态模型只用于支撑力矩估算。</p>
+            <p><strong>五连杆和起跳。</strong> 从 CAD 取各姿态下驱动关节到轮端的有效雅可比矩阵 <math><mrow><mi>J</mi></mrow></math>，用 <math><mrow><mi mathvariant="bold-italic">τ</mi><mo>=</mo><msup><mi>J</mi><mi mathvariant="sans-serif">T</mi></msup><mi mathvariant="bold">F</mi></mrow></math> 将轮端力映射到驱动关节。沿预压、伸腿和落地的轨迹检查载荷分配、关节速度和力矩，并考虑加速惯量与落地冲击。上面的静态模型只用于支撑力矩估算。</p>
             <p><strong>动作速度。</strong> 0.25 s 转过 90°。若由静止出发、到位时停下，并用对称的三角速度曲线，峰值转速是平均转速的两倍。</p>
             <div class="motor-formula">
-              \[
-              \begin{aligned}
-                n_{\mathrm{avg}} &amp;= \frac{90^\circ}{360^\circ}\times\frac{60}{0.25}\,\mathrm{rpm} \\
-                                 &amp;= 60\,\mathrm{rpm} \\
-                n_{\mathrm{peak}} &amp;= 2n_{\mathrm{avg}} = 120\,\mathrm{rpm}
-              \end{aligned}
-              \]
+              <math display="block">
+                <mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em">
+                  <mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>n</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">g</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><msup><mn>90</mn><mo>∘</mo></msup><msup><mn>360</mn><mo>∘</mo></msup></mfrac><mo>×</mo><mfrac><mn>60</mn><mn>0.25</mn></mfrac><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></mrow></mstyle></mtd></mtr>
+                  <mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>60</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></mrow></mstyle></mtd></mtr>
+                  <mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>n</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">k</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>2</mn><msub><mi>n</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><mn>120</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></mrow></mstyle></mtd></mtr>
+                </mtable>
+              </math>
             </div>
             <p>选型时要核对实际轨迹中同时出现的扭矩和转速。</p>
 
             <h3>读关节电机的额定值</h3>
             <p>达妙关节模组的扭矩和转速都按减速后的输出端计。额定扭矩对应厂商指定的连续工况，峰值扭矩要再核对持续时间、相电流和散热条件。 <a href="#joint-motor-models">看总表中的关节模组</a></p>
-            <p>在静态算例中，J4310 V1.2 用到的额定扭矩比例约为 \(2.94/3.5 \approx 84\%\)。J6006 的额定转速更高，可一起比较带载伸腿时间。若四个关节从 J4310 换为 J8006，电机增重约为 \(4\times(559-325)\,\mathrm{g}=936\,\mathrm{g}\)，需要把增重计回整车负载。</p>
+            <p>在静态算例中，J4310 V1.2 用到的额定扭矩比例约为 <math><mrow><mn>2.94</mn><mi mathvariant="normal">/</mi><mn>3.5</mn><mo>≈</mo><mn>84</mn><mi mathvariant="normal">%</mi></mrow></math>。J6006 的额定转速更高，可一起比较带载伸腿时间。若四个关节从 J4310 换为 J8006，电机增重约为 <math><mrow><mn>4</mn><mo>×</mo><mo stretchy="false">(</mo><mn>559</mn><mo>−</mo><mn>325</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">g</mi><mo>=</mo><mn>936</mn><mtext> </mtext><mi mathvariant="normal">g</mi></mrow></math>，需要把增重计回整车负载。</p>
           </section>
 
           <section id="gear-reduction" aria-labelledby="gear-reduction-heading">
             <h2 id="gear-reduction-heading">从减速比看行星减速器和谐波减速器</h2>
-            <p><strong>先算输出端。</strong> 5∶1 表示电机输入轴转 5 圈，减速器输出轴转 1 圈。设减速比为 \(i\)，该工作点的正向传动效率为 \(\eta\)。下标 \(\mathrm{in}\) 表示电机输入端，\(\mathrm{out}\) 表示减速器输出端。</p>
+            <p><strong>先算输出端。</strong> 5∶1 表示电机输入轴转 5 圈，减速器输出轴转 1 圈。设减速比为 <math><mrow><mi>i</mi></mrow></math>，该工作点的正向传动效率为 <math><mrow><mi>η</mi></mrow></math>。下标 <math><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></math> 表示电机输入端，<math><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></math> 表示减速器输出端。</p>
             <div class="motor-formula">
-              \[
-              \begin{aligned}
-                n_{\mathrm{out}} &amp;= \frac{n_{\mathrm{in}}}{i} \\
-                \tau_{\mathrm{out}} &amp;\approx \eta\,i\,\tau_{\mathrm{in}}
-              \end{aligned}
-              \]
+              <math display="block">
+                <mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em">
+                  <mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>n</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><msub><mi>n</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mi>i</mi></mfrac></mrow></mstyle></mtd></mtr>
+                  <mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>τ</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><mi>η</mi><mtext> </mtext><mi>i</mi><mtext> </mtext><msub><mi>τ</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow></mstyle></mtd></mtr>
+                </mtable>
+              </math>
             </div>
-            <p>假设电机在 1000 rpm 时能输出 0.30 N·m，两种组合的传动效率都暂取 80%。减速比 5∶1 时，得到 \(n_{\mathrm{out}}=200\,\mathrm{rpm}\) 和 \(\tau_{\mathrm{out}}\approx 1.2\,\mathrm{N{\cdot}m}\)。减速比 50∶1 时，得到 \(n_{\mathrm{out}}=20\,\mathrm{rpm}\) 和 \(\tau_{\mathrm{out}}\approx 12\,\mathrm{N{\cdot}m}\)。实际还要核对减速器允许的输出扭矩和对应效率。上面的伸腿示例要求峰值 120 rpm，用 50∶1 时，电机在那一刻需达到 \(50\times 120\,\mathrm{rpm}=6000\,\mathrm{rpm}\)，并提供相应的带载扭矩。</p>
+            <p>假设电机在 1000 rpm 时能输出 0.30 N·m，两种组合的传动效率都暂取 80%。减速比 5∶1 时，得到 <math><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>200</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> 和 <math><mrow><msub><mi>τ</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>≈</mo><mn>1.2</mn><mtext> </mtext><mrow><mi mathvariant="normal">N</mi><mo lspace="0em" rspace="0em">⋅</mo><mi mathvariant="normal">m</mi></mrow></mrow></math>。减速比 50∶1 时，得到 <math><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>20</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> 和 <math><mrow><msub><mi>τ</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>≈</mo><mn>12</mn><mtext> </mtext><mrow><mi mathvariant="normal">N</mi><mo lspace="0em" rspace="0em">⋅</mo><mi mathvariant="normal">m</mi></mrow></mrow></math>。实际还要核对减速器允许的输出扭矩和对应效率。上面的伸腿示例要求峰值 120 rpm，用 50∶1 时，电机在那一刻需达到 <math><mrow><mn>50</mn><mo>×</mo><mn>120</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow><mo>=</mo><mn>6000</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></mrow></math>，并提供相应的带载扭矩。</p>
 
             <div class="motor-table-wrap" role="region" aria-label="行星减速器和谐波减速器对比" tabindex="0">
               <table class="motor-table">
@@ -170,12 +170,12 @@
                 <tbody>
                   <tr>
                     <th scope="row">怎么减速</th>
-                    <td>太阳轮输入，内齿圈固定，行星架输出。设内齿圈齿数为 \(Z_{\mathrm{r}}\)、太阳轮齿数为 \(Z_{\mathrm{s}}\)，减速比为 \(i=1+Z_{\mathrm{r}}/Z_{\mathrm{s}}\)。72 齿配 18 齿得到 \(i=1+72/18=5\)。</td>
-                    <td>波发生器使柔轮局部与固定刚轮啮合，每转一圈，柔轮沿反方向转过齿数差对应的角度。设柔轮齿数为 \(Z_{\mathrm{f}}\)、刚轮齿数为 \(Z_{\mathrm{c}}\)，减速比的大小为 \(i=Z_{\mathrm{f}}/(Z_{\mathrm{c}}-Z_{\mathrm{f}})\)。取 200 齿、202 齿，则 \(i=200/(202-200)=100\)。</td>
+                    <td>太阳轮输入，内齿圈固定，行星架输出。设内齿圈齿数为 <math><mrow><msub><mi>Z</mi><mi mathvariant="normal">r</mi></msub></mrow></math>、太阳轮齿数为 <math><mrow><msub><mi>Z</mi><mi mathvariant="normal">s</mi></msub></mrow></math>，减速比为 <math><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>Z</mi><mi mathvariant="normal">r</mi></msub><mi mathvariant="normal">/</mi><msub><mi>Z</mi><mi mathvariant="normal">s</mi></msub></mrow></math>。72 齿配 18 齿得到 <math><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>72</mn><mi mathvariant="normal">/</mi><mn>18</mn><mo>=</mo><mn>5</mn></mrow></math>。</td>
+                    <td>波发生器使柔轮局部与固定刚轮啮合，每转一圈，柔轮沿反方向转过齿数差对应的角度。设柔轮齿数为 <math><mrow><msub><mi>Z</mi><mi mathvariant="normal">f</mi></msub></mrow></math>、刚轮齿数为 <math><mrow><msub><mi>Z</mi><mi mathvariant="normal">c</mi></msub></mrow></math>，减速比的大小为 <math><mrow><mi>i</mi><mo>=</mo><msub><mi>Z</mi><mi mathvariant="normal">f</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msub><mi>Z</mi><mi mathvariant="normal">c</mi></msub><mo>−</mo><msub><mi>Z</mi><mi mathvariant="normal">f</mi></msub><mo stretchy="false">)</mo></mrow></math>。取 200 齿、202 齿，则 <math><mrow><mi>i</mi><mo>=</mo><mn>200</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>202</mn><mo>−</mo><mn>200</mn><mo stretchy="false">)</mo><mo>=</mo><mn>100</mn></mrow></math>。</td>
                   </tr>
                   <tr>
                     <th scope="row">减速比范围</th>
-                    <td>单级常用约 3∶1 到 10∶1。两级 5∶1 串联时，\(i=5\times5=25\)。级数增加时要重新核对效率和长度。</td>
+                    <td>单级常用约 3∶1 到 10∶1。两级 5∶1 串联时，<math><mrow><mi>i</mi><mo>=</mo><mn>5</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>25</mn></mrow></math>。级数增加时要重新核对效率和长度。</td>
                     <td>利用小齿数差，单级就能实现较大的减速比，如 50∶1、100∶1。适合在有限空间内获得低速输出。</td>
                   </tr>
                   <tr>
@@ -191,7 +191,7 @@
                 </tbody>
               </table>
             </div>
-            <p><strong>落地缓冲还要检查反驱和承载。</strong> 在理想刚性传动下，电机转子惯量 \(J_{\mathrm{m}}\) 折算到输出端为 \(J_{\mathrm{ref}}=i^2J_{\mathrm{m}}\)。减速比越大，落地时关节越难被外力加速。实际启动反驱的力矩还取决于摩擦等因素。重复跳跃要按减速器的可重复峰值校核，并检查输出轴承的径向载荷和倾覆力矩限值。</p>
+            <p><strong>落地缓冲还要检查反驱和承载。</strong> 在理想刚性传动下，电机转子惯量 <math><mrow><msub><mi>J</mi><mi mathvariant="normal">m</mi></msub></mrow></math> 折算到输出端为 <math><mrow><msub><mi>J</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>=</mo><msup><mi>i</mi><mn>2</mn></msup><msub><mi>J</mi><mi mathvariant="normal">m</mi></msub></mrow></math>。减速比越大，落地时关节越难被外力加速。实际启动反驱的力矩还取决于摩擦等因素。重复跳跃要按减速器的可重复峰值校核，并检查输出轴承的径向载荷和倾覆力矩限值。</p>
             <p><a href="https://www.neugart.com/en/wiki/epicyclic-gearing">Neugart 行星传动原理</a> · <a href="https://doc.comsol.com/6.4/doc/com.comsol.help.models.mbd.planetary_gear_train/planetary_gear_train.html">COMSOL 行星齿轮减速比计算</a> · <a href="https://legacy.harmonicdrive.net/reference/operatingprinciples/">Harmonic Drive 谐波传动原理</a> · <a href="https://www.harmonicdrive.net/products/gear-units/miniature-gear-units/csf-2up">Harmonic Drive 扭矩和刚度规格示例</a> · <a href="https://dspace.mit.edu/entities/publication/8b15bcc8-c288-43aa-b923-69ce3c13b818">MIT Cheetah 关节设计研究</a></p>
           </section>
 
@@ -203,14 +203,14 @@
 
           <section id="wheel-sizing" aria-labelledby="wheel-sizing-heading">
             <h2 id="wheel-sizing-heading">行进轮按带载车速选</h2>
-            <p>车轮直径 \(D\) 用米，车速 \(v\) 用米每秒，算出的轮端转速 \(n\) 用 rpm。以直径 120 mm、车速 1.5 m/s 为例。</p>
+            <p>车轮直径 <math><mrow><mi>D</mi></mrow></math> 用米，车速 <math><mrow><mi>v</mi></mrow></math> 用米每秒，算出的轮端转速 <math><mrow><mi>n</mi></mrow></math> 用 rpm。以直径 120 mm、车速 1.5 m/s 为例。</p>
             <div class="motor-formula">
-              \[
-              \begin{aligned}
-                n &amp;= \frac{60v}{\pi D} \\
-                  &amp;= \frac{60\times 1.5}{\pi \times 0.12}\,\mathrm{rpm} \approx 239\,\mathrm{rpm}
-              \end{aligned}
-              \]
+              <math display="block">
+                <mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em">
+                  <mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>n</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>60</mn><mi>v</mi></mrow><mrow><mi>π</mi><mi>D</mi></mrow></mfrac></mrow></mstyle></mtd></mtr>
+                  <mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>60</mn><mo>×</mo><mn>1.5</mn></mrow><mrow><mi>π</mi><mo>×</mo><mn>0.12</mn></mrow></mfrac><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow><mo>≈</mo><mn>239</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></mrow></mstyle></mtd></mtr>
+                </mtable>
+              </math>
             </div>
             <p>扭矩的初算可把加速、坡度及滚阻所需的总牵引力乘以轮半径，再按左右轮分配，另外校核平衡纠偏和制动。</p>
             <p>以 DM-H6215 为例，120 mm 轮在额定转速下约为 0.75 m/s。若需在 1.5 m/s 时持续牵引，应核对 239 rpm 对应的可用扭矩。采购或复现实验时记录手册版本。 <a href="#hub-motor-models">看总表中的轮毂电机</a></p>
@@ -220,7 +220,7 @@
             <h2 id="race-motors-heading">智能车竞赛里的无刷电机、有刷电机和舵机</h2>
             <p>无刷和有刷指电机的换向方式。舵机集成反馈和驱动，用于控制输出轴位置，内部可用有刷或无刷电机。</p>
             <ul>
-              <li><strong>无刷。</strong> \(K_v\) 用于粗估空载转速。轮腿平衡还要检查低速换向、制动、驱动相电流和传感器接口。</li>
+              <li><strong>无刷。</strong> <math><mrow><msub><mi>K</mi><mi>v</mi></msub></mrow></math> 用于粗估空载转速。轮腿平衡还要检查低速换向、制动、驱动相电流和传感器接口。</li>
               <li><strong>有刷。</strong> 确认转速数值对应电机轴还是减速输出轴，按启动、换向与堵转的电流校核 H 桥和限流设置。</li>
               <li><strong>舵机。</strong> 对照同一供电电压下的扭矩和每转 60° 所需时间，再实测带载动作，核对角度范围、控制信号和电源峰值电流。</li>
             </ul>
@@ -229,7 +229,7 @@
 
           <section id="motor-comparison" aria-labelledby="motor-comparison-heading">
             <h2 id="motor-comparison-heading">电机型号总表</h2>
-            <p id="motor-comparison-notes">先按用途找型号，再比较相同工况下的参数。扭矩区分额定、峰值和堵转，\(K_v\) 是空载转速常数。带减速器的模组按输出端列值。表内“—”表示该项未列。</p>
+            <p id="motor-comparison-notes">先按用途找型号，再比较相同工况下的参数。扭矩区分额定、峰值和堵转，<math><mrow><msub><mi>K</mi><mi>v</mi></msub></mrow></math> 是空载转速常数。带减速器的模组按输出端列值。表内“—”表示该项未列。</p>
             <div class="motor-table-wrap" role="region" aria-label="电机型号总表，可横向滚动" tabindex="0">
               <table class="motor-table motor-model-table" aria-describedby="motor-comparison-notes">
                 <thead>
@@ -277,8 +277,8 @@
                 </tbody>
                 <tbody>
                   <tr id="brushless-motor-models"><th scope="rowgroup" colspan="7">赛用无刷行进电机</th></tr>
-                  <tr><th scope="row">BDS3620</th><td>—</td><td>\(K_v=500\,\mathrm{rpm/V}\)</td><td>—</td><td>—</td><td>7.4–12.4 V</td><td>第 22 届“鲤跃龙门”行进轮</td></tr>
-                  <tr><th scope="row">03-364-3</th><td>—</td><td>\(K_v=3450\,\mathrm{rpm/V}\)</td><td>—</td><td>—</td><td>1–3S 锂电池</td><td>C1/D1/F 车模，三相有感驱动</td></tr>
+                  <tr><th scope="row">BDS3620</th><td>—</td><td><math><mrow><msub><mi>K</mi><mi>v</mi></msub><mo>=</mo><mn>500</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">V</mi></mrow></mrow></math></td><td>—</td><td>—</td><td>7.4–12.4 V</td><td>第 22 届“鲤跃龙门”行进轮</td></tr>
+                  <tr><th scope="row">03-364-3</th><td>—</td><td><math><mrow><msub><mi>K</mi><mi>v</mi></msub><mo>=</mo><mn>3450</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">V</mi></mrow></mrow></math></td><td>—</td><td>—</td><td>1–3S 锂电池</td><td>C1/D1/F 车模，三相有感驱动</td></tr>
                 </tbody>
                 <tbody>
                   <tr><th scope="rowgroup" colspan="7">赛用有刷行进电机</th></tr>
@@ -292,7 +292,7 @@
                 </tbody>
               </table>
             </div>
-            <p>XC330 的堵转与空载数据取各型号的推荐电压。S-U400 的目录值为 \(7.9\,\mathrm{kgf{\cdot}cm}\approx 0.77\,\mathrm{N{\cdot}m}\)，目录未给出连续工况。</p>
+            <p>XC330 的堵转与空载数据取各型号的推荐电压。S-U400 的目录值为 <math><mrow><mn>7.9</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">f</mi><mo lspace="0em" rspace="0em">⋅</mo><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mo>≈</mo><mn>0.77</mn><mtext> </mtext><mrow><mi mathvariant="normal">N</mi><mo lspace="0em" rspace="0em">⋅</mo><mi mathvariant="normal">m</mi></mrow></mrow></math>，目录未给出连续工况。</p>
             <p><a href="https://www.dmbot.cn/index.php?c=category&amp;id=22">达妙关节电机目录</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171997757?sharerId=171997757&amp;sharerefer=PC&amp;sharesource=zhuoqingjoking97298&amp;sharetype=blogdetail">第 22 届博思配件表</a> · <a href="https://www.bds-tech.com/news/165.html">博思历届车模说明</a></p>
           </section>
 
@@ -316,9 +316,6 @@
           </section>
         </section>
       </article>
-      <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"
-              integrity="sha384-KKWa9jJ1MZvssLeOoXG6FiOAZfAgmzsIIfw8BXwI9+kYm0lPCbC6yTQPBC00F1/L"
-              crossorigin="anonymous"></script>
     </main>
   </body>
 </html>
