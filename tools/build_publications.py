@@ -17,6 +17,9 @@ CAR_RACE_TITLE = 'Dragon Gate Leap · 鲤跃龙门专项备赛'
 MOTOR_SELECTION_SLUG = 'motor-selection'
 MOTOR_SELECTION_ROUTE = f'teaching/automatic-control/{MOTOR_SELECTION_SLUG}'
 MOTOR_SELECTION_TITLE = 'Motor Selection · 电机选型'
+LECTURE_01_SLUG = 'lecture-01'
+LECTURE_01_ROUTE = f'teaching/automatic-control/{LECTURE_01_SLUG}'
+LECTURE_01_TITLE = 'Lecture 01: Introduction to Automatic Control'
 READING_ROUTE = 'teaching/reading'
 READING_TITLE = 'Recent Reads'
 READING_DESCRIPTION = 'Papers and articles I’ve been thinking about.'
@@ -128,7 +131,7 @@ class SearchTextParser(HTMLParser):
     VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
                  'link', 'meta', 'param', 'source', 'track', 'wbr'}
     SECTION_IDS = {'contact', 'research-interests', 'news', 'competitions', 'team', 'teaching',
-                   AIC_RESULTS_SLUG, CAR_RACE_SLUG, MOTOR_SELECTION_SLUG} | COURSES.keys() | PCB_PRACTICES.keys()
+                   AIC_RESULTS_SLUG, CAR_RACE_SLUG, MOTOR_SELECTION_SLUG, LECTURE_01_SLUG} | COURSES.keys() | PCB_PRACTICES.keys()
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -256,6 +259,7 @@ def search_index(papers, reviews, patents, projects, homepage, news_content, com
         ('competitions', 'Student Competitions · 指导学生竞赛', 'Teaching',
          '比赛 竞赛 学生 团队 指导教师 成果 图片 数控机床装调与技术改造 吴雨清 宗德宁 邝伟源 魏胜 李森 全国大学生智能汽车竞赛'),
         (CAR_RACE_SLUG, CAR_RACE_TITLE, 'Teaching', '全国大学生智能汽车竞赛 智能车 备赛 赛题'),
+        (LECTURE_01_SLUG, f'{LECTURE_01_TITLE} · 自动控制导论', 'Teaching', '自动控制 导论 第一讲 反馈 开环 闭环 课件'),
         (MOTOR_SELECTION_SLUG, MOTOR_SELECTION_TITLE, 'Teaching', '自动控制 电机 关节 轮毂 扭矩 转速 轮腿机器人'),
         ('news', 'News · 最新动态', 'News', '新闻 动态 消息'),
         (AIC_RESULTS_SLUG, AIC_RESULTS_TITLE, 'News', 'AIC 资格赛 决赛 排名 成绩'),
@@ -283,6 +287,8 @@ def search_index(papers, reviews, patents, projects, homepage, news_content, com
                 description = ' · '.join(emails) + ' · ' + text
         if block in COURSES or block == CAR_RACE_SLUG:
             url = 'teaching/' + block + '/'
+        elif block == LECTURE_01_SLUG:
+            url = f'{LECTURE_01_ROUTE}/'
         elif block == MOTOR_SELECTION_SLUG:
             url = f'{MOTOR_SELECTION_ROUTE}/'
         elif block in PCB_PRACTICES:
@@ -620,6 +626,9 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if source == MOTOR_SELECTION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={CONTENTS_VERSION}">'
                          f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>')
+    if slug == LECTURE_01_ROUTE:
+        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/lecture-notes.css">'
+                         f'\n    <script type="module" src="{prefix}assets/lecture-notes.mjs"></script>')
     if slug == READING_ROUTE:
         lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-images"></script>'
     return f'''<!doctype html>
@@ -944,13 +953,21 @@ def main():
         course_folder.mkdir(exist_ok=True)
         summary = {
             'robotics-applications': 'Course introduction, instructor information, teaching schedule, and robot platform resources.',
-            'automatic-control': 'A motor selection lesson and an interactive wheel-legged robot torque example.',
+            'automatic-control': 'Teaching schedule, lecture slides, and an interactive motor selection lesson.',
             'pcb-design': 'PCB mini labs on STM32 sensor acquisition, integrated motor drive and control, and USB expansion for Raspberry Pi.',
         }.get(course_id, 'Course details and materials will be added.')
         description = f'{title} at Shenzhen Polytechnic University. {summary}'
         (course_folder / 'index.html').write_text(content_page(homepage, course_content,
             'teaching/' + course_id, title, description, source=course_id))
         teaching_content += '\n' + course_content
+    lecture_content = (ROOT / 'data' / f'{LECTURE_01_SLUG}.html').read_text()
+    lecture_folder = ROOT / LECTURE_01_ROUTE
+    lecture_folder.mkdir(parents=True, exist_ok=True)
+    (lecture_folder / 'index.html').write_text(content_page(
+        homepage, lecture_content, LECTURE_01_ROUTE, LECTURE_01_TITLE,
+        'Slides and personal notes for the introductory lecture in Principles of Automatic Control.',
+        source=LECTURE_01_SLUG, back=('teaching/automatic-control/#teaching-schedule', 'Principles of Automatic Control')))
+    teaching_content += '\n' + lecture_content
     motor_selection_content = (ROOT / 'data' / f'{MOTOR_SELECTION_SLUG}.html').read_text()
     motor_selection_folder = ROOT / MOTOR_SELECTION_ROUTE
     motor_selection_folder.mkdir(parents=True, exist_ok=True)

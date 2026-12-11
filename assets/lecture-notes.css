@@ -1,0 +1,194 @@
+.lecture-page {
+  --lecture-ink: #202a40;
+  --lecture-muted: #5f6575;
+  --lecture-line: #e1e4ec;
+  --lecture-tint: #f7f8fc;
+  max-width: 1200px;
+  padding-top: clamp(20px, 3vw, 40px);
+}
+
+.lecture-page [hidden] { display: none !important; }
+
+.lecture-page h1 {
+  margin: 0 0 .35em;
+  color: var(--lecture-ink);
+  font-size: clamp(1.7rem, 3vw, 2.75rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.lecture-page > p {
+  max-width: 70ch;
+  margin: 0 0 .8em;
+  line-height: 1.55;
+}
+
+.lecture-page .lecture-subtitle {
+  margin-bottom: .75em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.lecture-slides {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lecture-line);
+}
+
+.lecture-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.lecture-section-heading h2 {
+  margin: 0;
+  color: var(--lecture-ink);
+  font-size: 1.25rem;
+}
+
+.lecture-section-heading a {
+  color: var(--accent);
+  text-underline-offset: .2em;
+  font-size: .88rem;
+}
+
+.lecture-hint, .lecture-status, .lecture-warning {
+  margin: 9px 0 12px;
+  color: var(--lecture-muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.lecture-warning, .lecture-status.is-error { color: #8a3426; }
+
+.lecture-toolbar {
+  position: sticky;
+  top: var(--header-offset, var(--header-height));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--lecture-line);
+  border-radius: 8px;
+  background: var(--lecture-tint);
+  color: var(--lecture-ink);
+  font-size: .88rem;
+}
+
+.lecture-jump, .lecture-export {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.lecture-jump { min-width: 0; }
+.lecture-jump label, .lecture-export { white-space: nowrap; }
+
+.lecture-jump select {
+  min-width: 0;
+  max-width: clamp(140px, 23vw, 360px);
+  padding: 7px 8px;
+  border: 1px solid #b9bfce;
+  border-radius: 5px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+#lecture-note-count { color: var(--lecture-muted); }
+
+#lecture-export {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+}
+
+#lecture-export:hover { background: #702253; }
+#lecture-export:disabled { opacity: .65; cursor: progress; }
+
+.lecture-list { margin: 14px 0 0; padding: 0; list-style: none; }
+
+.lecture-slide {
+  scroll-margin-top: 70px;
+  padding: 14px 0 19px;
+  border-bottom: 1px solid var(--lecture-line);
+}
+
+.lecture-slide h3 {
+  margin: 0 0 8px;
+  color: var(--lecture-ink);
+  font-size: .98rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lecture-slide-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(210px, 2fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.lecture-preview {
+  display: block;
+  align-self: start;
+  overflow: hidden;
+  border: 1px solid var(--lecture-line);
+  border-radius: 5px;
+  background: white;
+}
+
+.lecture-preview img { display: block; width: 100%; height: auto; }
+
+.lecture-note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lecture-note label { color: var(--lecture-ink); font-size: .88rem; font-weight: 700; }
+
+.lecture-note textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 112px;
+  padding: 10px;
+  resize: vertical;
+  border: 1px solid #b9bfce;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--lecture-ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.lecture-note textarea::placeholder { color: var(--lecture-muted); }
+.lecture-note textarea:focus-visible, .lecture-toolbar :focus-visible { outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .lecture-slide-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+}
+
+@media (max-width: 520px) {
+  .lecture-toolbar { flex-wrap: wrap; gap: 7px; padding: 8px; }
+  .lecture-jump, .lecture-export { width: 100%; justify-content: space-between; }
+  .lecture-jump select { max-width: min(58%, 18rem); }
+  .lecture-slide { scroll-margin-top: 112px; }
+}
+
+@media (max-height: 480px) {
+  .lecture-toolbar { position: static; }
+  .lecture-slide { scroll-margin-top: 0; }
+}
