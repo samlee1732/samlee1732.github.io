@@ -17,6 +17,9 @@ CAR_RACE_TITLE = 'Dragon Gate Leap · 鲤跃龙门专项备赛'
 MOTOR_SELECTION_SLUG = 'motor-selection'
 MOTOR_SELECTION_ROUTE = f'teaching/automatic-control/{MOTOR_SELECTION_SLUG}'
 MOTOR_SELECTION_TITLE = 'Motor Selection · 电机选型'
+READING_ROUTE = 'publications/reading'
+READING_TITLE = 'Recent Reads'
+READING_DESCRIPTION = 'Papers and articles I’ve been thinking about.'
 PCB_COURSE_ROUTE = 'teaching/pcb-design'
 PCB_PRACTICES = {
     'led-indicator-board': (
@@ -478,7 +481,39 @@ def publication_overview(papers, reviews, patents, projects):
     return ('      <section id="publication" class="publications" aria-labelledby="publication-heading" tabindex="-1">\n'
             '        <h1 id="publication-heading">Publication</h1>\n'
             + '        ' + author_legend() + '\n'
-            + groups + '\n      </section>')
+            + groups + '\n'
+            '        <p class="publication-reading"><a href="./reading/">Reading</a></p>\n'
+            '      </section>')
+
+
+def reading_overview(reads):
+    items = []
+    for entry in reads:
+        year = esc(str(entry['year']))
+        title = esc(entry['title'])
+        if entry.get('url'):
+            if urlsplit(entry['url']).scheme not in {'http', 'https'}:
+                raise ValueError('Reading links must use http or https.')
+            title = f'<a href="{esc(entry["url"])}">{title}</a>'
+        notes = '\n'.join(f'                <p>{esc(note)}</p>'
+                          for note in entry['note'].split('\n\n') if note.strip())
+        items.append(f'''          <li>
+            <time datetime="{year}">{year}</time>
+            <article>
+              <h2>{title}</h2>
+              <p class="reading-source">{esc(entry['source'])}</p>
+              <div class="reading-note">
+{notes}
+              </div>
+            </article>
+          </li>''')
+    listing = ('        <ol class="reading-list" role="list">\n' + '\n'.join(items) + '\n        </ol>'
+               if items else '        <p class="reading-empty">No reading notes yet.</p>')
+    return f'''      <section class="publications reading-page" aria-labelledby="reading-heading">
+        <h1 id="reading-heading">{READING_TITLE}</h1>
+        <p class="reading-intro">{READING_DESCRIPTION}</p>
+{listing}
+      </section>'''
 
 
 def site_header(homepage, prefix, current):
@@ -491,7 +526,7 @@ def site_header(homepage, prefix, current):
     return header
 
 
-def content_page(homepage, content, slug, title, description, source=None, back=None):
+def content_page(homepage, content, slug, title, description, source=None, back=None, *, indexable=True):
     prefix = '../' * (slug.count('/') + 1)
     is_course = slug.startswith('teaching/')
     is_publications = slug == 'publications'
@@ -506,10 +541,14 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         styles_version = '20261209-competition-cover-frame'
     elif slug == f'news/{AIC_RESULTS_SLUG}':
         styles_version = '20261209-aic-finalist-post'
+    elif slug in {'publications', READING_ROUTE}:
+        styles_version = '20261211-reading'
     header = site_header(homepage, prefix, section + '/')
     back_path, back_label = back or (('teaching/', 'Teaching') if is_course else ('', 'Homepage'))
     source = source or slug
-    source_notice = '' if is_publications else f'      <!-- Page content is maintained in data/{esc(source)}.html. -->\n'
+    source_extension = 'json' if slug == READING_ROUTE else 'html'
+    source_notice = '' if is_publications else f'      <!-- Page content is maintained in data/{esc(source)}.{source_extension}. -->\n'
+    robots = '' if indexable else '\n    <meta name="robots" content="noindex">'
     html_class = ' class="compact-page"' if compact else ''
     course_styles = (f'\n    <link rel="stylesheet" href="{prefix}assets/course-syllabus.css?v=20261124-robotics-lecture-resources">'
                      if source == 'robotics-applications' else '')
@@ -522,7 +561,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{esc(description)}">
+    <meta name="description" content="{esc(description)}">{robots}
     <meta name="theme-color" content="#92316f">
     <title>{esc(title)} | SenseDex Lab</title>
     <link rel="icon" href="{prefix}assets/sensedex-mark-small.png" type="image/png">
@@ -791,6 +830,12 @@ def main():
     (publications_folder / 'index.html').write_text(content_page(
         homepage, publications, 'publications', 'Publication',
         'Published papers, manuscripts under review, patents, and research projects from SenseDex Lab.'))
+    reads = json.loads((ROOT / 'data/reading.json').read_text(encoding='utf-8'))
+    reading_folder = ROOT / READING_ROUTE
+    reading_folder.mkdir(exist_ok=True)
+    (reading_folder / 'index.html').write_text(content_page(
+        homepage, reading_overview(reads), READING_ROUTE, READING_TITLE, READING_DESCRIPTION,
+        source='reading', back=('publications/#projects', 'Publication'), indexable=False))
     news_content = (ROOT / 'data/news.html').read_text()
     news_folder = ROOT / 'news'
     news_folder.mkdir(exist_ok=True)
