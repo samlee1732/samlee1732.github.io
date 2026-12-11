@@ -611,7 +611,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if slug == READING_ROUTE:
         styles_version = '20261211-reading-source-links'
     elif slug == 'teaching':
-        styles_version = '20261211-teaching-alignment'
+        styles_version = '20261211-teaching-reading-muted'
     elif slug == f'teaching/{CAR_RACE_SLUG}':
         styles_version = '20261209-competition-cover-frame'
     elif slug == f'news/{AIC_RESULTS_SLUG}':
