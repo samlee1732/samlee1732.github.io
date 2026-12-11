@@ -109,7 +109,7 @@ a { color: inherit; }
 .project-entry .project-program { margin: 0 0 8px; color: var(--muted); font-size: .9em; }
 .project-meta { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .project-status { background: #eaf4ee; color: #276342; }
-.teaching-reading a { color: #767676; text-decoration: none; }
+.teaching-reading a { color: #8a8a8a; text-decoration: none; }
 .teaching-reading a:is(:hover, :focus-visible) { color: var(--accent); }
 .reading-page > h1 { margin-bottom: .8em; }
 .reading-intro { margin: 0 0 1.6em; color: var(--muted); }
