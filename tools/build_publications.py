@@ -75,6 +75,8 @@ class PageContentsParser(HTMLParser):
         heading_id = attrs.get('aria-labelledby')
         if tag in {'section', 'article'} and heading_id:
             self.section_anchors[heading_id] = anchor
+        if 'data-contents-exclude' in attrs:
+            return
         label = attrs.get('data-contents-label')
         subsection = tag == 'h3' or 'data-contents-subsection' in attrs
         if label:

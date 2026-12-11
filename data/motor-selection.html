@@ -6,17 +6,17 @@
           <section id="selection-factors" aria-labelledby="selection-factors-heading">
             <h2 id="selection-factors-heading">四个要素</h2>
             <ol>
-              <li><strong>扭矩决定能带多大的负载。</strong> 持续承重、爬坡看额定工况下的可用扭矩，起跳和急加速看峰值扭矩、允许持续时间和重复频率。堵转扭矩是转速为零时的参数，持续静止支撑需核对电流和温升限制。</li>
-              <li><strong>转速决定能多快完成动作。</strong> 从目标车速或关节动作时间反算输出转速。手册上的空载转速对应几乎没有外部负载，带载时要查扭矩–转速曲线。</li>
-              <li><strong>减速比把电机工作点换算到输出轴。</strong> 减速比越大，同一电机转速对应的输出转速越低，可换来更大的输出扭矩。先确认参数标在电机轴还是减速后的输出轴。</li>
-              <li><strong>质量影响支撑负荷和加速惯量。</strong> 电机、减速器、驱动和安装件都要计入整机。位于轮端或腿端的质量对摆动惯量影响尤其明显，也要检查机构运动时的安装空间。</li>
+              <li><strong>扭矩：决定能带多大的负载。</strong> 持续承重、爬坡看额定工况下的可用扭矩，起跳和急加速看峰值扭矩、允许持续时间和重复频率。堵转扭矩是转速为零时的参数，持续静止支撑需核对电流和温升限制。</li>
+              <li><strong>转速：决定能多快完成动作。</strong> 从目标车速或关节动作时间反算输出转速。手册上的空载转速对应几乎没有外部负载，带载时要查扭矩–转速曲线。</li>
+              <li><strong>减速比：把电机工作点换算到输出轴。</strong> 减速比越大，同一电机转速对应的输出转速越低，可换来更大的输出扭矩。先确认参数标在电机轴还是减速后的输出轴。</li>
+              <li><strong>质量：影响支撑负荷和加速惯量。</strong> 电机、减速器、驱动和安装件都要计入整机。位于轮端或腿端的质量对摆动惯量影响尤其明显，也要检查机构运动时的安装空间。</li>
             </ol>
             <p><strong>读曲线时，把扭矩和转速当成一对。</strong> 在实际供电电压对应的曲线上，找到动作需要的转速，再读该转速下可用的扭矩。按持续和短时工况分别核对，并检查驱动电流、散热和反馈接口。</p>
           </section>
 
           <section id="motor-comparison" aria-labelledby="motor-comparison-heading">
-            <h2 id="motor-comparison-heading">电机型号总表</h2>
-            <p id="motor-comparison-notes">先按用途找型号，再比较相同工况下的参数。扭矩区分额定、峰值和堵转，<math><mrow><msub><mi>K</mi><mi>v</mi></msub></mrow></math> 是空载转速常数。带减速器的模组按输出端列值。表内“—”表示该项未列。</p>
+            <h2 id="motor-comparison-heading" data-contents-label="电机型号">电机型号总表</h2>
+            <p id="motor-comparison-notes">有刷和无刷电机都要核对扭矩，比较时区分额定、峰值和堵转工况。<math><mrow><msub><mi>K</mi><mi>v</mi></msub></mrow></math> 表示空载转速常数。两种电机都可以直驱或采用减速传动。直驱按 1∶1 计算，有减速器或外部传动时按实际速比计算。读取扭矩和转速时，先确认参数对应电机轴、减速器输出轴还是车轮端。表内“—”表示资料未列。</p>
             <div class="motor-table-wrap" role="region" aria-label="电机型号总表，可横向滚动" tabindex="0">
               <table class="motor-table motor-model-table" aria-describedby="motor-comparison-notes">
                 <thead>
@@ -32,13 +32,13 @@
                 </thead>
                 <tbody>
                   <tr id="brushless-motor-models"><th scope="rowgroup" colspan="7">赛用无刷行进电机</th></tr>
-                  <tr><th scope="row">BDS3620</th><td>—</td><td><math><mrow><msub><mi>K</mi><mi>v</mi></msub><mo>=</mo><mn>500</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">V</mi></mrow></mrow></math></td><td>—</td><td>—</td><td>7.4–12.4 V</td><td>第 22 届“鲤跃龙门”行进轮</td></tr>
-                  <tr><th scope="row">03-364-3</th><td>—</td><td><math><mrow><msub><mi>K</mi><mi>v</mi></msub><mo>=</mo><mn>3450</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">V</mi></mrow></mrow></math></td><td>—</td><td>—</td><td>1–3S 锂电池</td><td>C1/D1/F 车模，三相有感驱动</td></tr>
+                  <tr><th scope="row">BDS3620</th><td>V 型参考 0.12<br><small>工况未注明</small></td><td><math><mrow><msub><mi>K</mi><mi>v</mi></msub><mo>=</mo><mn>500</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">V</mi></mrow></mrow></math></td><td>—</td><td>—</td><td>7.4–12.4 V</td><td>第 22 届“鲤跃龙门”行进轮</td></tr>
+                  <tr><th scope="row">03-364-3</th><td>未列</td><td><math><mrow><msub><mi>K</mi><mi>v</mi></msub><mo>=</mo><mn>3450</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">V</mi></mrow></mrow></math></td><td>—</td><td>—</td><td>1–3S 锂电池</td><td>C1/D1/F 车模，三相有感驱动</td></tr>
                 </tbody>
                 <tbody>
                   <tr><th scope="rowgroup" colspan="7">赛用有刷行进电机</th></tr>
-                  <tr><th scope="row">RS-380<br><small>03-364-1</small></th><td>—</td><td>电机轴空载<br>15,000 rpm</td><td>—</td><td>—</td><td>额定 7.2 V</td><td>“曲径通幽”等组，配 H 桥</td></tr>
-                  <tr><th scope="row">RS370 减速电机</th><td>—</td><td>4000 rpm<br><small>车模目录值</small></td><td>4.4∶1</td><td>—</td><td>12 V</td><td>往届 Q 型独轮信标车模</td></tr>
+                  <tr><th scope="row">RS-380<br><small>03-364-1</small></th><td>未列</td><td>电机轴空载<br>15,000 rpm</td><td>—</td><td>—</td><td>额定 7.2 V</td><td>“曲径通幽”等组，配 H 桥</td></tr>
+                  <tr><th scope="row">RS370 减速电机</th><td>目录约 0.147<br><small>工况及轴端未注明</small></td><td>4000 rpm<br><small>车模目录值</small></td><td>4.4∶1</td><td>—</td><td>12 V</td><td>往届 Q 型独轮信标车模</td></tr>
                 </tbody>
                 <tbody>
                   <tr><th scope="rowgroup" colspan="7">赛用位置舵机</th></tr>
@@ -74,12 +74,13 @@
                 </tbody>
               </table>
             </div>
+            <p>0.12 N·m 是博思往届 V 型车模 500 Kv 配套电机的目录值，该目录未标具体件号。V 型实车使用 BDS3620 的记录见<a href="https://oshwhub.com/ytc0729/project_iwcnunoy">往届车队报告</a>。RS370 的目录值 1,500 gf·cm 约为 0.147 N·m。</p>
             <p>XC330 的堵转与空载数据取各型号的推荐电压。S-U400 的目录值为 <math><mrow><mn>7.9</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">f</mi><mo lspace="0em" rspace="0em">⋅</mo><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mo>≈</mo><mn>0.77</mn><mtext> </mtext><mrow><mi mathvariant="normal">N</mi><mo lspace="0em" rspace="0em">⋅</mo><mi mathvariant="normal">m</mi></mrow></mrow></math>，目录未给出连续工况。</p>
             <p><a href="https://www.dmbot.cn/index.php?c=category&amp;id=22">达妙关节电机目录</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171997757?sharerId=171997757&amp;sharerefer=PC&amp;sharesource=zhuoqingjoking97298&amp;sharetype=blogdetail">第 22 届博思配件表</a> · <a href="https://www.bds-tech.com/news/165.html">博思历届车模说明</a></p>
           </section>
 
           <section id="torque-demo" class="torque-demo" data-torque-demo aria-labelledby="torque-demo-heading">
-            <h2 id="torque-demo-heading" data-contents-label="扭矩演示">腿部姿态怎样改变关节扭矩？</h2>
+            <h2 id="torque-demo-heading" data-contents-label="扭矩">腿部姿态怎样改变关节扭矩？</h2>
             <p>拖动滑块，或播放姿态变化。两条腿平均承重，单侧用一根等效连杆表示。</p>
             <div class="torque-demo-layout">
               <figure class="torque-visual">
@@ -115,7 +116,7 @@
           </section>
 
           <section id="joint-sizing" aria-labelledby="joint-sizing-heading">
-            <h2 id="joint-sizing-heading" data-contents-label="腿关节">腿关节从扭矩和动作时间算起</h2>
+            <h2 id="joint-sizing-heading" data-contents-exclude>腿关节从扭矩和动作时间算起</h2>
             <p><strong>静态支撑。</strong> 6 kg 整车由两腿平均承重。取 20 cm 等效连杆和 30° 姿态，依次求单腿支撑力、有效力臂和关节静态扭矩。</p>
             <div class="motor-formula">
               <math display="block">
@@ -145,7 +146,7 @@
           </section>
 
           <section id="gear-reduction" aria-labelledby="gear-reduction-heading">
-            <h2 id="gear-reduction-heading" data-contents-label="减速比与减速器">从减速比看行星减速器和谐波减速器</h2>
+            <h2 id="gear-reduction-heading" data-contents-label="减速比">从减速比看行星减速器和谐波减速器</h2>
             <p><strong>先算输出端。</strong> 5∶1 表示电机输入轴转 5 圈，减速器输出轴转 1 圈。设减速比为 <math><mrow><mi>i</mi></mrow></math>，该工作点的正向传动效率为 <math><mrow><mi>η</mi></mrow></math>。下标 <math><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></math> 表示电机输入端，<math><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></math> 表示减速器输出端。</p>
             <div class="motor-formula">
               <math display="block">
@@ -191,7 +192,7 @@
           </section>
 
           <section id="wheel-sizing" aria-labelledby="wheel-sizing-heading">
-            <h2 id="wheel-sizing-heading" data-contents-label="行进轮">行进轮按带载车速选</h2>
+            <h2 id="wheel-sizing-heading" data-contents-label="转速">行进轮按带载车速选</h2>
             <p>车轮直径 <math><mrow><mi>D</mi></mrow></math> 用米，车速 <math><mrow><mi>v</mi></mrow></math> 用米每秒，算出的轮端转速 <math><mrow><mi>n</mi></mrow></math> 用 rpm。以直径 120 mm、车速 1.5 m/s 为例。</p>
             <div class="motor-formula">
               <math display="block">
@@ -206,7 +207,7 @@
           </section>
 
           <section id="motor-validation" aria-labelledby="motor-validation-heading">
-            <h2 id="motor-validation-heading" data-contents-label="台架验证">批量采购前完成一次单轴验证</h2>
+            <h2 id="motor-validation-heading" data-contents-exclude>批量采购前完成一次单轴验证</h2>
             <ol>
               <li><strong>列出工作点。</strong> 记录最重工况下的关节角度、扭矩和速度，区分持续支撑和短时起跳。把电机、齿轮、支架和电池质量计入整车。</li>
               <li><strong>核对驱动与电源。</strong> 确认母线电压、相电流限值和反馈接口。J4310 自带驱动，可用 CAN 测试关节响应。若实验目标是开发 FOC，选裸无刷电机、匹配的转子角度传感器和外置驱动。</li>
