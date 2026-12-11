@@ -76,6 +76,75 @@
 
 .motor-model-table thead th:first-child { background: var(--motor-surface); }
 
+.motor-purchase-form {
+  margin-top: 14px;
+  padding: clamp(12px, 2.4vw, 22px);
+  border: 1px solid var(--motor-border);
+  border-radius: 12px;
+  background: var(--motor-surface);
+}
+
+.purchase-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px 16px;
+}
+
+.purchase-lengths {
+  grid-column: span 2;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.purchase-lengths legend { padding: 0; color: var(--motor-title); font-size: .92em; font-weight: 600; }
+.purchase-length-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.purchase-field { display: grid; gap: 4px; min-width: 0; color: var(--motor-title); font-size: .92em; font-weight: 600; }
+.purchase-length-fields .purchase-field > label { color: var(--motor-muted); font-size: .9em; font-weight: 400; }
+.purchase-field :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid #d0c3cf;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--motor-title);
+  font: inherit;
+  font-weight: 400;
+}
+
+.purchase-submit {
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .9em;
+  font-weight: 700;
+  cursor: pointer;
+}
+.purchase-submit:hover { background: #772454; }
+.purchase-status:not(:empty) { margin-top: .55em; }
+.purchase-results { margin-top: .8em; }
+.purchase-summary { font-variant-numeric: tabular-nums; }
+.purchase-candidates { overflow-wrap: anywhere; }
+.purchase-assumptions {
+  margin-top: 14px;
+  padding: 7px 11px;
+  border: 1px solid var(--motor-border);
+  border-radius: 8px;
+  color: var(--motor-muted);
+  font-size: .9em;
+}
+.purchase-assumptions > summary { color: var(--motor-title); font-weight: 600; cursor: pointer; }
+.purchase-assumptions ul { margin: .65em 0 .2em; padding-inline-start: 1.5em; }
+
 .torque-demo {
   padding: clamp(14px, 2.5vw, 28px);
   border: 1px solid var(--motor-border);
@@ -149,6 +218,11 @@
 
 @media (max-width: 840px) {
   .torque-demo-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 650px) {
+  .purchase-fields { grid-template-columns: minmax(0, 1fr); }
+  .purchase-lengths { grid-column: auto; }
 }
 
 @media (max-width: 420px) {

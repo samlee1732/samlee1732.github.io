@@ -19,6 +19,7 @@ CAR_RACE_TITLE = 'Dragon Gate Leap · 鲤跃龙门专项备赛'
 MOTOR_SELECTION_SLUG = 'motor-selection'
 MOTOR_SELECTION_ROUTE = f'teaching/automatic-control/{MOTOR_SELECTION_SLUG}'
 MOTOR_SELECTION_TITLE = 'Motor Selection · 电机选型'
+MOTOR_PURCHASE_VERSION = '20261211-motor-purchase'
 CONTROL_COURSE_ROUTE = 'teaching/automatic-control'
 CONTROL_LECTURE_TEMPLATE = 'automatic-control-lecture'
 LECTURE_NOTES_VERSION = '20261211-multiple-lectures'
@@ -644,8 +645,9 @@ def content_page(homepage, content, slug, title, description, source=None, back=
                           f'\n    <script src="{prefix}assets/page-contents.js?v={CONTENTS_VERSION}" defer></script>')
     lesson_assets = ''
     if source == MOTOR_SELECTION_SLUG:
-        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={CONTENTS_VERSION}">'
-                         f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>')
+        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={MOTOR_PURCHASE_VERSION}">'
+                         f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>'
+                         f'\n    <script type="module" src="{prefix}assets/motor-purchase.js?v={MOTOR_PURCHASE_VERSION}"></script>')
     if source == CONTROL_LECTURE_TEMPLATE:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/lecture-notes.css">'
                          f'\n    <script type="module" src="{prefix}assets/lecture-notes.mjs?v={LECTURE_NOTES_VERSION}"></script>')

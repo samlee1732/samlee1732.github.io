@@ -14,6 +14,68 @@
             <p><strong>读曲线时，把扭矩和转速当成一对。</strong> 在实际供电电压对应的曲线上，找到动作需要的转速，再读该转速下可用的扭矩。按持续和短时工况分别核对，并检查驱动电流、散热和反馈接口。</p>
           </section>
 
+          <section id="motor-purchase" aria-labelledby="motor-purchase-heading">
+            <h2 id="motor-purchase-heading" data-contents-label="采购建议">采购建议</h2>
+            <p>填入整机目标和腿部尺寸，按单个关节、单个行进轮的输出端指标初筛电机。</p>
+            <form id="motor-purchase-form" class="motor-purchase-form">
+              <div class="purchase-fields">
+                <div class="purchase-field">
+                  <label for="purchase-mass">整机目标重量</label>
+                  <select id="purchase-mass" name="massKg">
+                    <option value="3">3 kg</option>
+                    <option value="5" selected>5 kg</option>
+                    <option value="8">8 kg</option>
+                  </select>
+                </div>
+                <fieldset class="purchase-lengths">
+                  <legend>大腿与小腿长度</legend>
+                  <div class="purchase-length-fields">
+                    <div class="purchase-field">
+                      <label for="purchase-thigh">大腿 (cm)</label>
+                      <input id="purchase-thigh" name="thighCm" type="number" min="3" max="40" step="any" value="10" inputmode="decimal" required>
+                    </div>
+                    <div class="purchase-field">
+                      <label for="purchase-shin">小腿 (cm)</label>
+                      <input id="purchase-shin" name="shinCm" type="number" min="3" max="40" step="any" value="10" inputmode="decimal" required>
+                    </div>
+                  </div>
+                </fieldset>
+                <div class="purchase-field">
+                  <label for="purchase-structure">腿部结构</label>
+                  <select id="purchase-structure" name="structure">
+                    <option value="serial" selected>串联</option>
+                    <option value="five-bar">五连杆并联</option>
+                  </select>
+                </div>
+                <div class="purchase-field">
+                  <label for="purchase-jump">期望跳跃高度</label>
+                  <select id="purchase-jump" name="jumpCm">
+                    <option value="10" selected>10 cm</option>
+                    <option value="20">20 cm</option>
+                    <option value="30">30 cm</option>
+                  </select>
+                </div>
+                <div class="purchase-field">
+                  <label for="purchase-speed">最大行驶速度 (m/s)</label>
+                  <input id="purchase-speed" name="speedMps" type="number" min="0.1" max="10" step="any" value="1.5" inputmode="decimal" required>
+                </div>
+              </div>
+              <button type="submit" class="purchase-submit">计算采购建议</button>
+            </form>
+            <p id="motor-purchase-status" class="purchase-status" role="status" aria-live="polite"></p>
+            <div id="motor-purchase-results" class="purchase-results" hidden></div>
+            <details class="purchase-assumptions">
+              <summary>估算条件</summary>
+              <ul>
+                <li>两腿平均承重，按匀加速推蹬估算，跳高指离地后质心的上升量。推蹬从有效竖直行程的 35% 处到 80% 处，轮端水平偏移取总腿长的 10%。</li>
+                <li>串联按两个转动关节建模。五连杆按对称几何建模，两侧上杆等长、两侧下杆等长，机身驱动轴间距取大腿长度的 30%。推蹬在最长的连续非奇异区间内估算。</li>
+                <li>行进工况按两轮等分载荷，轮径 120 mm、坡度 5°、滚动阻力系数 0.03，短时加速度 1 m/s²。扭矩目标含 30% 裕量。</li>
+                <li>连杆惯量和落地冲击需另行校核。采购前用实际 CAD 几何复算，按厂家曲线核对带载转速、允许峰值时间、传动效率和散热。</li>
+              </ul>
+            </details>
+            <noscript><p>请启用 JavaScript 使用采购估算器。</p></noscript>
+          </section>
+
           <section id="motor-comparison" aria-labelledby="motor-comparison-heading">
             <h2 id="motor-comparison-heading" data-contents-label="电机型号">电机型号总表</h2>
             <p id="motor-comparison-notes">有刷和无刷电机都要核对扭矩，比较时区分额定、峰值和堵转工况。<math><mrow><msub><mi>K</mi><mi>v</mi></msub></mrow></math> 表示空载转速常数。两种电机都可以直驱或采用减速传动。直驱按 1∶1 计算，有减速器或外部传动时按实际速比计算。读取扭矩和转速时，先确认参数对应电机轴、减速器输出轴还是车轮端。表内“—”表示资料未列。</p>
