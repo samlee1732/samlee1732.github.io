@@ -650,7 +650,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/lecture-notes.css">'
                          f'\n    <script type="module" src="{prefix}assets/lecture-notes.mjs?v={LECTURE_NOTES_VERSION}"></script>')
     if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
-        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-reading-details"></script>'
+        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-reading-categories"></script>'
     return f'''<!doctype html>
 <html lang="en"{html_class}>
   <head>

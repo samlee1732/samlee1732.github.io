@@ -1,4 +1,4 @@
-import { READING_CATEGORIES } from './reading-categories.js';
+import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-categories';
 
 (() => {
   const status = document.querySelector('#reading-status');
