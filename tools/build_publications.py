@@ -47,7 +47,7 @@ COURSES = {
     'pcb-design': ('PCB Design', '印制电路板设计'),
 }
 CONTENTS_SOURCES = COURSES.keys() | {f'pcb-{lab}' for lab in PCB_PRACTICES} | {
-    'teaching', MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, AIC_RESULTS_SLUG,
+    MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, AIC_RESULTS_SLUG,
 }
 CONTENTS_VERSION = '20261211-shared-contents'
 esc = html.escape
@@ -593,7 +593,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         'teaching': '20261124-smartcar-guide',
     }.get(section, '20261124-compact-pages-2' if compact else '20261114-teaching-competitions')
     if slug == READING_ROUTE:
-        styles_version = '20261211-reading-categories'
+        styles_version = '20261211-reading-images'
     elif slug == 'teaching':
         styles_version = '20261211-reading-teaching'
     elif slug == f'teaching/{CAR_RACE_SLUG}':
@@ -621,7 +621,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={CONTENTS_VERSION}">'
                          f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>')
     if slug == READING_ROUTE:
-        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-categories"></script>'
+        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-images"></script>'
     return f'''<!doctype html>
 <html lang="en"{html_class}>
   <head>

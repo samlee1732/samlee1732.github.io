@@ -19,6 +19,22 @@ import { READING_CATEGORIES } from './reading-categories.js';
     return element;
   }
 
+  function readingFigure(image) {
+    if (!image || typeof image.path !== 'string' || !/^assets\/reading\/[a-f0-9]{64}\.webp$/.test(image.path)) return null;
+    const figure = textElement('figure', '', 'reading-figure');
+    const photo = document.createElement('img');
+    photo.src = `../../${image.path}`;
+    photo.alt = typeof image.alt === 'string' ? image.alt : '';
+    photo.loading = 'lazy';
+    photo.decoding = 'async';
+    if (Number.isInteger(image.width) && Number.isInteger(image.height) && image.width > 0 && image.height > 0) {
+      photo.width = image.width;
+      photo.height = image.height;
+    }
+    figure.append(photo);
+    return figure;
+  }
+
   function readingItem(entry) {
     const item = document.createElement('li');
     const year = textElement('time', entry.year);
@@ -42,6 +58,8 @@ import { READING_CATEGORIES } from './reading-categories.js';
     }
 
     article.append(heading, source, notes);
+    const figure = readingFigure(entry.image);
+    if (figure) article.append(figure);
     item.append(year, article);
     return item;
   }

@@ -36,7 +36,7 @@ Open [http://127.0.0.1:8080](http://127.0.0.1:8080). Use the local server so tha
 | `data/publications.json` | Published papers and their resources |
 | `data/under-review.json` | Manuscripts under review |
 | `data/patents.json` / `data/projects.json` | Patents and research projects |
-| `data/reading.json` | Recent Reads entries under Teaching, with `year`, `title`, `source`, `note`, and optional `category` and `url`. The page loads this file directly. |
+| `data/reading.json` | Recent Reads entries under Teaching, with `year`, `title`, `source`, `note`, and optional `category`, `url`, and `image`. The page loads this file directly. |
 | `data/team.html` | Team members and alumni |
 | `data/teaching.html` | Teaching overview |
 | `data/robotics-applications.html` | Robotics and Applications course |
