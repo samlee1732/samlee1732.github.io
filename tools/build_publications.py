@@ -532,8 +532,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
                      if source == 'robotics-applications' else '')
     lesson_assets = ''
     if source == MOTOR_SELECTION_SLUG:
-        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css">'
-                         f'\n    <script src="{prefix}assets/motor-selection.js" defer></script>')
+        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v=20261211-contents">'
+                         f'\n    <script src="{prefix}assets/motor-selection.js?v=20261211-contents" defer></script>')
     if slug == READING_ROUTE:
         lesson_assets = f'\n    <script src="{prefix}assets/reading.js" defer></script>'
     return f'''<!doctype html>
