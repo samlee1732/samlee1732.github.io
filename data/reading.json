@@ -3,12 +3,13 @@
     "year": 2026,
     "category": "planning-control",
     "title": "Deformable Linear Objects Following",
-    "url": "https://mingrui-yu.github.io/DLO_following/",
+    "url": "https://arxiv.org/pdf/2403.12676",
     "image": {
       "path": "assets/reading/861e56723ede580b1f5044aabf77904ed1f14f3a3c4ed2ee35bebdaa1b90eac8.webp",
       "alt": "",
       "width": 614,
       "height": 335
-    }
+    },
+    "source": "https://mingrui-yu.github.io/DLO_following/"
   }
 ]
