@@ -12,6 +12,10 @@ import { READING_CATEGORIES } from './reading-categories.js';
     return categoryLabels.has(entry.category) ? entry.category : uncategorized;
   }
 
+  function trimmedText(value) {
+    return typeof value === 'string' ? value.trim() : '';
+  }
+
   function textElement(tag, value, className = '') {
     const element = document.createElement(tag);
     element.textContent = value;
@@ -37,30 +41,44 @@ import { READING_CATEGORIES } from './reading-categories.js';
 
   function readingItem(entry) {
     const item = document.createElement('li');
-    const year = textElement('time', entry.year);
-    year.dateTime = entry.year;
+    const yearValue = typeof entry.year === 'number' ? String(entry.year) : trimmedText(entry.year);
+    if (/^[1-9]\d{3}$/.test(yearValue)) {
+      const year = textElement('time', yearValue);
+      year.dateTime = yearValue;
+      item.append(year);
+    } else {
+      // Reserve the year column so undated entries align with dated ones.
+      const spacer = document.createElement('span');
+      spacer.setAttribute('aria-hidden', 'true');
+      item.append(spacer);
+    }
 
     const article = document.createElement('article');
-    const heading = textElement('h2', entry.title);
-    if (typeof entry.url === 'string' && /^https?:\/\//i.test(entry.url)) {
-      const link = textElement('a', entry.title);
-      link.href = entry.url;
-      heading.replaceChildren(link);
+    const title = trimmedText(entry.title) || 'Untitled note';
+    const heading = textElement('h2', title);
+    const url = trimmedText(entry.url);
+    if (/^https?:\/\//i.test(url)) {
+      const link = textElement('a', title);
+      link.href = url;
+      if (link.hostname) heading.replaceChildren(link);
+    }
+    article.append(heading);
+
+    const metadata = [trimmedText(entry.source), categoryLabels.get(entry.category)].filter(Boolean).join(' · ');
+    if (metadata) article.append(textElement('p', metadata, 'reading-source'));
+    const note = trimmedText(entry.note);
+    if (note) {
+      const notes = document.createElement('div');
+      notes.className = 'reading-note';
+      for (const paragraph of note.split(/\r?\n[\t ]*\r?\n/)) {
+        if (paragraph.trim()) notes.append(textElement('p', paragraph.trim()));
+      }
+      article.append(notes);
     }
 
-    const source = textElement('p', entry.source, 'reading-source');
-    const category = categoryLabels.get(entry.category);
-    if (category) source.append(' · ', category);
-    const notes = document.createElement('div');
-    notes.className = 'reading-note';
-    for (const paragraph of entry.note.trim().split(/\r?\n[\t ]*\r?\n/)) {
-      if (paragraph.trim()) notes.append(textElement('p', paragraph.trim()));
-    }
-
-    article.append(heading, source, notes);
     const figure = readingFigure(entry.image);
     if (figure) article.append(figure);
-    item.append(year, article);
+    item.append(article);
     return item;
   }
 
@@ -89,8 +107,9 @@ import { READING_CATEGORIES } from './reading-categories.js';
     try {
       const response = await fetch('../../data/reading.json', { cache: 'no-cache' });
       if (!response.ok) throw new Error('Unable to load reading notes.');
-      const entries = await response.json();
-      if (!Array.isArray(entries)) throw new Error('Expected a reading list.');
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error('Expected a reading list.');
+      const entries = data.filter(entry => entry && typeof entry === 'object' && !Array.isArray(entry));
       prepareFilter(entries);
       renderEntries(entries);
     } catch {
