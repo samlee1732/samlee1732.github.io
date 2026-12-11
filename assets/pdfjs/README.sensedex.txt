@@ -10,6 +10,8 @@ Iframe URL format (relative to the publication page):
 ../../assets/pdfjs/web/viewer.html?profile=PAPER_ID&file=../../publications/PDF_FILENAME#zoom=auto
 Encode the query separator as &amp; in HTML. Keep the existing accessible iframe title and responsive 600px reader container.
 
+Reading note viewers open public arXiv PDFs directly. The origin check also allows canonical HTTPS arXiv PDF URLs with modern paper IDs. The browser still requires the remote host's CORS permission.
+
 Profile / allowed PDF / outline source:
 activespn / activespn.pdf / measured heading positions, 8 pages
 activespn2 / activespn2-author.pdf / native named section destinations plus measured abstract, 14 pages

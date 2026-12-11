@@ -25674,8 +25674,15 @@ PDFPrintServiceFactory.initGlobals(PDFViewerApplication);
     if (HOSTED_VIEWER_ORIGINS.has(viewerOrigin)) {
       return;
     }
-    const fileOrigin = URL.parse(file, window.location)?.origin;
-    if (fileOrigin === viewerOrigin) {
+    const fileURL = URL.parse(file, window.location);
+    if (fileURL?.origin === viewerOrigin) {
+      return;
+    }
+    // Public arXiv PDFs permit cross-origin reading. Keep all other external
+    // documents subject to the viewer's origin check.
+    if (fileURL?.origin === "https://arxiv.org" && !fileURL.username &&
+        !fileURL.password && !fileURL.search &&
+        /^\/pdf\/\d{4}\.\d{4,5}(?:v\d+)?$/.test(fileURL.pathname)) {
       return;
     }
     const ex = new Error("file origin does not match viewer's");

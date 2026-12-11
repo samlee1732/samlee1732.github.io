@@ -290,6 +290,46 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     outline.hidden = false;
   }
 
+  function readingPdf(entry, title) {
+    const original = readingLink(trimmedText(entry.url), '在新标签页打开');
+    if (!original) return null;
+
+    const pdf = new URL(original.href);
+    if (pdf.username || pdf.password) return null;
+    if (pdf.origin === 'https://arxiv.org' && /^\/(?:abs|pdf)\/\d{4}\.\d{4,5}(?:v\d+)?(?:\.pdf)?$/.test(pdf.pathname)) {
+      pdf.pathname = pdf.pathname.replace(/^\/abs\//, '/pdf/').replace(/\.pdf$/, '');
+      pdf.search = '';
+      pdf.hash = '';
+    } else if (pdf.origin !== location.origin || !/\.pdf$/i.test(pdf.pathname)) {
+      return null;
+    }
+
+    const viewer = new URL('./pdfjs/web/viewer.html', import.meta.url);
+    viewer.searchParams.set('file', pdf.href);
+    const pageMode = matchMedia('(min-width: 961px)').matches ? 'bookmarks' : 'none';
+    viewer.hash = `zoom=auto&pagemode=${pageMode}`;
+    original.href = pdf.href;
+    original.target = '_blank';
+    original.rel = 'noopener noreferrer';
+
+    const section = textElement('section', '', 'paper-section reading-pdf');
+    section.id = 'reading-pdf';
+    section.tabIndex = -1;
+    section.setAttribute('aria-labelledby', 'reading-pdf-heading');
+    const heading = textElement('h2', '原文 PDF');
+    heading.id = 'reading-pdf-heading';
+    const header = textElement('div', '', 'paper-section-heading');
+    header.lang = 'zh-CN';
+    header.append(heading, original);
+
+    const frame = textElement('iframe', '', 'paper-pdf-viewer');
+    frame.title = `PDF: ${title}`;
+    frame.loading = 'lazy';
+    frame.src = viewer.href;
+    section.append(header, frame);
+    return section;
+  }
+
   function renderDetail(entries) {
     const query = new URLSearchParams(location.search);
     const id = query.get('id');
@@ -311,6 +351,11 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     if (content.hasChildNodes()) detail.append(content);
     const gallery = additional.filter(image => !placed.has(image.path));
     if (gallery.length) detail.append(readingGallery(gallery));
+    const pdf = readingPdf(entry, title);
+    if (pdf) {
+      detail.append(pdf);
+      sections.push({ id: pdf.id, title: '原文 PDF', level: 2 });
+    }
     detail.hidden = false;
     status.hidden = true;
     renderReadingOutline(sections);
