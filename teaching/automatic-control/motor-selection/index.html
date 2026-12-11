@@ -62,6 +62,7 @@
 
           <nav class="motor-section-nav" aria-label="本页目录">
             <a href="#selection-factors">选型要素</a>
+            <a href="#motor-comparison">电机型号总表</a>
             <a href="#torque-demo">扭矩演示</a>
             <a href="#joint-sizing">腿关节</a>
             <a href="#gear-reduction">减速比与减速器</a>
@@ -126,22 +127,7 @@
             <p><strong>动作速度。</strong> 0.25 s 转过 90°，平均输出转速为 60 rpm。若由静止出发、到位时停下，并用对称的三角速度曲线，峰值为 120 rpm。选型时要核对实际轨迹中同时出现的扭矩和转速。</p>
 
             <h3>读关节电机的额定值</h3>
-            <p>下表按达妙样本的规格整理。扭矩和转速都以减速器输出端计，减速比已体现在这些参数中。额定扭矩对应厂商指定的连续工况，峰值扭矩要再核对持续时间、相电流和散热条件。</p>
-            <div class="motor-table-wrap" role="region" aria-label="达妙关节电机型号比较" tabindex="0">
-              <table class="motor-table">
-                <caption>关节电机示例 · 默认 24 V 型号</caption>
-                <thead>
-                  <tr><th scope="col">型号</th><th scope="col">额定扭矩<br>(N·m)</th><th scope="col">峰值扭矩<br>(N·m)</th><th scope="col">额定转速<br>(rpm)</th><th scope="col">减速比</th><th scope="col">质量<br>(g)</th></tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row">DM-J3507-2EC</th><td>0.8</td><td>3</td><td>150</td><td>7∶1</td><td>约 150</td></tr>
-                  <tr><th scope="row">DM-J4310-2EC V1.2</th><td>3.5</td><td>12.5</td><td>120</td><td>10∶1</td><td>约 325</td></tr>
-                  <tr><th scope="row">DM-J6006-2EC</th><td>4</td><td>11</td><td>150</td><td>6∶1</td><td>约 335</td></tr>
-                  <tr><th scope="row">DM-J4340-2EC V1.1</th><td>12</td><td>40</td><td>36</td><td>40∶1</td><td>约 362</td></tr>
-                  <tr><th scope="row">DM-J8006-2EC V1.1</th><td>8</td><td>20</td><td>120</td><td>6∶1</td><td>约 559</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <p>达妙关节模组的扭矩和转速都按减速后的输出端计。额定扭矩对应厂商指定的连续工况，峰值扭矩要再核对持续时间、相电流和散热条件。 <a href="#joint-motor-models">看总表中的关节模组</a></p>
             <p>在 2.94 N·m 的静态算例中，J4310 V1.2 已用到约 84% 的额定扭矩。J6006 的额定转速更高，可一起比较带载伸腿时间。若四个关节从 J4310 换为 J8006，仅关节电机就增重约 0.94 kg，需要把增重计回整车负载。</p>
           </section>
 
@@ -186,69 +172,94 @@
 
           <section id="dynamixel-xc330" aria-labelledby="dynamixel-xc330-heading">
             <h2 id="dynamixel-xc330-heading">DYNAMIXEL XC330 智能舵机怎么选</h2>
-            <p>XC330 将直流电机、减速齿轮、绝对编码器和控制器装在一起，采用半双工 TTL 总线和 DYNAMIXEL Protocol 2.0，可读回位置、速度和电流等数据。两款 288 型的减速比相同，供电范围和总线逻辑电平各有区别。</p>
-            <div class="motor-table-wrap" role="region" aria-label="DYNAMIXEL XC330 两款 288 型对比" tabindex="0">
-              <table class="motor-table">
-                <caption>扭矩、电流和转速均取各型号在推荐电压下的规格</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">参数</th>
-                    <th scope="col"><a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/">XC330-M288-T</a></th>
-                    <th scope="col"><a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/">XC330-T288-T</a></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row">推荐供电</th><td>5.0 V</td><td>11.1 V</td></tr>
-                  <tr><th scope="row">允许供电</th><td>3.7–6.0 V</td><td>6.5–12.0 V</td></tr>
-                  <tr><th scope="row">总线逻辑电平</th><td>3.3 V，兼容 5 V</td><td>5 V</td></tr>
-                  <tr><th scope="row">减速比</th><td>288.35∶1</td><td>288.35∶1</td></tr>
-                  <tr><th scope="row">堵转扭矩及电流</th><td>0.93 N·m，1.80 A</td><td>0.92 N·m，0.80 A</td></tr>
-                  <tr><th scope="row">空载转速</th><td>81 rpm</td><td>65 rpm</td></tr>
-                  <tr><th scope="row">质量</th><td>23 g</td><td>23 g</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>两款的堵转扭矩均低于上文的 2.94 N·m 静态支撑需求，可以用于轻载关节、夹爪或位置闭环实验。若想用同一外形获得更高转速，可比较 180.62∶1 的 181 型。M181 在 5.0 V 下空载 129 rpm，T181 在 11.1 V 下空载 104 rpm，两款的堵转扭矩均低于对应的 288 型。选定型号后再读手册的带载曲线、核对持续负载和供电上限。常见 3S 锂电池充满可达 12.6 V，超过 T288 的 12.0 V 上限。</p>
-            <p><a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-m181/">XC330-M181-T 手册</a> · <a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-t181/">XC330-T181-T 手册</a> · <a href="https://emanual.robotis.com/docs/en/reference/dxl-selection-guide/">ROBOTIS 选型指南</a></p>
+            <p>XC330 集成直流电机、减速齿轮、绝对编码器和控制器，采用半双工 TTL 总线和 DYNAMIXEL Protocol 2.0，可读回位置、速度和电流。读总表时先分清 M、T 的供电和逻辑电平，再对照同一电压下 181、288 两种减速比的空载转速和堵转扭矩。</p>
+            <p>四款的堵转扭矩均低于上文的 2.94 N·m 静态支撑需求，可以用于轻载关节、夹爪或位置闭环实验。用 3S 锂电池供电时，满充可达 12.6 V，超过 T 系列的 12.0 V 上限。 <a href="#dynamixel-motor-models">看总表中的 XC330</a> · <a href="https://emanual.robotis.com/docs/en/reference/dxl-selection-guide/">ROBOTIS 选型指南</a></p>
           </section>
 
           <section id="wheel-sizing" aria-labelledby="wheel-sizing-heading">
             <h2 id="wheel-sizing-heading">行进轮按带载车速选</h2>
             <p>车轮直径为 <var>D</var>、目标车速为 <var>v</var>，轮端转速 <var>n</var> = 60<var>v</var>/(π<var>D</var>)。直径 120 mm、车速 1.5 m/s 时，轮端约需 239 rpm。扭矩的初算可把加速、坡度及滚阻所需的总牵引力乘以轮半径，再按左右轮分配，另外校核平衡纠偏和制动。</p>
-            <ul>
-              <li><strong>DM-H6215。</strong> 厂商 V2 手册给出的额定点为 1 N·m、120 rpm，320 rpm 为空载最大转速。120 mm 轮在额定转速下约为 0.75 m/s。若需在 1.5 m/s 时持续牵引，应核对 239 rpm 对应的可用扭矩。</li>
-              <li><strong>DM-H3510。</strong> V2.1 手册给出的额定点为 0.10 N·m、500 rpm，空载最大 1700 rpm。采购或复现实验时记录型号和手册版本，避免把旧图册与新版电机的参数混用。</li>
-            </ul>
+            <p>以 DM-H6215 为例，120 mm 轮在额定转速下约为 0.75 m/s。若需在 1.5 m/s 时持续牵引，应核对 239 rpm 对应的可用扭矩。采购或复现实验时记录手册版本。 <a href="#hub-motor-models">看总表中的轮毂电机</a></p>
           </section>
 
           <section id="race-motors" aria-labelledby="race-motors-heading">
             <h2 id="race-motors-heading">智能车竞赛里的无刷电机、有刷电机和舵机</h2>
             <p>无刷和有刷指电机的换向方式。舵机集成反馈和驱动，用于控制输出轴位置，内部可用有刷或无刷电机。</p>
-            <div class="motor-table-wrap" role="region" aria-label="智能车赛用执行器的型号与选型提示" tabindex="0">
-              <table class="motor-table">
+            <ul>
+              <li><strong>无刷。</strong> <var>K</var><sub>v</sub> 用于粗估空载转速。轮腿平衡还要检查低速换向、制动、驱动相电流和传感器接口。</li>
+              <li><strong>有刷。</strong> 确认转速数值对应电机轴还是减速输出轴，按启动、换向与堵转的电流校核 H 桥和限流设置。</li>
+              <li><strong>舵机。</strong> 对照同一供电电压下的扭矩和每转 60° 所需时间，再实测带载动作，核对角度范围、控制信号和电源峰值电流。</li>
+            </ul>
+            <p>比赛采购按当届专项细则核对准用料号、驱动芯片和自制电路要求。 <a href="#brushless-motor-models">看总表中的赛用型号</a> · <a href="../../national-intelligent-car-race/">鲤跃龙门专项备赛</a></p>
+          </section>
+
+          <section id="motor-comparison" aria-labelledby="motor-comparison-heading">
+            <h2 id="motor-comparison-heading">电机型号总表</h2>
+            <p id="motor-comparison-notes">先按用途找型号，再比较相同工况下的参数。扭矩区分额定、峰值和堵转，<var>K</var><sub>v</sub> 是空载转速常数。带减速器的模组按输出端列值。表内“—”表示该项未列。</p>
+            <div class="motor-table-wrap" role="region" aria-label="电机型号总表，可横向滚动" tabindex="0">
+              <table class="motor-table motor-model-table" aria-describedby="motor-comparison-notes">
                 <thead>
-                  <tr><th scope="col">类别</th><th scope="col">赛用实例</th><th scope="col">看哪些参数</th></tr>
+                  <tr>
+                    <th scope="col">型号</th>
+                    <th scope="col">扭矩<br>(N·m)</th>
+                    <th scope="col">速度指标</th>
+                    <th scope="col">减速比</th>
+                    <th scope="col">质量<br>(g)</th>
+                    <th scope="col">供电</th>
+                    <th scope="col">用途及接口</th>
+                  </tr>
                 </thead>
                 <tbody>
+                  <tr id="joint-motor-models"><th scope="rowgroup" colspan="7">达妙关节模组</th></tr>
+                  <tr><th scope="row">DM-J3507-2EC</th><td>额定 0.8<br>峰值 3</td><td>额定 150 rpm</td><td>7∶1</td><td>约 150</td><td>24 V 型</td><td>轻载关节</td></tr>
+                  <tr><th scope="row"><a href="https://wiki.aifitlab.com/damiao-docs/dm-j4310-2ec-v12-motor-instruction-manual">DM-J4310-2EC V1.2</a></th><td>额定 3.5<br>峰值 12.5</td><td>额定 120 rpm</td><td>10∶1</td><td>约 325</td><td>24 V 型</td><td>轮腿关节算例</td></tr>
+                  <tr><th scope="row">DM-J6006-2EC</th><td>额定 4<br>峰值 11</td><td>额定 150 rpm</td><td>6∶1</td><td>约 335</td><td>24 V 型</td><td>关节快速伸缩</td></tr>
+                  <tr><th scope="row">DM-J4340-2EC V1.1</th><td>额定 12<br>峰值 40</td><td>额定 36 rpm</td><td>40∶1</td><td>约 362</td><td>24 V 型</td><td>低速、大扭矩关节</td></tr>
+                  <tr><th scope="row">DM-J8006-2EC V1.1</th><td>额定 8<br>峰值 20</td><td>额定 120 rpm</td><td>6∶1</td><td>约 559</td><td>24 V 型</td><td>较高负载关节</td></tr>
+                </tbody>
+                <tbody>
+                  <tr id="hub-motor-models"><th scope="rowgroup" colspan="7">达妙轮毂电机</th></tr>
+                  <tr><th scope="row">DM-H6215</th><td>额定 1<br>峰值 2</td><td>额定 120 rpm<br>最高空载 320 rpm</td><td>1∶1</td><td>360</td><td>额定 24 V</td><td>轮端直驱，V2 手册</td></tr>
+                  <tr><th scope="row">DM-H3510</th><td>额定 0.10<br>峰值 0.454</td><td>额定 500 rpm<br>最高空载 1700 rpm</td><td>1∶1</td><td>约 116</td><td>额定 24 V</td><td>轮端直驱，V2.1 手册</td></tr>
+                </tbody>
+                <tbody>
+                  <tr id="dynamixel-motor-models"><th scope="rowgroup" colspan="7">DYNAMIXEL 总线舵机</th></tr>
                   <tr>
-                    <th scope="row">无刷直流电机</th>
-                    <td>BDS3620 用于第 22 届“鲤跃龙门”的行进轮。博思目录另列 C1/D1/F 车模的有感无刷电机 03-364-3，<var>K</var><sub>v</sub> 为 3450 rpm/V。</td>
-                    <td>看供电、带载转速和扭矩、驱动相电流，以及霍尔或编码器接口。<var>K</var><sub>v</sub> 只适合粗估空载转速，轮腿平衡还要验证低速换向与制动。</td>
+                    <th scope="row"><a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/">XC330-M288-T</a></th>
+                    <td>堵转 0.93<br>对应 1.80 A</td><td>空载 81 rpm</td><td>288.35∶1</td><td>23</td><td>推荐 5.0 V<br>范围 3.7–6.0 V</td><td>TTL 逻辑 3.3 V，兼容 5 V</td>
                   </tr>
                   <tr>
-                    <th scope="row">有刷直流电机</th>
-                    <td>第 22 届配件表列有 RS-380（03-364-1，7.2 V），例如用于“曲径通幽”。往届博思 Q 型独轮信标车模的行进轮使用 RS370 有刷减速电机。</td>
-                    <td>确认转速是在电机轴还是在减速箱输出轴。按启动、换向及堵转可能出现的电流校核 H 桥、电源和限流设置。</td>
+                    <th scope="row"><a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/">XC330-T288-T</a></th>
+                    <td>堵转 0.92<br>对应 0.80 A</td><td>空载 65 rpm</td><td>288.35∶1</td><td>23</td><td>推荐 11.1 V<br>范围 6.5–12.0 V</td><td>TTL 逻辑 5 V</td>
                   </tr>
                   <tr>
-                    <th scope="row">舵机</th>
-                    <td>BDS300 用于第 22 届“鲤跃龙门”的腿部机构，目录标为 7.4 V 下 0.13 s/60°。S-U400 可用于“曲径通幽”等组别的车模转向。</td>
-                    <td>对照同一供电电压下的扭矩和每转 60° 所需时间，再实测带载动作时间。核对动作角范围、控制信号和电源峰值电流。</td>
+                    <th scope="row"><a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-m181/">XC330-M181-T</a></th>
+                    <td>堵转 0.60<br>对应 1.80 A</td><td>空载 129 rpm</td><td>180.62∶1</td><td>23</td><td>推荐 5.0 V<br>范围 3.7–6.0 V</td><td>TTL 逻辑 3.3 V，兼容 5 V</td>
                   </tr>
+                  <tr>
+                    <th scope="row"><a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-t181/">XC330-T181-T</a></th>
+                    <td>堵转 0.76<br>对应 0.80 A</td><td>空载 104 rpm</td><td>180.62∶1</td><td>23</td><td>推荐 11.1 V<br>范围 6.5–12.0 V</td><td>TTL 逻辑 5 V</td>
+                  </tr>
+                </tbody>
+                <tbody>
+                  <tr id="brushless-motor-models"><th scope="rowgroup" colspan="7">赛用无刷行进电机</th></tr>
+                  <tr><th scope="row">BDS3620</th><td>—</td><td><var>K</var><sub>v</sub> 500 rpm/V</td><td>—</td><td>—</td><td>7.4–12.4 V</td><td>第 22 届“鲤跃龙门”行进轮</td></tr>
+                  <tr><th scope="row">03-364-3</th><td>—</td><td><var>K</var><sub>v</sub> 3450 rpm/V</td><td>—</td><td>—</td><td>1–3S 锂电池</td><td>C1/D1/F 车模，三相有感驱动</td></tr>
+                </tbody>
+                <tbody>
+                  <tr><th scope="rowgroup" colspan="7">赛用有刷行进电机</th></tr>
+                  <tr><th scope="row">RS-380<br><small>03-364-1</small></th><td>—</td><td>电机轴空载<br>15,000 rpm</td><td>—</td><td>—</td><td>额定 7.2 V</td><td>“曲径通幽”等组，配 H 桥</td></tr>
+                  <tr><th scope="row">RS370 减速电机</th><td>—</td><td>4000 rpm<br><small>车模目录值</small></td><td>4.4∶1</td><td>—</td><td>12 V</td><td>往届 Q 型独轮信标车模</td></tr>
+                </tbody>
+                <tbody>
+                  <tr><th scope="rowgroup" colspan="7">赛用位置舵机</th></tr>
+                  <tr><th scope="row">BDS300</th><td>—</td><td>0.13 s/60°<br><small>7.4 V</small></td><td>—</td><td>60</td><td>7.4 V</td><td>第 22 届“鲤跃龙门”腿部机构</td></tr>
+                  <tr><th scope="row">S-U400</th><td>目录约 0.77<br><small>7.4 V</small></td><td>0.13 s/60°<br><small>7.4 V</small></td><td>—</td><td>—</td><td>6.0–7.4 V</td><td>“曲径通幽”等组车模转向</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>比赛采购按当届组别的专项细则核对准用料号、驱动芯片和自制电路要求。 <a href="../../national-intelligent-car-race/">鲤跃龙门专项备赛</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171997757?sharerId=171997757&amp;sharerefer=PC&amp;sharesource=zhuoqingjoking97298&amp;sharetype=blogdetail">第 22 届博思配件表</a> · <a href="https://www.bds-tech.com/news/165.html">博思历届车模说明</a></p>
+            <p>XC330 的堵转与空载数据取各型号的推荐电压。S-U400 的扭矩由目录的 7.9 kgf·cm 换算，目录未给出连续工况。</p>
+            <p><a href="https://www.dmbot.cn/index.php?c=category&amp;id=22">达妙关节电机目录</a> · <a href="https://blog.csdn.net/zhuoqingjoking97298/article/details/171997757?sharerId=171997757&amp;sharerefer=PC&amp;sharesource=zhuoqingjoking97298&amp;sharetype=blogdetail">第 22 届博思配件表</a> · <a href="https://www.bds-tech.com/news/165.html">博思历届车模说明</a></p>
           </section>
 
           <section id="motor-validation" aria-labelledby="motor-validation-heading">

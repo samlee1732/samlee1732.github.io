@@ -60,6 +60,32 @@
 .motor-table th[scope="row"] { white-space: nowrap; }
 .motor-table td { font-variant-numeric: tabular-nums; }
 
+.motor-model-table {
+  min-width: 820px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .9rem;
+}
+
+.motor-model-table th,
+.motor-model-table td { vertical-align: top; }
+
+.motor-model-table th[scope="rowgroup"] {
+  background: var(--motor-surface);
+  color: var(--motor-title);
+}
+
+.motor-model-table thead th:first-child,
+.motor-model-table th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  border-inline-end: 1px solid var(--motor-border);
+  background: #fff;
+}
+
+.motor-model-table thead th:first-child { background: var(--motor-surface); }
+
 .torque-demo {
   padding: clamp(14px, 2.5vw, 28px);
   border: 1px solid var(--motor-border);
