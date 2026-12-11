@@ -7,7 +7,8 @@ const status = document.querySelector('#lecture-status');
 const storageWarning = document.querySelector('#lecture-storage-warning');
 const noteCount = document.querySelector('#lecture-note-count');
 
-const deckFolder = new URL('./teaching/automatic-control/lecture-01/', import.meta.url);
+const deckUrl = new URL(originalLink.href);
+const deckFolder = new URL('.', deckUrl);
 const storagePrefix = 'sensedex:automatic-control:lecture-01:notes:v1:';
 const notes = new Map();
 
@@ -45,6 +46,7 @@ function slideEntry(title, number) {
   heading.append(titleText);
 
   const url = new URL('slides/' + id + '.webp', deckFolder);
+  url.search = deckUrl.search;
   const preview = element('a', 'lecture-preview');
   preview.href = url.href;
   preview.target = '_blank';
