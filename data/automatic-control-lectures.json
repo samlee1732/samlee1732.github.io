@@ -1,0 +1,99 @@
+[
+  {
+    "number": 1,
+    "title": "Introduction to Automatic Control",
+    "titleZh": "自动控制导论",
+    "deck": "introduction-to-automatic-control.pptx",
+    "description": "Explore the history of automatic control, feedback, and the difference between open-loop and closed-loop systems."
+  },
+  {
+    "number": 2,
+    "title": "Mathematical Modeling of Control Systems I",
+    "titleZh": "控制系统的数学模型（一）",
+    "deck": "lecture-02.pptx"
+  },
+  {
+    "number": 3,
+    "title": "Mathematical Modeling of Control Systems II",
+    "titleZh": "控制系统的数学模型（二）",
+    "deck": "lecture-03.pptx"
+  },
+  {
+    "number": 4,
+    "title": "Mathematical Modeling of Control Systems III",
+    "titleZh": "控制系统的数学模型（三）",
+    "deck": "lecture-04.pptx"
+  },
+  {
+    "number": 5,
+    "title": "Analysis of First-Order Linear Systems",
+    "titleZh": "一阶线性系统分析",
+    "deck": "lecture-05.pptx"
+  },
+  {
+    "number": 6,
+    "title": "Performance of Feedback Control Systems II",
+    "titleZh": "反馈控制系统的性能（二）",
+    "deck": "lecture-06.pptx"
+  },
+  {
+    "number": 8,
+    "title": "Stability of Linear Feedback Systems",
+    "titleZh": "线性反馈系统的稳定性",
+    "deck": "lecture-08.pptx"
+  },
+  {
+    "number": 9,
+    "title": "The Root Locus Method I",
+    "titleZh": "根轨迹法（一）",
+    "deck": "lecture-09.pptx"
+  },
+  {
+    "number": 10,
+    "title": "The Root Locus Method II",
+    "titleZh": "根轨迹法（二）",
+    "deck": "lecture-10.pptx"
+  },
+  {
+    "number": 11,
+    "title": "PID Controllers",
+    "titleZh": "PID 控制器",
+    "deck": "lecture-11.pptx"
+  },
+  {
+    "number": 12,
+    "title": "Frequency Response Methods I",
+    "titleZh": "频率响应法（一）",
+    "deck": "lecture-12.pptx"
+  },
+  {
+    "number": 13,
+    "title": "Frequency Response Methods II",
+    "titleZh": "频率响应法（二）",
+    "deck": "lecture-13.pptx"
+  },
+  {
+    "number": 14,
+    "title": "Stability Analysis in the Frequency Domain",
+    "titleZh": "频域稳定性分析",
+    "deck": "lecture-14.pptx"
+  },
+  {
+    "number": 15,
+    "title": "Frequency-Domain Performance Specifications I",
+    "titleZh": "频域性能指标（一）",
+    "deck": "lecture-15.pptx"
+  },
+  {
+    "number": 16,
+    "title": "Frequency-Domain Performance Specifications and Cascade Compensation",
+    "titleZh": "频域性能指标与串联校正",
+    "deck": "lecture-16.pptx"
+  },
+  {
+    "number": 17,
+    "title": "Design of Cascade Compensation Networks",
+    "titleZh": "串联校正网络设计",
+    "deck": "lecture-17.pptx"
+  }
+]

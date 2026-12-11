@@ -3,8 +3,10 @@
 import html
 import json
 import re
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
+from string import Template
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,9 +19,9 @@ CAR_RACE_TITLE = 'Dragon Gate Leap · 鲤跃龙门专项备赛'
 MOTOR_SELECTION_SLUG = 'motor-selection'
 MOTOR_SELECTION_ROUTE = f'teaching/automatic-control/{MOTOR_SELECTION_SLUG}'
 MOTOR_SELECTION_TITLE = 'Motor Selection · 电机选型'
-LECTURE_01_SLUG = 'lecture-01'
-LECTURE_01_ROUTE = f'teaching/automatic-control/{LECTURE_01_SLUG}'
-LECTURE_01_TITLE = 'Lecture 01: Introduction to Automatic Control'
+CONTROL_COURSE_ROUTE = 'teaching/automatic-control'
+CONTROL_LECTURE_TEMPLATE = 'automatic-control-lecture'
+LECTURE_NOTES_VERSION = '20261211-multiple-lectures'
 READING_ROUTE = 'teaching/reading'
 READING_TITLE = 'Recent Reads'
 READING_DESCRIPTION = 'Papers and articles I’ve been thinking about.'
@@ -131,7 +133,7 @@ class SearchTextParser(HTMLParser):
     VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
                  'link', 'meta', 'param', 'source', 'track', 'wbr'}
     SECTION_IDS = {'contact', 'research-interests', 'news', 'competitions', 'team', 'teaching',
-                   AIC_RESULTS_SLUG, CAR_RACE_SLUG, MOTOR_SELECTION_SLUG, LECTURE_01_SLUG} | COURSES.keys() | PCB_PRACTICES.keys()
+                   AIC_RESULTS_SLUG, CAR_RACE_SLUG, MOTOR_SELECTION_SLUG} | COURSES.keys() | PCB_PRACTICES.keys()
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -177,7 +179,7 @@ class SearchTextParser(HTMLParser):
             self.blocks[self.active].append(data)
 
 
-def search_index(papers, reviews, patents, projects, homepage, news_content, competitions_content, team_content, teaching_content):
+def search_index(papers, reviews, patents, projects, homepage, news_content, competitions_content, team_content, teaching_content, control_lectures):
     """Use one shared index on the homepage and all publication detail pages."""
     entries = []
     for paper in papers:
@@ -259,7 +261,6 @@ def search_index(papers, reviews, patents, projects, homepage, news_content, com
         ('competitions', 'Student Competitions · 指导学生竞赛', 'Teaching',
          '比赛 竞赛 学生 团队 指导教师 成果 图片 数控机床装调与技术改造 吴雨清 宗德宁 邝伟源 魏胜 李森 全国大学生智能汽车竞赛'),
         (CAR_RACE_SLUG, CAR_RACE_TITLE, 'Teaching', '全国大学生智能汽车竞赛 智能车 备赛 赛题'),
-        (LECTURE_01_SLUG, f'{LECTURE_01_TITLE} · 自动控制导论', 'Teaching', '自动控制 导论 第一讲 反馈 开环 闭环 课件'),
         (MOTOR_SELECTION_SLUG, MOTOR_SELECTION_TITLE, 'Teaching', '自动控制 电机 关节 轮毂 扭矩 转速 轮腿机器人'),
         ('news', 'News · 最新动态', 'News', '新闻 动态 消息'),
         (AIC_RESULTS_SLUG, AIC_RESULTS_TITLE, 'News', 'AIC 资格赛 决赛 排名 成绩'),
@@ -287,8 +288,6 @@ def search_index(papers, reviews, patents, projects, homepage, news_content, com
                 description = ' · '.join(emails) + ' · ' + text
         if block in COURSES or block == CAR_RACE_SLUG:
             url = 'teaching/' + block + '/'
-        elif block == LECTURE_01_SLUG:
-            url = f'{LECTURE_01_ROUTE}/'
         elif block == MOTOR_SELECTION_SLUG:
             url = f'{MOTOR_SELECTION_ROUTE}/'
         elif block in PCB_PRACTICES:
@@ -302,6 +301,15 @@ def search_index(papers, reviews, patents, projects, homepage, news_content, com
         entry = {'title': title, 'text': text + ' ' + keywords, 'description': description,
                  'url': url, 'kind': kind}
         entries.append(entry)
+    for lecture in control_lectures:
+        description = lecture.get('description') or f"Lecture slides and personal notes for {lecture['title']}."
+        entries.append({
+            'title': f"{lecture['label']} · {lecture['titleZh']}",
+            'text': f"{description} Principles of Automatic Control 自动控制原理 授课 课件 {lecture['titleZh']}",
+            'description': description,
+            'url': f"{CONTROL_COURSE_ROUTE}/{lecture['slug']}/",
+            'kind': 'Teaching',
+        })
     return entries
 
 
@@ -626,9 +634,9 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if source == MOTOR_SELECTION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={CONTENTS_VERSION}">'
                          f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>')
-    if slug == LECTURE_01_ROUTE:
+    if source == CONTROL_LECTURE_TEMPLATE:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/lecture-notes.css">'
-                         f'\n    <script type="module" src="{prefix}assets/lecture-notes.mjs?v=a2f54045bd77"></script>')
+                         f'\n    <script type="module" src="{prefix}assets/lecture-notes.mjs?v={LECTURE_NOTES_VERSION}"></script>')
     if slug == READING_ROUTE:
         lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-images"></script>'
     return f'''<!doctype html>
@@ -655,6 +663,60 @@ def content_page(homepage, content, slug, title, description, source=None, back=
   </body>
 </html>
 '''
+
+
+def load_control_lectures():
+    catalog_path = ROOT / 'data/automatic-control-lectures.json'
+    catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
+    lectures = {}
+    for lecture in catalog:
+        number = lecture['number']
+        deck_name = lecture['deck']
+        if type(number) is not int or not 1 <= number <= 99 or number in lectures:
+            raise ValueError(f'Invalid or duplicate control lecture number: {number}')
+        if not re.fullmatch(r'[a-zA-Z0-9_-]+\.pptx', deck_name):
+            raise ValueError(f'Invalid lecture deck filename: {deck_name}')
+        slug = f'lecture-{number:02d}'
+        assets = Path('assets/teaching/automatic-control') / slug
+        manifest = json.loads((ROOT / assets / 'slides.json').read_text(encoding='utf-8'))
+        if not isinstance(manifest, list) or not manifest or not all(isinstance(title, str) for title in manifest):
+            raise ValueError(f'Invalid slide list for {slug}')
+        for position, _ in enumerate(manifest, start=1):
+            preview = ROOT / assets / 'slides' / f'slide-{position:02d}.webp'
+            if not preview.is_file():
+                raise FileNotFoundError(preview)
+        digest = sha256()
+        with (ROOT / assets / deck_name).open('rb') as deck:
+            for chunk in iter(lambda: deck.read(1 << 20), b''):
+                digest.update(chunk)
+        lectures[number] = {
+            **lecture,
+            'slug': slug,
+            'label': f"Lecture {number:02d}: {lecture['title']}",
+            'deck_asset': (assets / deck_name).as_posix() + '?v=' + digest.hexdigest()[:12],
+        }
+    return [lectures[number] for number in sorted(lectures)]
+
+
+def lecture_schedule(lectures):
+    items = (
+        f'            <li><a href="./{lecture["slug"]}/"><strong>{esc(lecture["label"])}</strong></a> '
+        f'<span lang="zh-CN">· {esc(lecture["titleZh"])}</span></li>'
+        for lecture in lectures
+    )
+    return '          <ul>\n' + '\n'.join(items) + '\n          </ul>'
+
+
+def lecture_content(template, lecture):
+    description = lecture.get('description')
+    return template.substitute(
+        slug=lecture['slug'],
+        label=esc(lecture['label']),
+        subtitle=esc(f"第 {lecture['number']} 讲 · {lecture['titleZh']}"),
+        introduction=f'        <p>{esc(description)}</p>\n' if description else '',
+        deck_href=esc('../../../' + lecture['deck_asset']),
+        download_name=esc(f"Lecture {lecture['number']:02d} - {lecture['title']}.pptx"),
+    )
 
 
 def news_page(homepage, content):
@@ -947,8 +1009,12 @@ def main():
         'Rules, a wheel-legged robot design, and a six-week preparation plan for Dragon Gate Leap in the 22nd intelligent car race.',
         source=CAR_RACE_SLUG, back=(f'teaching/#{CAR_RACE_SLUG}', 'Teaching')))
     teaching_content += '\n' + car_race_content
+    control_lectures = load_control_lectures()
     for course_id, (title, _) in COURSES.items():
         course_content = (ROOT / 'data' / (course_id + '.html')).read_text()
+        if course_id == 'automatic-control':
+            course_content = course_content.replace(
+                '          <!-- automatic-control-lecture-schedule -->', lecture_schedule(control_lectures))
         course_folder = teaching_folder / course_id
         course_folder.mkdir(exist_ok=True)
         summary = {
@@ -960,14 +1026,16 @@ def main():
         (course_folder / 'index.html').write_text(content_page(homepage, course_content,
             'teaching/' + course_id, title, description, source=course_id))
         teaching_content += '\n' + course_content
-    lecture_content = (ROOT / 'data' / f'{LECTURE_01_SLUG}.html').read_text()
-    lecture_folder = ROOT / LECTURE_01_ROUTE
-    lecture_folder.mkdir(parents=True, exist_ok=True)
-    (lecture_folder / 'index.html').write_text(content_page(
-        homepage, lecture_content, LECTURE_01_ROUTE, LECTURE_01_TITLE,
-        'Slides and personal notes for the introductory lecture in Principles of Automatic Control.',
-        source=LECTURE_01_SLUG, back=('teaching/automatic-control/#teaching-schedule', 'Principles of Automatic Control')))
-    teaching_content += '\n' + lecture_content
+    lecture_template = Template((ROOT / 'data' / f'{CONTROL_LECTURE_TEMPLATE}.html').read_text(encoding='utf-8'))
+    for lecture in control_lectures:
+        route = f"{CONTROL_COURSE_ROUTE}/{lecture['slug']}"
+        lecture_folder = ROOT / route
+        lecture_folder.mkdir(parents=True, exist_ok=True)
+        (lecture_folder / 'index.html').write_text(content_page(
+            homepage, lecture_content(lecture_template, lecture), route, lecture['label'],
+            lecture.get('description') or f"Slides and personal notes for {lecture['title']}.",
+            source=CONTROL_LECTURE_TEMPLATE,
+            back=(f'{CONTROL_COURSE_ROUTE}/#teaching-schedule', 'Principles of Automatic Control')))
     motor_selection_content = (ROOT / 'data' / f'{MOTOR_SELECTION_SLUG}.html').read_text()
     motor_selection_folder = ROOT / MOTOR_SELECTION_ROUTE
     motor_selection_folder.mkdir(parents=True, exist_ok=True)
@@ -996,7 +1064,7 @@ def main():
         folder = publications_folder / paper['id']
         folder.mkdir(parents=True, exist_ok=True)
         (folder / 'index.html').write_text(review_detail(paper, homepage))
-    entries = search_index(papers, reviews, patents, projects, homepage, news_content, competitions_content, team_content, teaching_content)
+    entries = search_index(papers, reviews, patents, projects, homepage, news_content, competitions_content, team_content, teaching_content, control_lectures)
     (ROOT / 'assets/search-index.json').write_text(
         json.dumps(entries, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Generated Publication, Team, Teaching (including competitions), News, {len(COURSES)} course pages, a legacy competition redirect, {len(reviews)} under-review entries, {len(patents)} patent entries, {len(projects)} project entries, {len(papers) + len(review_pages)} detail pages, {len(papers)} BibTeX files, and {len(entries)} search records.')

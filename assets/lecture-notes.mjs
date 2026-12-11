@@ -9,7 +9,8 @@ const noteCount = document.querySelector('#lecture-note-count');
 
 const deckUrl = new URL(originalLink.href);
 const deckFolder = new URL('.', deckUrl);
-const storagePrefix = 'sensedex:automatic-control:lecture-01:notes:v1:';
+const lecture = document.querySelector('.lecture-page');
+const storagePrefix = 'sensedex:automatic-control:' + lecture.id + ':notes:v1:';
 const notes = new Map();
 
 function element(tag, className, text) {
@@ -107,7 +108,9 @@ function selectFragment() {
 async function loadSlides() {
   showStatus('Loading slides…');
   try {
-    const response = await fetch(new URL('slides.json', deckFolder));
+    const manifestUrl = new URL('slides.json', deckFolder);
+    manifestUrl.search = deckUrl.search;
+    const response = await fetch(manifestUrl);
     if (!response.ok) throw new Error('Could not load the slide list.');
     const titles = await response.json();
     if (!Array.isArray(titles) || !titles.length || !titles.every(title => typeof title === 'string')) {
