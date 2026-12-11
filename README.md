@@ -36,7 +36,7 @@ Open [http://127.0.0.1:8080](http://127.0.0.1:8080). Use the local server so tha
 | `data/publications.json` | Published papers and their resources |
 | `data/under-review.json` | Manuscripts under review |
 | `data/patents.json` / `data/projects.json` | Patents and research projects |
-| `data/reading.json` | Recent Reads entries under Teaching. All fields are optional. In `images`, the first image is the cover and later images appear in the expandable gallery. Existing entries with a single `image` still display. |
+| `data/reading.json` | Recent Reads entries under Teaching. All fields are optional. In `images`, the first image is the cover and later images appear in the expandable gallery. Existing entries with a single `image` still display. For a URL in `source`, set `sourceLabel` to give the link a custom label. |
 | `data/team.html` | Team members and alumni |
 | `data/teaching.html` | Teaching overview |
 | `data/robotics-applications.html` | Robotics and Applications course |

@@ -129,6 +129,7 @@ a { color: inherit; }
 .reading-list h2 a { color: inherit; text-decoration: none; }
 .reading-list h2 a:is(:hover, :focus-visible) { color: var(--accent); }
 .reading-source { margin: .2em 0 .55em; }
+.reading-source a { color: var(--accent); text-decoration: none; }
 .reading-note p { margin: 0; white-space: pre-line; }
 .reading-note p + p { margin-top: .65em; }
 .reading-figure { display: flex; align-items: flex-start; gap: clamp(.55em, 2vw, 1em); margin: 0; }

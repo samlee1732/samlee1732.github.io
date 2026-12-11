@@ -23,6 +23,13 @@ import { READING_CATEGORIES } from './reading-categories.js';
     return element;
   }
 
+  function readingLink(url, label) {
+    if (!/^https?:\/\//i.test(url)) return null;
+    const link = textElement('a', label);
+    link.href = url;
+    return link.hostname ? link : null;
+  }
+
   function validReadingImage(image) {
     return typeof image?.path === 'string' && /^assets\/reading\/[a-f0-9]{64}\.webp$/.test(image.path);
   }
@@ -86,16 +93,18 @@ import { READING_CATEGORIES } from './reading-categories.js';
     const content = document.createElement('div');
     const title = trimmedText(entry.title) || 'Untitled note';
     const heading = textElement('h2', title);
-    const url = trimmedText(entry.url);
-    if (/^https?:\/\//i.test(url)) {
-      const link = textElement('a', title);
-      link.href = url;
-      if (link.hostname) heading.replaceChildren(link);
-    }
+    const titleLink = readingLink(trimmedText(entry.url), title);
+    if (titleLink) heading.replaceChildren(titleLink);
     content.append(heading);
 
-    const metadata = [trimmedText(entry.source), categoryLabels.get(entry.category)].filter(Boolean).join(' · ');
-    if (metadata) content.append(textElement('p', metadata, 'reading-source'));
+    const source = trimmedText(entry.source);
+    const category = categoryLabels.get(entry.category);
+    if (source || category) {
+      const metadata = textElement('p', '', 'reading-source');
+      if (source) metadata.append(readingLink(source, trimmedText(entry.sourceLabel) || 'Source Link') ?? source);
+      if (category) metadata.append(source ? ' · ' : '', category);
+      content.append(metadata);
+    }
     const note = trimmedText(entry.note);
     if (note) {
       const notes = document.createElement('div');
