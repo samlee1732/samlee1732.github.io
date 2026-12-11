@@ -16,6 +16,40 @@ import { READING_CATEGORIES } from './reading-categories.js';
     return typeof value === 'string' ? value.trim() : '';
   }
 
+  function sourcePublication(source) {
+    const text = trimmedText(source).normalize('NFKC').replace(/ +/g, ' ');
+    const parenthetical = text.match(/\(([^()]*)\)$/);
+    const citation = (parenthetical?.[1].trim() ?? text).match(/^(.+?) +([1-9]\d{3})$/);
+    if (!citation) return null;
+    const [, venue, year] = citation;
+    // Infer only from a citation with an abbreviation, not an ordinary title ending in a year.
+    return venue === venue.toUpperCase()
+      && venue.split(/ +/).every(part => /[A-Z].*[A-Z]/.test(part) || ['&', '+', '/'].includes(part))
+      ? { venue, year } : null;
+  }
+
+  function publishedTitle(entry) {
+    const title = trimmedText(entry.title) || 'Untitled note';
+    let venue = trimmedText(entry.venue).normalize('NFKC').replace(/ +/g, ' ');
+    let year = typeof entry.publicationYear === 'number'
+      ? String(entry.publicationYear) : trimmedText(entry.publicationYear).normalize('NFKC');
+    if (!venue || !year) {
+      const citation = sourcePublication(entry.source);
+      if (citation && (!venue || venue.toLowerCase() === citation.venue.toLowerCase()) && (!year || year === citation.year)) {
+        venue ||= citation.venue;
+        year ||= citation.year;
+      }
+    }
+    if (!/^[A-Za-z0-9][A-Za-z0-9 .&+/-]{0,39}$/.test(venue) || !/[A-Za-z]/.test(venue) || !/^[1-9]\d{3}$/.test(year)) return title;
+
+    const citation = `${venue} ${year}`;
+    const existingTag = title.match(/[（(]([^()（）]*)[）)]$/);
+    const existingCitation = trimmedText(existingTag?.[1]).normalize('NFKC').replace(/ +/g, ' ');
+    const baseTitle = existingCitation.toLowerCase() === citation.toLowerCase()
+      ? title.slice(0, existingTag.index).trimEnd() : title;
+    return `${baseTitle} (${citation})`.trimStart();
+  }
+
   function textElement(tag, value, className = '') {
     const element = document.createElement(tag);
     element.textContent = value;
@@ -91,7 +125,7 @@ import { READING_CATEGORIES } from './reading-categories.js';
 
     const article = document.createElement('article');
     const content = document.createElement('div');
-    const title = trimmedText(entry.title) || 'Untitled note';
+    const title = publishedTitle(entry);
     const heading = textElement('h2', title);
     const titleLink = readingLink(trimmedText(entry.url), title);
     if (titleLink) heading.replaceChildren(titleLink);

@@ -1,6 +1,8 @@
 [
   {
     "year": 2026,
+    "publicationYear": 2024,
+    "venue": "IROS",
     "category": "planning-control",
     "title": "Deformable Linear Objects Following",
     "url": "https://arxiv.org/pdf/2403.12676",
