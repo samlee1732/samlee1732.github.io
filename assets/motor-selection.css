@@ -45,12 +45,16 @@
 
 .motor-section-nav a:hover { background: var(--motor-surface); text-decoration: underline; }
 
-.motor-selection p.motor-formula {
+.motor-selection .motor-formula {
+  margin: .8em 0;
   padding: .6em 1em;
   border-inline-start: 3px solid var(--accent);
   background: var(--motor-surface);
   color: var(--motor-title);
+  overflow-x: auto;
 }
+
+.motor-formula mjx-container[display="true"] { margin: .25em 0; }
 
 .motor-table-wrap { overflow-x: auto; margin: 12px 0; }
 .motor-table { width: 100%; min-width: 560px; border-collapse: collapse; }
