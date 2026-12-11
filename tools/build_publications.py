@@ -46,7 +46,80 @@ COURSES = {
     'mechanical-design': ('Mechanical Design', '机械设计'),
     'pcb-design': ('PCB Design', '印制电路板设计'),
 }
+CONTENTS_SOURCES = COURSES.keys() | {f'pcb-{lab}' for lab in PCB_PRACTICES} | {
+    'teaching', MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, AIC_RESULTS_SLUG,
+}
+CONTENTS_VERSION = '20261211-shared-contents'
 esc = html.escape
+
+
+class PageContentsParser(HTMLParser):
+    """Read directory entries from section headings and explicitly labeled anchors."""
+
+    def __init__(self):
+        super().__init__()
+        self.entries = []
+        self.section_anchors = {}
+        self.heading = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        anchor = attrs.get('id')
+        if not anchor:
+            return
+        heading_id = attrs.get('aria-labelledby')
+        if tag in {'section', 'article'} and heading_id:
+            self.section_anchors[heading_id] = anchor
+        label = attrs.get('data-contents-label')
+        subsection = tag == 'h3' or 'data-contents-subsection' in attrs
+        if label:
+            self.entries.append((anchor, label, subsection))
+        elif tag in {'h2', 'h3'}:
+            self.heading = (tag, anchor, [])
+
+    def handle_data(self, data):
+        if self.heading:
+            self.heading[2].append(data)
+
+    def handle_endtag(self, tag):
+        if self.heading and self.heading[0] == tag:
+            _, anchor, parts = self.heading
+            self.entries.append((anchor, ' '.join(''.join(parts).split()), tag == 'h3'))
+            self.heading = None
+
+
+def with_page_contents(content, title):
+    parser = PageContentsParser()
+    parser.feed(content)
+    parser.close()
+    groups = []
+    for anchor, label, subsection in parser.entries:
+        target = parser.section_anchors.get(anchor, anchor)
+        link = f'<a href="#{esc(target)}">{esc(label)}</a>'
+        if subsection and groups:
+            groups[-1][1].append(link)
+        else:
+            groups.append((link, []))
+    if not groups:
+        raise ValueError('A page with a chapter directory must have at least one entry.')
+    items = []
+    for link, children in groups:
+        nested = '<ul>' + ''.join(f'<li>{child}</li>' for child in children) + '</ul>' if children else ''
+        items.append(f'              <li>{link}{nested}</li>')
+    item_markup = '\n'.join(items)
+    return f'''      <div class="page-with-contents">
+        <nav class="page-contents" aria-label="{esc(title)}">
+          <details open data-page-contents>
+            <summary>{esc(title)}</summary>
+            <ul>
+{item_markup}
+            </ul>
+          </details>
+        </nav>
+        <div class="page-contents-body">
+{content.rstrip()}
+        </div>
+      </div>'''
 
 
 class SearchTextParser(HTMLParser):
@@ -528,12 +601,19 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     source_notice = '' if is_publications else f'      <!-- Page content is maintained in data/{esc(source)}.{source_extension}. -->\n'
     robots = '' if indexable else '\n    <meta name="robots" content="noindex">'
     html_class = ' class="compact-page"' if compact else ''
-    course_styles = (f'\n    <link rel="stylesheet" href="{prefix}assets/course-syllabus.css?v=20261124-robotics-lecture-resources">'
+    course_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/course-syllabus.css?v=20261124-robotics-lecture-resources">'
                      if source == 'robotics-applications' else '')
+    contents_class = ''
+    if source in CONTENTS_SOURCES:
+        contents_class = ' contents-page'
+        title_in_chinese = source in {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG} or slug.startswith(f'{PCB_COURSE_ROUTE}/')
+        content = with_page_contents(content, '目录' if title_in_chinese else 'On this page')
+        course_assets += (f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
+                          f'\n    <script src="{prefix}assets/page-contents.js?v={CONTENTS_VERSION}" defer></script>')
     lesson_assets = ''
     if source == MOTOR_SELECTION_SLUG:
-        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v=20261211-contents">'
-                         f'\n    <script src="{prefix}assets/motor-selection.js?v=20261211-contents" defer></script>')
+        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={CONTENTS_VERSION}">'
+                         f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>')
     if slug == READING_ROUTE:
         lesson_assets = f'\n    <script src="{prefix}assets/reading.js" defer></script>'
     return f'''<!doctype html>
@@ -546,14 +626,14 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     <title>{esc(title)} | SenseDex Lab</title>
     <link rel="icon" href="{prefix}assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="{prefix}assets/sensedex-mark-small.png">
-    <link rel="stylesheet" href="{prefix}assets/styles.css?v={styles_version}">{course_styles}{lesson_assets}
+    <link rel="stylesheet" href="{prefix}assets/styles.css?v={styles_version}">{course_assets}{lesson_assets}
     <script src="{prefix}assets/main.js?v={NAV_SCRIPT_VERSION}" defer></script>
     <script src="{prefix}assets/visits.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 {header}
-    <main id="main-content" class="container main-content news-page">
+    <main id="main-content" class="container main-content news-page{contents_class}">
       <a class="paper-back" href="{prefix}{back_path}">← {back_label}</a>
 {source_notice}{content.rstrip()}
     </main>
@@ -834,7 +914,8 @@ def main():
     teaching_content = (ROOT / 'data/teaching.html').read_text()
     teaching_folder = ROOT / 'teaching'
     teaching_folder.mkdir(exist_ok=True)
-    reading_link = '      <p class="teaching-reading"><a href="./reading/">Reading</a></p>'
+    reading_link = ('      <p id="reading-resources" class="teaching-reading" data-contents-label="Reading">'
+                    '<a href="./reading/">Reading</a></p>')
     (teaching_folder / 'index.html').write_text(content_page(
         homepage, '\n'.join((teaching_content, competitions_content, reading_link)), 'teaching', 'Teaching',
         'Courses and student competition mentorship at Shenzhen Polytechnic University.'))

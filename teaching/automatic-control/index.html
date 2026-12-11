@@ -9,6 +9,8 @@
     <link rel="icon" href="../../assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/sensedex-mark-small.png">
     <link rel="stylesheet" href="../../assets/styles.css?v=20261124-smartcar-guide">
+    <link rel="stylesheet" href="../../assets/page-contents.css?v=20261211-shared-contents">
+    <script src="../../assets/page-contents.js?v=20261211-shared-contents" defer></script>
     <script src="../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../assets/visits.js" defer></script>
   </head>
@@ -50,20 +52,33 @@
         </div>
       </div>
     </header>
-    <main id="main-content" class="container main-content news-page">
+    <main id="main-content" class="container main-content news-page contents-page">
       <a class="paper-back" href="../../teaching/">← Teaching</a>
       <!-- Page content is maintained in data/automatic-control.html. -->
-      <section id="automatic-control" class="news course-page" aria-labelledby="course-heading" tabindex="-1">
+      <div class="page-with-contents">
+        <nav class="page-contents" aria-label="On this page">
+          <details open data-page-contents>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#automatic-control">Course overview</a></li>
+              <li><a href="#course-materials-heading">Course materials</a><ul><li><a href="#motor-selection-lesson">电机选型</a></li></ul></li>
+            </ul>
+          </details>
+        </nav>
+        <div class="page-contents-body">
+      <section id="automatic-control" class="news course-page" aria-labelledby="course-heading" data-contents-label="Course overview" tabindex="-1">
         <h1 id="course-heading">Principles of Automatic Control</h1>
         <p class="course-subtitle" lang="zh-CN">自动控制原理</p>
         <p>Shenzhen Polytechnic University</p>
         <section class="course-materials" aria-labelledby="course-materials-heading">
-          <h2 id="course-materials-heading">Course Information &amp; Materials <span lang="zh-CN">· 课程资料</span></h2>
+          <h2 id="course-materials-heading" data-contents-label="Course materials">Course Information &amp; Materials <span lang="zh-CN">· 课程资料</span></h2>
           <ul>
-            <li id="motor-selection-lesson" lang="zh-CN"><a href="./motor-selection/"><strong>电机选型</strong></a> · 以轮腿机器人为例，计算关节扭矩和车轮转速，比较电机的带载工作点。</li>
+            <li id="motor-selection-lesson" lang="zh-CN" data-contents-label="电机选型" data-contents-subsection><a href="./motor-selection/"><strong>电机选型</strong></a> · 以轮腿机器人为例，计算关节扭矩和车轮转速，比较电机的带载工作点。</li>
           </ul>
         </section>
       </section>
+        </div>
+      </div>
     </main>
   </body>
 </html>

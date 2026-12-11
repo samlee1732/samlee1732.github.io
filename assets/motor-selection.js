@@ -1,45 +1,6 @@
 (() => {
   'use strict';
 
-  const directory = document.querySelector('[data-motor-directory]');
-  if (directory) {
-    const compact = window.matchMedia('(max-width: 960px)');
-    const header = document.querySelector('.site-header');
-    const entries = Array.from(directory.querySelectorAll('a[href^="#"]'), (link) => ({
-      link,
-      section: document.getElementById(link.hash.slice(1)),
-    }));
-    for (const { section } of entries) section.tabIndex = -1;
-
-    let current;
-    function updateDirectory() {
-      const cutoff = header.getBoundingClientRect().bottom + 28;
-      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      const entry = atEnd ? entries.at(-1) : (
-        entries.findLast(({ section }) => section.getBoundingClientRect().top <= cutoff) || entries[0]
-      );
-      if (current === entry) return;
-      current?.link.removeAttribute('aria-current');
-      current = entry;
-      current.link.setAttribute('aria-current', 'location');
-    }
-
-    function updateDirectoryWidth() {
-      directory.open = !compact.matches;
-      updateDirectory();
-    }
-
-    directory.addEventListener('click', (event) => {
-      if (compact.matches && event.target.closest('a') && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-        directory.open = false;
-      }
-    });
-    compact.addEventListener('change', updateDirectoryWidth);
-    window.addEventListener('scroll', updateDirectory, { passive: true });
-    window.addEventListener('resize', updateDirectory);
-    updateDirectoryWidth();
-  }
-
   const demo = document.querySelector('[data-torque-demo]');
   if (!demo) return;
 

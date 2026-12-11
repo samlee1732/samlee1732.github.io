@@ -9,6 +9,8 @@
     <link rel="icon" href="../../../assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="../../../assets/sensedex-mark-small.png">
     <link rel="stylesheet" href="../../../assets/styles.css?v=20261124-smartcar-guide">
+    <link rel="stylesheet" href="../../../assets/page-contents.css?v=20261211-shared-contents">
+    <script src="../../../assets/page-contents.js?v=20261211-shared-contents" defer></script>
     <script src="../../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../../assets/visits.js" defer></script>
   </head>
@@ -50,18 +52,31 @@
         </div>
       </div>
     </header>
-    <main id="main-content" class="container main-content news-page">
+    <main id="main-content" class="container main-content news-page contents-page">
       <a class="paper-back" href="../../../teaching/pcb-design/#pcb-mini-lab">← PCB Design</a>
       <!-- Page content is maintained in data/pcb-led-indicator-board.html. -->
+      <div class="page-with-contents">
+        <nav class="page-contents" aria-label="目录">
+          <details open data-page-contents>
+            <summary>目录</summary>
+            <ul>
+              <li><a href="#circuit-and-components">电路与器件</a></li>
+              <li><a href="#lab-steps">实践步骤</a></li>
+              <li><a href="#submission-and-checks">提交与验收</a></li>
+              <li><a href="#references">参考资料</a></li>
+            </ul>
+          </details>
+        </nav>
+        <div class="page-contents-body">
       <section id="led-indicator-board" class="news course-page pcb-practice" aria-labelledby="pcb-mini-lab-heading" tabindex="-1" lang="zh-CN">
         <h1 id="pcb-mini-lab-heading"><span lang="en">PCB Mini Lab · STM32</span> 柔性传感器采集板设计</h1>
         <p>以一块基于 STM32 的柔性传感器控制与采集板为例，介绍在 Altium Designer 中完成原理图设计、双层 PCB 布局布线、生产文件导出及焊接调试的流程。板上集成柔性传感器接口、模拟信号调理电路和 STM32 主控，并使用 STM32 片内模数转换器（ADC）采集传感器信号。</p>
 
-        <h2>电路与器件</h2>
+        <h2 id="circuit-and-components">电路与器件</h2>
         <p><strong>柔性传感器 → 模拟信号调理 → STM32 片内 ADC → 采样数据</strong></p>
         <p>以电阻型柔性传感器为例，用传感器与固定电阻组成分压电路，把阻值变化转换为电压变化，再经低通滤波送入 ADC。根据传感器阻值范围和所选 STM32 的数据手册确定分压电阻与滤波参数，核对 ADC 输入电压范围，并根据调理电路的输出阻抗设置 ADC 采样时间。</p>
 
-        <h2>实践步骤</h2>
+        <h2 id="lab-steps">实践步骤</h2>
         <ol>
           <li><strong>建立工程并绘制原理图。</strong> 新建 PCB 工程、原理图和 PCB 文件。按电源、传感器接口、信号调理及 STM32 主控划分原理图。对照数据手册核对引脚与焊盘编号，重点检查 ADC 通道、模拟供电与参考电压的接法，并预留调试接口和模拟信号测试点。</li>
           <li><strong>同步原理图并布局。</strong> 验证原理图后执行 <span lang="en">Design → Update PCB Document</span>，检查并应用工程变更指令（ECO）。按板厂工艺设定线宽、间距和过孔规则。将传感器连接器放在板边，滤波元件靠近 ADC 输入引脚，电源去耦电容靠近对应供电引脚。在丝印上标明接口方向与测试点。</li>
@@ -69,17 +84,19 @@
           <li><strong>检查与导出。</strong> 运行批量设计规则检查（DRC），处理未布线、短路、线宽或间距违规。导出 Gerber 和 NC Drill 文件，复核板框和孔位。</li>
         </ol>
 
-        <h2>提交与验收</h2>
+        <h2 id="submission-and-checks">提交与验收</h2>
         <p>提交 Altium 工程（含原理图、PCB 文件和用到的自建封装库）、DRC 报告及生产文件。验收时检查传感器接口引脚、ADC 通道分配、丝印标识和接地连通性。</p>
         <p>手焊贴片电阻或电容时，可先给一个焊盘上锡，固定元件后再焊另一端。样板焊接完成后，检查器件方向、焊点有无连锡及电源对地有无短路，再用限流电源上电并核对各路供电。先用处于 ADC 输入范围内的已知电压验证采样读数，再接入柔性传感器，记录无负载和受力时的 ADC 数据，检查信号变化及是否出现饱和或异常波动。</p>
 
-        <h2>参考资料</h2>
+        <h2 id="references">参考资料</h2>
         <ul>
           <li><a href="https://zhuanlan.zhihu.com/p/48495826">森森不息《Altium designer_Buglist/焊接电路笔记》</a></li>
           <li>Altium Designer 官方文档 · <a href="https://www.altium.com/documentation/altium-designer/tutorial/creating-configuring-pcb-document">原理图与 PCB 同步</a> · <a href="https://www.altium.com/documentation/altium-designer/pcb/signal-layer-polygons">铺铜</a> · <a href="https://www.altium.com/documentation/altium-designer/pcb/drc/setting-up-running">DRC</a></li>
           <li><a href="https://www.st.com/resource/en/application_note/an2834-how-to-optimize-the-adc-accuracy-in-the-stm32-mcus-stmicroelectronics.pdf">STMicroelectronics AN2834 · STM32 ADC 精度优化</a></li>
         </ul>
       </section>
+        </div>
+      </div>
     </main>
   </body>
 </html>

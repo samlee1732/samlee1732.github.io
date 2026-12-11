@@ -1,19 +1,4 @@
       <article class="news course-page motor-selection" lang="zh-CN" aria-labelledby="motor-selection-title">
-        <nav class="motor-section-nav" aria-label="本页目录">
-          <details open data-motor-directory>
-            <summary>目录</summary>
-            <ul>
-              <li><a href="#selection-factors">四个要素</a></li>
-              <li><a href="#motor-comparison">电机型号总表</a></li>
-              <li><a href="#torque-demo">扭矩演示</a></li>
-              <li><a href="#joint-sizing">腿关节</a></li>
-              <li><a href="#gear-reduction">减速比与减速器</a></li>
-              <li><a href="#wheel-sizing">行进轮</a></li>
-              <li><a href="#motor-validation">台架验证</a></li>
-              <li><a href="#motor-references">参考资料</a></li>
-            </ul>
-          </details>
-        </nav>
         <section id="motor-selection" aria-labelledby="motor-selection-title" tabindex="-1">
           <h1 id="motor-selection-title">电机选型</h1>
           <p>以双轮轮腿机器人为例，从整车重量、腿部姿态和目标车速，算出关节与行进轮需要的扭矩和转速，再结合电机手册选型。</p>
@@ -94,7 +79,7 @@
           </section>
 
           <section id="torque-demo" class="torque-demo" data-torque-demo aria-labelledby="torque-demo-heading">
-            <h2 id="torque-demo-heading">腿部姿态怎样改变关节扭矩？</h2>
+            <h2 id="torque-demo-heading" data-contents-label="扭矩演示">腿部姿态怎样改变关节扭矩？</h2>
             <p>拖动滑块，或播放姿态变化。两条腿平均承重，单侧用一根等效连杆表示。</p>
             <div class="torque-demo-layout">
               <figure class="torque-visual">
@@ -130,7 +115,7 @@
           </section>
 
           <section id="joint-sizing" aria-labelledby="joint-sizing-heading">
-            <h2 id="joint-sizing-heading">腿关节从扭矩和动作时间算起</h2>
+            <h2 id="joint-sizing-heading" data-contents-label="腿关节">腿关节从扭矩和动作时间算起</h2>
             <p><strong>静态支撑。</strong> 6 kg 整车由两腿平均承重。取 20 cm 等效连杆和 30° 姿态，依次求单腿支撑力、有效力臂和关节静态扭矩。</p>
             <div class="motor-formula">
               <math display="block">
@@ -160,7 +145,7 @@
           </section>
 
           <section id="gear-reduction" aria-labelledby="gear-reduction-heading">
-            <h2 id="gear-reduction-heading">从减速比看行星减速器和谐波减速器</h2>
+            <h2 id="gear-reduction-heading" data-contents-label="减速比与减速器">从减速比看行星减速器和谐波减速器</h2>
             <p><strong>先算输出端。</strong> 5∶1 表示电机输入轴转 5 圈，减速器输出轴转 1 圈。设减速比为 <math><mrow><mi>i</mi></mrow></math>，该工作点的正向传动效率为 <math><mrow><mi>η</mi></mrow></math>。下标 <math><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></math> 表示电机输入端，<math><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></math> 表示减速器输出端。</p>
             <div class="motor-formula">
               <math display="block">
@@ -206,7 +191,7 @@
           </section>
 
           <section id="wheel-sizing" aria-labelledby="wheel-sizing-heading">
-            <h2 id="wheel-sizing-heading">行进轮按带载车速选</h2>
+            <h2 id="wheel-sizing-heading" data-contents-label="行进轮">行进轮按带载车速选</h2>
             <p>车轮直径 <math><mrow><mi>D</mi></mrow></math> 用米，车速 <math><mrow><mi>v</mi></mrow></math> 用米每秒，算出的轮端转速 <math><mrow><mi>n</mi></mrow></math> 用 rpm。以直径 120 mm、车速 1.5 m/s 为例。</p>
             <div class="motor-formula">
               <math display="block">
@@ -221,7 +206,7 @@
           </section>
 
           <section id="motor-validation" aria-labelledby="motor-validation-heading">
-            <h2 id="motor-validation-heading">批量采购前完成一次单轴验证</h2>
+            <h2 id="motor-validation-heading" data-contents-label="台架验证">批量采购前完成一次单轴验证</h2>
             <ol>
               <li><strong>列出工作点。</strong> 记录最重工况下的关节角度、扭矩和速度，区分持续支撑和短时起跳。把电机、齿轮、支架和电池质量计入整车。</li>
               <li><strong>核对驱动与电源。</strong> 确认母线电压、相电流限值和反馈接口。J4310 自带驱动，可用 CAN 测试关节响应。若实验目标是开发 FOC，选裸无刷电机、匹配的转子角度传感器和外置驱动。</li>

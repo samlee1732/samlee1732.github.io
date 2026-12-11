@@ -9,6 +9,8 @@
     <link rel="icon" href="../../assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/sensedex-mark-small.png">
     <link rel="stylesheet" href="../../assets/styles.css?v=20261209-competition-cover-frame">
+    <link rel="stylesheet" href="../../assets/page-contents.css?v=20261211-shared-contents">
+    <script src="../../assets/page-contents.js?v=20261211-shared-contents" defer></script>
     <script src="../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../assets/visits.js" defer></script>
   </head>
@@ -50,19 +52,27 @@
         </div>
       </div>
     </header>
-    <main id="main-content" class="container main-content news-page">
+    <main id="main-content" class="container main-content news-page contents-page">
       <a class="paper-back" href="../../teaching/#national-intelligent-car-race">← Teaching</a>
       <!-- Page content is maintained in data/national-intelligent-car-race.html. -->
+      <div class="page-with-contents">
+        <nav class="page-contents" aria-label="目录">
+          <details open data-page-contents>
+            <summary>目录</summary>
+            <ul>
+              <li><a href="#race-requirements">比赛规则</a><ul><li><a href="#official-rules">规则原文</a></li><li><a href="#rule-index">条款索引与解读</a></li></ul></li>
+              <li><a href="#prototype-design">样机与硬件</a></li>
+              <li><a href="#navigation-and-control">导航与控制</a></li>
+              <li><a href="#six-week-plan">六周训练与验收</a></li>
+              <li><a href="#team-deliverables">三人分工与交付物</a></li>
+              <li><a href="#race-resources">技术资料</a></li>
+            </ul>
+          </details>
+        </nav>
+        <div class="page-contents-body">
       <section id="national-intelligent-car-race" class="news competition-guide" aria-labelledby="liyue-longmen" lang="zh-CN" tabindex="-1">
         <h1 id="liyue-longmen">鲤跃龙门专项备赛</h1>
         <p>第二十二届全国大学生智能汽车竞赛（2027 年） · 规则核对日期 <time datetime="2026-12-09">2026 年 12 月 9 日</time></p>
-
-        <nav aria-label="备赛页面导航">
-          <ul>
-            <li><a href="#official-rules">规则原文</a> · <a href="#rule-index">条款索引与解读</a> · <a href="#prototype-design">样机与硬件</a> · <a href="#navigation-and-control">导航与控制</a></li>
-            <li><a href="#six-week-plan">六周训练</a> · <a href="#team-deliverables">三人分工</a> · <a href="#race-resources">技术资料</a></li>
-          </ul>
-        </nav>
 
         <section id="race-requirements" aria-labelledby="race-requirements-heading">
           <h2 id="race-requirements-heading">比赛规则</h2>
@@ -166,6 +176,8 @@
           </ul>
         </section>
       </section>
+        </div>
+      </div>
     </main>
   </body>
 </html>

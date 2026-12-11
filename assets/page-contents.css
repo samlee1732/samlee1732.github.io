@@ -1,0 +1,80 @@
+.page-contents {
+  --contents-border: #e9dce7;
+  --contents-highlight: #f3e8f0;
+  margin-bottom: 18px;
+  border: 1px solid var(--contents-border);
+  border-radius: 9px;
+  background: #faf6f9;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.page-contents summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75em;
+  padding: 9px 12px;
+  list-style: none;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.page-contents summary::-webkit-details-marker { display: none; }
+
+.page-contents summary::after {
+  flex: none;
+  width: .42em;
+  height: .42em;
+  margin-inline-end: 2px;
+  border-block-end: 1.5px solid;
+  border-inline-end: 1.5px solid;
+  transform: rotate(-45deg);
+  content: "";
+}
+
+.page-contents details[open] > summary::after { transform: rotate(45deg); }
+.page-contents ul { margin: 0; padding: 0 6px 6px; list-style: none; }
+.page-contents li + li { margin-top: 2px; }
+.page-contents li > ul { padding: 0 0 0 12px; }
+
+.page-contents a {
+  display: block;
+  padding: 7px 9px;
+  border-inline-start: 2px solid transparent;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.page-contents a:hover { background: var(--contents-highlight); color: var(--text); }
+.page-contents a[aria-current="location"] {
+  border-inline-start-color: var(--accent);
+  background: var(--contents-highlight);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.page-contents :is(a, summary):focus-visible { outline-offset: -2px; }
+.page-contents-body > .teaching-competitions { margin-top: 28px; }
+.page-contents-body .course-syllabus .course-materials { scroll-margin-top: 0; }
+
+@media (min-width: 961px) {
+  .compact-page .container.contents-page { width: min(calc(100% - 40px), 1160px); }
+  .page-with-contents {
+    display: grid;
+    grid-template-columns: 174px minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 3.5vw, 44px);
+  }
+  .page-contents {
+    position: sticky;
+    top: calc(var(--header-offset, var(--header-height)) + 17px);
+    max-height: calc(100dvh - var(--header-offset, var(--header-height)) - 34px);
+    margin-bottom: 0;
+    overflow-y: auto;
+  }
+}

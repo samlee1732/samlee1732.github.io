@@ -9,6 +9,8 @@
     <link rel="icon" href="../../assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/sensedex-mark-small.png">
     <link rel="stylesheet" href="../../assets/styles.css?v=20261209-aic-finalist-post">
+    <link rel="stylesheet" href="../../assets/page-contents.css?v=20261211-shared-contents">
+    <script src="../../assets/page-contents.js?v=20261211-shared-contents" defer></script>
     <script src="../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../assets/visits.js" defer></script>
   </head>
@@ -50,9 +52,22 @@
         </div>
       </div>
     </header>
-    <main id="main-content" class="container main-content news-page">
+    <main id="main-content" class="container main-content news-page contents-page">
       <a class="paper-back" href="../../news/#aic-qualification-2026">← News</a>
       <!-- Page content is maintained in data/ai-for-industry-challenge-results.html. -->
+      <div class="page-with-contents">
+        <nav class="page-contents" aria-label="On this page">
+          <details open data-page-contents>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#qualification-phase">Qualification Phase · Train Your Model</a></li>
+              <li><a href="#phase-1">Phase 1 · Develop in Flowstate</a></li>
+              <li><a href="#phase-2">Phase 2 (Final) · Run on Real Robots</a></li>
+              <li><a href="#submission-scores">Submission Leaderboard Results</a></li>
+            </ul>
+          </details>
+        </nav>
+        <div class="page-contents-body">
       <section id="ai-for-industry-challenge-results" class="news competition-guide" aria-labelledby="aic-results-heading" tabindex="-1">
         <h1 id="aic-results-heading">AI for Industry Challenge Results</h1>
         <p>Team <strong>asMagicForce</strong> finished <strong>9th overall</strong> in Intrinsic’s 2026 AI for Industry Challenge. The competition progressed from simulation to deployment on a physical robotic workcell. <a href="https://www.intrinsic.ai/events/ai-for-industry-challenge">Official competition overview</a></p>
@@ -142,6 +157,8 @@
           </details>
         </section>
       </section>
+        </div>
+      </div>
     </main>
   </body>
 </html>

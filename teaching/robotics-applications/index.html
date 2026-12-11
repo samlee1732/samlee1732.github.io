@@ -10,6 +10,8 @@
     <link rel="apple-touch-icon" href="../../assets/sensedex-mark-small.png">
     <link rel="stylesheet" href="../../assets/styles.css?v=20261124-smartcar-guide">
     <link rel="stylesheet" href="../../assets/course-syllabus.css?v=20261124-robotics-lecture-resources">
+    <link rel="stylesheet" href="../../assets/page-contents.css?v=20261211-shared-contents">
+    <script src="../../assets/page-contents.js?v=20261211-shared-contents" defer></script>
     <script src="../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../assets/visits.js" defer></script>
   </head>
@@ -51,9 +53,23 @@
         </div>
       </div>
     </header>
-    <main id="main-content" class="container main-content news-page">
+    <main id="main-content" class="container main-content news-page contents-page">
       <a class="paper-back" href="../../teaching/">← Teaching</a>
       <!-- Page content is maintained in data/robotics-applications.html. -->
+      <div class="page-with-contents">
+        <nav class="page-contents" aria-label="On this page">
+          <details open data-page-contents>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#course-overview">Course Description</a></li>
+              <li><a href="#course-information">Course Instructor &amp; Teaching Team</a></li>
+              <li><a href="#course-schedule">Teaching Schedule</a></li>
+              <li><a href="#robotic-platform">Robotic Platform &amp; Resources</a><ul><li><a href="#urdf-rviz-resources-heading">URDF + RViz</a></li><li><a href="#gazebo-resources-heading">Gazebo</a></li><li><a href="#moveit-resources-heading">MoveIt</a></li><li><a href="#python-driver-resources-heading">Python Driver</a></li></ul></li>
+              <li><a href="#important-dates">Important Deadlines</a></li>
+            </ul>
+          </details>
+        </nav>
+        <div class="page-contents-body">
       <section id="robotics-applications" class="news course-page course-syllabus" aria-labelledby="course-heading" tabindex="-1">
         <h1 id="course-heading">Robotics and Applications</h1>
         <p class="course-subtitle" lang="zh-CN">机器人学及应用</p>
@@ -187,6 +203,8 @@
           </ul>
         </section>
       </section>
+        </div>
+      </div>
     </main>
   </body>
 </html>
