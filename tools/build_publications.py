@@ -561,6 +561,10 @@ def reading_overview():
     return f'''      <section class="publications reading-page" aria-labelledby="reading-heading">
         <h1 id="reading-heading">{READING_TITLE}</h1>
         <p class="reading-intro">{READING_DESCRIPTION}</p>
+        <div id="reading-filter" class="reading-filter" hidden>
+          <label for="reading-category">Category</label>
+          <select id="reading-category"><option value="">All categories</option></select>
+        </div>
         <p id="reading-status" class="reading-empty" role="status" hidden></p>
         <ol id="reading-list" class="reading-list" role="list" hidden></ol>
         <noscript><p>Enable JavaScript to view the reading notes.</p></noscript>
@@ -588,7 +592,9 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         'team': '20261126-team-photo-backgrounds',
         'teaching': '20261124-smartcar-guide',
     }.get(section, '20261124-compact-pages-2' if compact else '20261114-teaching-competitions')
-    if slug in {'teaching', READING_ROUTE}:
+    if slug == READING_ROUTE:
+        styles_version = '20261211-reading-categories'
+    elif slug == 'teaching':
         styles_version = '20261211-reading-teaching'
     elif slug == f'teaching/{CAR_RACE_SLUG}':
         styles_version = '20261209-competition-cover-frame'
@@ -615,7 +621,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={CONTENTS_VERSION}">'
                          f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>')
     if slug == READING_ROUTE:
-        lesson_assets = f'\n    <script src="{prefix}assets/reading.js" defer></script>'
+        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-categories"></script>'
     return f'''<!doctype html>
 <html lang="en"{html_class}>
   <head>

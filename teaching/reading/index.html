@@ -9,8 +9,8 @@
     <title>Recent Reads | SenseDex Lab</title>
     <link rel="icon" href="../../assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/sensedex-mark-small.png">
-    <link rel="stylesheet" href="../../assets/styles.css?v=20261211-reading-teaching">
-    <script src="../../assets/reading.js" defer></script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261211-reading-categories">
+    <script type="module" src="../../assets/reading.js?v=20261211-categories"></script>
     <script src="../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../assets/visits.js" defer></script>
   </head>
@@ -58,6 +58,10 @@
       <section class="publications reading-page" aria-labelledby="reading-heading">
         <h1 id="reading-heading">Recent Reads</h1>
         <p class="reading-intro">Papers and articles I’ve been thinking about.</p>
+        <div id="reading-filter" class="reading-filter" hidden>
+          <label for="reading-category">Category</label>
+          <select id="reading-category"><option value="">All categories</option></select>
+        </div>
         <p id="reading-status" class="reading-empty" role="status" hidden></p>
         <ol id="reading-list" class="reading-list" role="list" hidden></ol>
         <noscript><p>Enable JavaScript to view the reading notes.</p></noscript>
