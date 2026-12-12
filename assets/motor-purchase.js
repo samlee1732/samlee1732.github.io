@@ -51,7 +51,7 @@ function requirementTable(joints, wheel) {
   const wrap = element('div', undefined, 'motor-table-wrap');
   wrap.tabIndex = 0;
   wrap.setAttribute('role', 'region');
-  wrap.setAttribute('aria-label', '电机输出端采购指标，可横向滚动');
+  wrap.setAttribute('aria-label', '电机输出端选型参数，可横向滚动');
   const table = element('table', undefined, 'motor-table');
   const headings = table.createTHead().insertRow();
   for (const label of ['位置与数量', '持续扭矩 (N·m)', '峰值扭矩 (N·m)', '转速 (rpm)', '机械功率 (W)']) {
@@ -87,7 +87,7 @@ function motorCandidate(name, motors, target, speed) {
   const candidate = torqueMatches.find(motor => motor.ratedSpeedRpm >= speed);
   const motor = candidate ?? torqueMatches.sort((left, right) => right.ratedSpeedRpm - left.ratedSpeedRpm)[0];
   if (!motor) {
-    item.append('现有候选的扭矩或转速范围不足。按上表指标询价，并核对同电压下的带载曲线。');
+    item.append('现有候选的扭矩或转速范围不足。按上表指标筛选其他型号，并核对同电压下的带载曲线。');
     return item;
   }
 
@@ -117,8 +117,8 @@ function showRequirements(container, { geometry, takeoffSpeedMps, jumpForceN, jo
   candidates.append(motorCandidate('行进轮', wheelMotors, wheel, wheel.ratedSpeedRpm));
   const verification = element('p', '峰值扭矩和峰值转速可能出现在不同姿态。向供应商核对同一工作点的扭矩和转速、峰值允许时间及重复频率。'
     + '把候选电机、驱动和安装件的质量计入整机后重算。参赛时按组委会的器材细则筛选。');
-  container.replaceChildren(element('h3', '建议采购参数'), summary, requirementTable(joints, wheel),
-    element('h3', '可询价的型号'), candidates, verification);
+  container.replaceChildren(element('h3', '电机选型参数'), summary, requirementTable(joints, wheel),
+    element('h3', '候选电机型号'), candidates, verification);
   container.hidden = false;
 }
 
@@ -145,7 +145,7 @@ if (form) {
     if (!form.reportValidity()) return;
     try {
       showRequirements(results, estimateMotorRequirements(parameters()));
-      status.textContent = '采购建议已更新。';
+      status.textContent = '选型结果已更新。';
     } catch (error) {
       results.hidden = true;
       status.textContent = error.message;
