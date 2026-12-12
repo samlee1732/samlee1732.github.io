@@ -9,8 +9,8 @@
     <title>Recent Reads | SenseDex Lab</title>
     <link rel="icon" href="../../assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/sensedex-mark-small.png">
-    <link rel="stylesheet" href="../../assets/styles.css?v=20261212-reading-groups">
-    <script type="module" src="../../assets/reading.js?v=20261212-reading-groups"></script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261212-reading-contents">
+    <script type="module" src="../../assets/reading.js?v=20261212-reading-contents"></script>
     <script src="../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../assets/visits.js" defer></script>
   </head>
@@ -58,8 +58,12 @@
       <section class="publications reading-page" aria-labelledby="reading-heading">
         <h1 id="reading-heading">Recent Reads</h1>
         <p class="reading-intro">Papers and articles I’ve been thinking about.</p>
+        <nav id="reading-contents" class="reading-contents" aria-labelledby="reading-contents-heading" hidden>
+          <h2 id="reading-contents-heading">Categories</h2>
+          <ul></ul>
+        </nav>
         <div id="reading-filter" class="reading-filter" hidden>
-          <label for="reading-category">Category</label>
+          <label for="reading-category">Filter by category</label>
           <select id="reading-category"><option value="">All categories</option></select>
         </div>
         <p id="reading-status" class="reading-empty" role="status" hidden></p>

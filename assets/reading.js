@@ -4,6 +4,7 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
   const status = document.querySelector('#reading-status');
   const list = document.querySelector('#reading-list');
   const detail = document.querySelector('#reading-detail');
+  const contents = document.querySelector('#reading-contents');
   const filter = document.querySelector('#reading-filter');
   const select = document.querySelector('#reading-category');
   const categoryLabels = new Map(READING_CATEGORIES.map(category => [category.id, category.labelEn]));
@@ -222,6 +223,7 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       const section = textElement('section', '', 'reading-group');
       const heading = textElement('h2', label, 'reading-group-title');
       heading.id = `reading-group-${id}`;
+      heading.tabIndex = -1;
       section.setAttribute('aria-labelledby', heading.id);
       const notes = textElement('ol', '', 'reading-list');
       notes.setAttribute('role', 'list');
@@ -391,11 +393,25 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     if (section) document.getElementById(section.id).scrollIntoView();
   }
 
-  function prepareFilter(groups) {
+  function prepareGroupNavigation(groups) {
     if (!groups.length || (groups.length === 1 && groups[0].id === uncategorized)) return;
+    const links = contents.querySelector('ul');
     for (const { id, label } of groups) {
       select.add(new Option(label, id));
+      const item = document.createElement('li');
+      const link = textElement('a', label);
+      link.href = `#reading-group-${id}`;
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (select.value && select.value !== id) {
+          select.value = '';
+          renderEntries(groups);
+        }
+      });
+      item.append(link);
+      links.append(item);
     }
+    contents.hidden = false;
     filter.hidden = false;
     select.addEventListener('change', () => renderEntries(groups));
   }
@@ -413,8 +429,10 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       if (detail) renderDetail(entries);
       else {
         const groups = groupEntries(entries);
-        prepareFilter(groups);
+        prepareGroupNavigation(groups);
         renderEntries(groups);
+        const target = document.getElementById(location.hash.slice(1));
+        if (target?.classList.contains('reading-group-title')) target.scrollIntoView();
       }
     } catch {
       status.textContent = 'Reading notes could not be loaded. Please try refreshing the page.';
