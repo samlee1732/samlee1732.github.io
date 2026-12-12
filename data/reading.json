@@ -678,5 +678,245 @@
         "height": 505
       }
     ]
+  },
+  {
+    "id": "genesis-handover-corl-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "CoRL",
+    "category": "dexterous-manipulation",
+    "title": "Reactive Task-Oriented Robot-Human Handovers via Generative Hypothesis Selection",
+    "url": "https://www.sensedex.online/assets/reading/papers/genesis-handover-corl-2026.pdf",
+    "source": "https://doi.org/10.3929/ethz-c-000810469",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n让机器人递出的工具能被接收者拿来直接使用。同一把羊角锤可以敲钉子，也可以起钉，任务决定适合的接触部位与方向，人的实时手型进一步决定应选择哪一种递交姿态。\n\n2. 项目需求：\n对每个物体和任务保留多个合理的人手–物体交互方式。把生成的手型和工具关系定位到真实物体坐标系，再用机器人机载相机观察接收者，处理手型差异与递交过程中手的位置变化。\n\n3. 创新点：\n3.1 多假设生成。给定物体观测与任务说明，用视觉语言模型生成多张手与工具的交互图像。结合深度与手部姿态估计，将每个假设恢复为可与真实工具对齐的三维相对变换。\n3.2 实时选择与跟随。递交开始时，按手指关节构型的相似度选择最匹配的假设。执行时把选定的相对变换锚定在人的实时手部位姿上，持续更新机器人末端目标。\n\n4. 目前工作/实机 Demo：\n作者先单独评估交互假设生成，再将完整系统部署在带机械臂的移动机器人上。12 名参与者体验了 5 种任务–物体组合，10 人认为递交姿态比 AFT-Handover 基线更符合指定任务。按录像分类，两种方法各完成 60 次试验，其中拿到即可使用的递交从 6 次增至 16 次。前一项是参与者的比较判断，后一项是试验观察结果。",
+    "images": [
+      {
+        "path": "assets/reading/754fcbac8b5d93a9e82e5121742df7c511b807d1c433d7300e60e670298ca5e6.webp",
+        "alt": "Figure 1. GENESIS-Handover selects a generated interaction hypothesis for a screwdriver and adapts the handover to the receiver's live hand pose.",
+        "width": 1146,
+        "height": 534
+      }
+    ]
+  },
+  {
+    "id": "openai-dactyl-in-hand-manipulation-ijrr-2019",
+    "year": 2026,
+    "publicationYear": 2019,
+    "venue": "IJRR",
+    "category": "robot-learning",
+    "title": "Learning Dexterous In-Hand Manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/openai-dactyl-in-hand-manipulation-ijrr-2019.pdf",
+    "source": "https://doi.org/10.1177/0278364919887447",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n用强化学习训练 Dactyl，让 Shadow Dexterous Hand 在保持物体不掉落的同时，连续把物体转到给定朝向。策略在仿真中从零学习，再迁移到真实灵巧手。\n\n2. 项目需求：\n五指要在摩擦、尺寸、质量以及传感状态存在偏差时完成协同动作。用三台 RGB 相机训练独立的物体位姿估计模块，并采集五个指尖的位置，使控制策略能够用实机可获得的观测运行。\n\n3. 创新点：\n3.1 带记忆的控制。Actor 的 LSTM 接收五个指尖的位置、物体位置和相对目标朝向，输出各驱动关节的相对位置目标，每个动作维度离散为 11 档。PPO 的价值网络在训练时使用额外的仿真状态，部署时只执行策略网络。\n3.2 仿真到实机。对摩擦、物体尺寸及外观等物理和视觉因素做域随机化，使用与 OpenAI Five 同源的分布式 PPO 系统进行训练。独立训练的视觉网络向控制策略提供实机物体位姿估计。\n\n4. 目前工作/实机 Demo：\n在真实 Shadow Hand 上演示方块与棱柱重定向。策略自主学出了交替换指、多指协调以及借助重力调整姿态等动作。方块视觉试验中，单次最多达到 46 个连续目标，10 次试验的中位数为 11.5。IJRR 于 2019 年在线发表，刊于 2020 年卷期。",
+    "images": [
+      {
+        "path": "assets/reading/831e0acc7756205ad5496d214b0b93dd3b638ebc69167a66287b2acf2e0752c3.webp",
+        "alt": "Figure 1. The Shadow Dexterous Hand rotates a labeled block from a starting orientation to a target orientation.",
+        "width": 1197,
+        "height": 576
+      }
+    ]
+  },
+  {
+    "id": "tactile-skin-in-hand-translation-icra-2025",
+    "year": 2026,
+    "publicationYear": 2025,
+    "venue": "ICRA",
+    "category": "dexterous-manipulation",
+    "title": "Learning In-Hand Translation Using Tactile Skin With Shear and Normal Force Sensing",
+    "url": "https://www.sensedex.online/assets/reading/papers/tactile-skin-in-hand-translation-icra-2025.pdf",
+    "source": "https://jessicayin.github.io/tactile-skin-rl/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n让多指手通过协调换指，使工具沿掌面可控滑动，在手内完成平移。把学习动作策略和从有限传感信号推断物体状态分为两个阶段。\n\n2. 项目需求：\n将 ReSkin 贴在 Allegro Hand 掌面，用 16 个触觉单元取得法向和两个切向信号。仿真和实机采用一致的阈值编码，法向取 0 或 1，两个切向各自取 −1、0 或 +1，以保留剪切方向并减少模拟误差的影响。\n\n3. 创新点：\n3.1 先学习控制。将物体位置、速度、尺寸、质量、质心和摩擦系数等仿真特权信息，经 256 → 128 → 8 的 MLP 编成隐变量 z_t。z_t 与关节位置和历史动作等本体观测拼接，通过 512 → 256 → 128 的共享 MLP。动作头输出 16 维动作分布的均值，对应 PD 控制器的关节位置目标，价值头输出标量状态价值。层宽来自作者公开配置。\n3.2 再学习状态估计。冻结已训练的控制策略，用带时间信息的触觉和本体输入训练 Transformer 编码器，同时对齐特权隐变量与教师动作。部署时用编码器输出替代仿真特权信息，实现零样本 sim-to-real。\n\n4. 目前工作/实机 Demo：\n作者在掌面装有 ReSkin 的四指 Allegro Hand 上进行了约 190 次运行测试，改变了物体形状、质心和手掌倾角。含法向和两个有符号切向的策略，相比仅用法向、仅用切向或仅用本体状态的基线，展示了更好的手内平移和适应性。",
+    "images": [
+      {
+        "path": "assets/reading/f2050601232283e21b05f3bea22d10545f064c3857319896df6f263f293b687f.webp",
+        "alt": "Figure 1. Three-axis tactile skin modeling, simulated reinforcement learning, and zero-shot in-hand translation with unfamiliar objects and hand orientations.",
+        "width": 1029,
+        "height": 729
+      }
+    ]
+  },
+  {
+    "id": "tac2motion-humanoids-workshop-2025",
+    "year": 2026,
+    "publicationYear": 2025,
+    "venue": "Humanoids Workshop",
+    "category": "robot-learning",
+    "title": "Tac2Motion: Contact-Aware Reinforcement Learning with Tactile Feedback for Robotic Hand Manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/tac2motion-humanoids-workshop-2025.pdf",
+    "source": "https://dexterous-humanoid-manipulation.github.io/",
+    "sourceLabel": "Workshop Page",
+    "note": "1. 项目想法：\n用多指手旋开瓶盖。在一根手指松开并换位时，其余手指要维持稳定接触，并继续提供开盖所需的扭矩。\n\n2. 项目需求：\n手指可能遮挡视觉，瓶盖扭转阻力也会变化。控制策略需要从接触分布与自身关节运动推断盖子的动态特性，同时在抓持、转动和换指之间保持稳定。\n\n3. 创新点：\n3.1 触觉进入观测。把触觉接触分布编码为潜在表示，与关节状态、上一时刻关节目标等信息合用，使策略能适应瓶盖的扭转摩擦变化。动作是相对关节位置指令，经平滑后更新关节目标。\n3.2 触觉塑形奖励。仿真用多个接触点的几何侵入量近似局部压力，以压力奖励促进指盖间有效摩擦，并结合接触释放和旋转相关项引导手指交替换位。用接触压力构造的虚拟扭矩近似软指接触对旋转的作用。\n\n4. 目前工作/实机 Demo：\n在仿真中比较圆形、方形和六边形瓶盖，以及不同摩擦与尺寸。实机将 Shadow Hand 装在 UR10e 上，在初始瓶盖位置已知的条件下演示了五指拧开圆形瓶盖。论文在 Humanoids 2025 的 Dexterous Humanoid Manipulation Workshop 展示。",
+    "images": [
+      {
+        "path": "assets/reading/3c69276efe4730965dda4ef6916e2d27ca12cca42fc488ef27aeb2d339540534.webp",
+        "alt": "Figure 1. Tac2Motion trains with contact-aware rewards in simulation and deploys the policy with tactile feedback on a real hand.",
+        "width": 744,
+        "height": 612
+      }
+    ]
+  },
+  {
+    "id": "geometric-in-hand-regrasp-icra-2018",
+    "year": 2026,
+    "publicationYear": 2018,
+    "venue": "ICRA",
+    "category": "dexterous-manipulation",
+    "title": "Geometric In-Hand Regrasp Planning: Alternating Optimization of Finger Gaits and In-Grasp Manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/geometric-in-hand-regrasp-icra-2018.pdf",
+    "source": "https://doi.org/10.1109/ICRA.2018.8460496",
+    "sourceLabel": "IEEE Publication",
+    "note": "1. 项目想法：\n从拾取抓姿转换成适合后续任务的手内抓姿。锤子、螺丝刀等工具受周围障碍限制，起初可能只能从方便够到的位置抓起。平放的手机可先从边缘拾起，离开桌面后再调整到适合打字的掌中姿态。\n\n2. 项目需求：\n给定物体网格、手的运动学模型、初始抓姿和期望抓姿，求解一串运动学可行且无碰撞的动作。单指换点的过程中，其余手指要保持物体稳定。\n\n3. 创新点：\n3.1 交替优化两类动作。手指步态（finger gaiting）让一根手指移动到新接触点，其余手指维持接触。抓持内操作（in-grasp manipulation）保持手指与物体的接触位置，同时改变物体相对手掌的位姿。\n3.2 抓持内调整把此前够不到的目标接触区移入指尖工作空间，随后再进行下一轮换点。图 1 展示了两类动作如何串联成完整重抓轨迹。\n\n4. 目前工作/实机 Demo：\n论文使用 Allegro Hand 仿真，对 5 个 YCB 物体各规划 5 个重抓目标，并给出轨迹、收敛与末端抓姿误差。这项工作的验证范围是几何规划仿真。",
+    "images": [
+      {
+        "path": "assets/reading/f44e2f9ffd2c0198d179724f7323b62d06e69394b45f874ee99dd0924cf1df02.webp",
+        "alt": "Figure 1. The planner alternates finger gaiting and object reposing to transition between grasps.",
+        "width": 823,
+        "height": 581
+      }
+    ]
+  },
+  {
+    "id": "regrasping-icra-1987",
+    "year": 2026,
+    "publicationYear": 1987,
+    "venue": "ICRA",
+    "category": "planning-control",
+    "title": "Regrasping",
+    "url": "https://www.sensedex.online/assets/reading/papers/regrasping-icra-1987.pdf",
+    "source": "https://doi.org/10.1109/ROBOT.1987.1087910",
+    "sourceLabel": "IEEE Publication",
+    "note": "1. 项目想法：\n当当前抓法与后续任务不兼容时，通过桌面中转来换抓。以装配为例，机械臂能从料台夹起零件，但夹取方向可能无法满足后续插入。\n\n2. 项目需求：\n输入零件的初始和目标抓姿，从可达的平行夹爪抓姿与稳定桌面放置位姿中寻找切换序列。拾取和插入两端都受邻近物体、手爪几何及关节限位影响。\n\n3. 创新点：\n3.1 用接触面选择和连续参数表示抓姿与放置位姿。零件可在当前夹持下被摆到指定放置位姿时，二者才构成可用的转换。\n3.2 从目标抓姿反向搜索，把兼容的稳定放置位姿作为中转，将初始抓姿连接到装配抓姿。\n\n4. 目前工作/实机 Demo：\n作者将规划方法集成进 Handey 系统。图 1 依次展示 L 形零件的初始抓取、桌面中转、换抓与最终装配。论文假设满足端点约束的搬运路径可获得，重点求解抓姿与放置位姿之间的转换。",
+    "images": [
+      {
+        "path": "assets/reading/206b7ebf1d5756b9578f90dc5210b7e90956d7e040b86b6d1571fb252ee9122e.webp",
+        "alt": "Figure 1. A robot transfers an L-shaped part through a stable tabletop placement before assembly.",
+        "width": 746,
+        "height": 389
+      }
+    ]
+  },
+  {
+    "id": "learning-to-regrasp-corl-2021",
+    "year": 2026,
+    "publicationYear": 2021,
+    "venue": "CoRL",
+    "category": "planning-control",
+    "title": "Learning to Regrasp by Learning to Place",
+    "url": "https://www.sensedex.online/assets/reading/papers/learning-to-regrasp-corl-2021.pdf",
+    "source": "https://proceedings.mlr.press/v164/cheng22a.html",
+    "sourceLabel": "PMLR Proceedings",
+    "note": "1. 项目想法：\n当初始抓姿无法直接变为任务抓姿时，可以先放下物体，也可以重排周围物体创造支撑，再以新的方式抓起。图 1 用绿色勺子与蓝色杯子示范了这种环境辅助重抓。\n\n2. 项目需求：\n输入目标物体及周围环境的局部点云、初始抓姿与目标抓姿，生成满足稳定放置和可抓取条件的取放序列。算法需要在不完整观测下找出可用的放置位姿。\n\n3. 创新点：\n3.1 使用神经网络从局部点云预测稳定放置位姿与候选支撑条件，提供多个中转方案。\n3.2 构建重抓图，将可执行的抓取、放置及环境重排连接起来。图 1 中先调整杯子作为支撑，再摆放勺子并重新抓取。\n\n4. 目前工作/实机 Demo：\n论文构建了包含 50 种物体的合成数据集，并使用 RealSense RGB-D 点云在实机上验证日常物体的稳定放置和重抓。图 1 是环境辅助取放的仿真示例，论文图 5 展示实机关键帧。",
+    "images": [
+      {
+        "path": "assets/reading/d553c5bb071856ec971186ad0b34dc6f2b0c0f59a44875191f0087e8474dd7c1.webp",
+        "alt": "Figure 1. The robot moves a mug to support a spoon, then regrips the spoon in its task-ready pose.",
+        "width": 1180,
+        "height": 575
+      }
+    ]
+  },
+  {
+    "id": "multimodal-regrasp-planning-iros-2023",
+    "year": 2026,
+    "publicationYear": 2023,
+    "venue": "IROS",
+    "category": "planning-control",
+    "title": "Multi-Modal Planning on Regrasping for Stable Manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/multimodal-regrasp-planning-iros-2023.pdf",
+    "source": "https://doi.org/10.1109/IROS55552.2023.10341842",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n抓取检测器给出的稳定抓姿，在拥挤场景中可能无法直接接近。例如咖啡机手柄贴着糖盒时，夹爪只能碰到手柄边缘。先滑动物体，再从可达位置重抓，可以把不可直接执行的目标抓姿变成可执行动作。\n\n2. 项目需求：\n规划时同时检查抓姿的稳定性和机械臂的可达性。对平行夹爪而言，抓点偏离物体质心时，重力力矩可能使物体绕夹爪转动。低质量抓点有时能用来沿桌面滑动物体，但提起时需要更稳定的抓姿。\n\n3. 创新点：\n3.1 从观测估计质心，用候选抓姿对应的重力力矩判断抓取质量。\n3.2 把滑动、重抓与转移表示为不同的接触模式，用马尔可夫决策过程选择模式序列，再用几何运动规划生成各段轨迹。\n\n4. 目前工作/实机 Demo：\n研究在仿真中对比了直接抓取策略，并用 Fetch 机器人在杂乱桌面上测试锤子、平底锅和咖啡机手柄的取放。图 1 展示先滑移手柄避开糖盒，再抓取并抬起。该工作提供了研究重抓动机的案例，接触转换依赖桌面辅助。",
+    "images": [
+      {
+        "path": "assets/reading/5f27132f2df1637f0df98d4bdf4385a197fc19c9fcc628554a28eee9458adae1.webp",
+        "alt": "Figure 1. A Fetch robot slides an espresso machine handle away from an obstacle before lifting it with a stable grasp.",
+        "width": 759,
+        "height": 585
+      }
+    ]
+  },
+  {
+    "id": "dexterous-functional-grasping-corl-2023",
+    "year": 2026,
+    "publicationYear": 2023,
+    "venue": "CoRL",
+    "category": "dexterous-manipulation",
+    "title": "Dexterous Functional Grasping",
+    "url": "https://www.sensedex.online/assets/reading/papers/dexterous-functional-grasping-corl-2023.pdf",
+    "source": "https://dexfunc.github.io/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n工具抓取需要同时考虑稳固持握和后续用途。拿起锤子后还要承受敲击时的反力，拿起电钻后还要保持工具朝向并施力。抓取位置和手指构型都与任务有关。\n\n2. 项目需求：\n先在新物体上找到与示例功能相对应的区域，再控制多指手完成稳定闭合和抬升。训练低层策略时还要避免全关节动作空间诱发难以迁移到实机的手指运动。\n\n3. 创新点：\n3.1 用 DINOv2 图像特征匹配把示例上的功能区域迁移到新物体，并据此确定预抓取位姿。\n3.2 对少量人类示范的关节姿态做主成分分析，以 9 个特征抓姿（eigengrasps）构成低维动作空间。仿真训练的反应式低层策略通过该空间协调 16 自由度手指。\n\n4. 目前工作/实机 Demo：\n同一个低层策略在实机上抓取了锤子、电钻、平底锅、订书机等多种物体。项目还展示了敲击和钻孔等后续工具操作，并将抓取结果与预设闭合动作及人工遥操作对比。",
+    "images": [
+      {
+        "path": "assets/reading/9ec4f1b3c658316a2d74c3980befecedcd6248c065444bc7ef1537a8dc4434bc.webp",
+        "alt": "Figure 1. A dexterous robot hand grips tools and household objects for functional use.",
+        "width": 1074,
+        "height": 618
+      }
+    ]
+  },
+  {
+    "id": "grasp-as-you-say-neurips-2024",
+    "year": 2026,
+    "publicationYear": 2024,
+    "venue": "NeurIPS",
+    "category": "dexterous-manipulation",
+    "title": "Grasp as You Say: Language-guided Dexterous Grasp Generation",
+    "url": "https://www.sensedex.online/assets/reading/papers/grasp-as-you-say-neurips-2024.pdf",
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5367f6d58cc98dc929e1b27fcaf2b0a6-Abstract-Conference.html",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n让灵巧手根据自然语言生成符合用途的抓姿。同一只杯子既可握杯把，也可包住杯身，取决于指令中表达的任务、接触部位和用指方式。\n\n2. 项目需求：\n以物体点云和自然语言为输入，输出手掌位姿及手指关节角。训练数据需同时覆盖多种意图与接触方式，生成的候选还要具备可执行性与多样性。\n\n3. 创新点：\n3.1 将人手的手物接触重定向到机器人手，再用语言模型辅助标注多样化指令。DexGYSNet 收录约 1,800 件日用品、50,000 对抓姿与指令。\n3.2 先学习与指令一致的多样候选抓姿，再用细化模块减少手物穿透、改善物理抓取质量，并保留原先的语义意图。\n\n4. 目前工作/实机 Demo：\n在 DexGYSNet 上评估意图一致性、抓姿多样性和物理质量。实机采用 Flexiv Rizon4 和 Allegro Hand，补全从深度图获得的部分点云，对测试集中的 3D 打印物体执行指定抓法。试验同时检查是否符合指令、能否稳定拿住物体。",
+    "images": [
+      {
+        "path": "assets/reading/fe681422d3ddb70dda2daf34d2f5bbc534627b244bbd46574cc9f68f30012277.webp",
+        "alt": "Figure 1. Stable, functional, and language-guided grasps, with examples for a mug, a drill, a spray bottle, and a wineglass.",
+        "width": 1261,
+        "height": 412
+      }
+    ]
+  },
+  {
+    "id": "afforddexgrasp-iccv-2025",
+    "year": 2026,
+    "publicationYear": 2025,
+    "venue": "ICCV",
+    "category": "dexterous-manipulation",
+    "title": "AffordDexGrasp: Open-set Language-guided Dexterous Grasp with Generalizable-Instructive Affordance",
+    "url": "https://www.sensedex.online/assets/reading/papers/afforddexgrasp-iccv-2025.pdf",
+    "source": "https://isee-laboratory.github.io/AffordDexGrasp/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n让训练中未见过的物体类别也能按语言指令被灵巧抓取。如从抓茶壶柄推广到抓杯把时，两者可共享局部结构和接触意图。\n\n2. 项目需求：\n在场景点云、RGB 图像和自然语言指令之间建立对应，识别任务意图、目标部位和接近方向。中间表示要能跨类别迁移，同时足够具体，可指导多指抓姿生成。\n\n3. 创新点：\n3.1 将意图、部位和方向相同的抓姿归组，用相应的可接触区域构建可供性图。将这些区域与类别无关的语言线索及物体局部几何对齐。\n3.2 先通过 Affordance Flow Matching 估计可供性图，再由 Grasp Flow Matching 生成灵巧手抓姿。随后在可供性约束下优化位姿与关节角，改善接触和穿透问题。\n\n4. 目前工作/实机 Demo：\n在开放类别桌面抓取数据集上做仿真对比，并用装有 LEAP Hand 的 Kinova Gen3 进行实机测试。实机从腕部 RGB-D 相机的多帧深度图合成点云，测试涵盖未见过的物体及类别。成功要求既能抬起物体，也符合给定指令。",
+    "images": [
+      {
+        "path": "assets/reading/db442e0148c4deccf0dabe9501d469a4f6359d698a46f883df768f9a60201346.webp",
+        "alt": "Figure 1. Affordance maps transfer across object categories, with physical open-set grasp examples.",
+        "width": 1261,
+        "height": 476
+      }
+    ]
+  },
+  {
+    "id": "dexvlg-iccv-2025",
+    "year": 2026,
+    "publicationYear": 2025,
+    "venue": "ICCV",
+    "category": "foundation-models",
+    "title": "DexVLG: Dexterous Vision-Language-Grasp Model at Scale",
+    "url": "https://www.sensedex.online/assets/reading/papers/dexvlg-iccv-2025.pdf",
+    "source": "https://github.com/jiaweihe1996/DexVLG",
+    "sourceLabel": "Project Repository",
+    "note": "1. 项目想法：\n用大规模带部位标注的抓取数据训练视觉语言抓取模型，使机器人能按指令选择物体具体部位，例如区分锤头和锤柄。\n\n2. 项目需求：\n输入单视角彩色点云和语言指令，预测手掌位置、朝向和各指关节角。抓姿需同时满足部位匹配与物理稳定要求，评估时也要分别测量这两项。\n\n3. 创新点：\n3.1 在约 17.4 万件 Objaverse 物体上合成 1.7 亿个经物理仿真检验的抓姿。通过部位感知的抓取能量和语义标注，为抓姿附上抓取部位与方式的描述。\n3.2 用预训练 Uni3D 编码点云，以 Florence-2 融合几何特征和指令。条件流匹配模块从噪声生成手掌位姿及手指关节角。\n\n4. 目前工作/实机 Demo：\n在 Isaac Gym 中测量抬升成功率与部位匹配准确率。在 UR10e 与 Shadow Hand 上，以腕部 RealSense D415 提供单视角点云，生成的抓姿经安全筛选和运动规划后执行。简单物体的实机测试报告 80% 抓取成功率和 75% 部位准确率。",
+    "images": [
+      {
+        "path": "assets/reading/04cd45754e6c32cab0c86dd2b40e421f860656c8017d041b209bd62388baaf74.webp",
+        "alt": "Figure 1. DexGraspNet 3.0, the DexVLG model overview, and physical grasps conditioned on object-part instructions.",
+        "width": 1261,
+        "height": 929
+      }
+    ]
   }
 ]
