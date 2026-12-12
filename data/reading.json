@@ -6,16 +6,676 @@
     "venue": "IROS",
     "category": "planning-control",
     "title": "Deformable Linear Objects Following",
-    "url": "https://arxiv.org/pdf/2403.12676",
+    "url": "https://www.sensedex.online/assets/reading/papers/dlo-following-iros-2024.pdf",
     "source": "https://mingrui-yu.github.io/DLO_following/",
     "sourceLabel": "Project Page",
     "note": "1. 项目想法：\n「用灵巧手沿线缆连续滑动」。 食指和拇指托住线缆，机械臂带着手向另一端移动。线缆始终留在两指之间，但它与指尖接触的位置不断变化。DLO 指线缆、绳子这类可变形线状物体。\n2. 项目需求：\n模仿人用拇指和食指捋电线的动作。最难的是同时满足三个要求：线能滑、不掉落、手指能跟着线的局部方向调整。为此，他们把 LEAP Hand 装在 FANUC 机械臂上，在食指和拇指各装一台 GelSight Mini，其余两指固定。机械臂负责推进，双指负责维持接触和调整姿态。\n3. 创新点：\n3.1 用 V 形双指（V-shape fingers）将托持和滑动解耦。 两指底部相接，靠闭合力 (F_{\\rm grip}) 防止线缆掉落。V 形开口留出滑动空间，通过调整夹持角度 (\\theta)，让指尖与线缆保持适度的接触力 (F_{\\rm contact})。\n3.2 用双指触觉估计线缆的局部三维轴线。 从两台 GelSight 的深度图提取接触点，再通过手指正运动学把它们变换到同一坐标系。作者使用基于优化的三维直线拟合（optimization-based 3-D line fitting），从线缆表面的接触点估计轴线的位置和方向。线缆斜着拉扯时，双指可根据估计结果转动对齐。\n3.3 用臂手协同控制维持连续跟随。 基于优化的多目标逆运动学（multi-objective IK）同时处理指尖位置、朝向、两指相对位置和关节限位。再用位置／力混合控制（hybrid position/force control），把期望握持力换算成关节位置修正量，叠加到逆运动学给出的关节目标上。\n4. 目前工作/实机 Demo：\n4.1（沿固定线缆走形状）　把线缆两端固定，让手沿三维弯曲的粗电源线或细 USB 线移动。每种测 5 次，共 10 次都到达另一端。\n4.2（边托住线缆边滑动）　只固定线缆一端，另一端自然下垂。食指和拇指托住线缆，机械臂带着手向自由端滑动。直线和弯曲 USB 线各测 5 次，均达到 1 米的试验上限。\n4.3（抬起线缆后用触觉纠偏）　在固定端位置未知的情况下，先抬起线缆，再沿预定方向滑动。无触觉反馈时，两指受线缆斜拉而错位。开启触觉反馈后，双指根据线缆方向调整朝向，5 次均成功。\n4.4（简化线缆布线）　在第一个固定件旁抓住线缆，沿线滑到预定位置，再收拢双指夹紧线缆，放到第二个固定件上。随后重新张开双指，换一个方向继续沿线滑动。路径上的关键点由人工预设，5 次均成功。",
     "images": [
       {
-        "path": "assets/reading/861e56723ede580b1f5044aabf77904ed1f14f3a3c4ed2ee35bebdaa1b90eac8.webp",
-        "alt": "",
-        "width": 614,
-        "height": 335
+        "path": "assets/reading/a8742dceb2c2a6a36d785bf2143c115f5c25719ef2615078e5b3b9201bf6859b.webp",
+        "alt": "Figure 1. Parallel grippers compared with dexterous fingers for in-hand following of a deformable linear object.",
+        "width": 641,
+        "height": 350
+      }
+    ]
+  },
+  {
+    "id": "fingereye-continuous-vision-tactile-sensing-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "CoRL",
+    "category": "perception-sensing",
+    "title": "FingerEye: Learning Dexterous Manipulation with Continuous Vision-Tactile Sensing",
+    "url": "https://www.sensedex.online/assets/reading/papers/fingereye-continuous-vision-tactile-sensing-2026.pdf",
+    "source": "https://nus-lins-lab.github.io/FingerEyeWeb/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n把视触反馈延伸到接触前、中、后，帮助多指手看准物体、确认接触并在操作中调节指尖。\n2. 项目需求：\n腕部相机提供全局视野。靠近硬币边缘或抓取薄片时，手指容易挡住腕部相机，需要近距离观察指尖与物体的相对位置，并感知接触状态。\n3. 创新点：\n3.1 FingerEye 将双目 RGB 相机、透明窗口和带标记的柔顺硅胶环集成于指尖。接触前利用双目近视野定位，接触后通过标记形变获得接触力与力矩的代理信号。\n3.2 FingerEye Policy 在编码和解码时按模态组织多指图像与腕部图像，减轻策略训练中偏向单一模态的问题。主从遥操作配合实机与仿真环境采集示范。\n4. 目前工作/实机 Demo：\n4.1 实机平台为 uFactory xArm7 与 LEAP Hand，展示硬币立起、薯片拾取、取信和注射器操作。仿真包含硬币立起、销孔插入和螺母拾取。\n4.2 相对只用腕部图像的策略，FingerEye 在论文报告的仿真与实机任务上，平均成功率分别提升 39.1 和 33.8 个百分点。",
+    "images": [
+      {
+        "path": "assets/reading/6d70d2b908a3947ca0264c30d28f4967d77f9618f5eaf7a495dacac9e5834472.webp",
+        "alt": "FingerEye modules observe contact formation while a LEAP Hand performs real and simulated manipulation tasks.",
+        "width": 901,
+        "height": 498
+      }
+    ]
+  },
+  {
+    "id": "temporal-visuo-tactile-grasp-stability-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "arXiv",
+    "category": "perception-sensing",
+    "title": "Temporal Visuo-Tactile Learning for Dexterous Grasp Stability",
+    "url": "https://www.sensedex.online/assets/reading/papers/temporal-visuo-tactile-grasp-stability-2026.pdf",
+    "source": "https://lasr-lab.github.io/dexterous-grasp-stability/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n利用多指手闭合到举升前的连续观测，提前判断抓取是否稳定。置信度不足时松开重抓。\n2. 项目需求：\n举升前需区分暂时接触和能够持稳的抓取，并让预测器适用于训练时没有见过的物体。\n3. 创新点：\n3.1 使用 xArm7、16 自由度 Tilburg Hand、外部 RealSense D435i 和四个 Digit 360，连续记录外部图像、关节状态、触觉图像、音频、惯性与压力信号。数据包含 200 件物体和 10,000 次抓取。\n3.2 比较单帧模型、ResNet–Transformer 和 VideoMAEv2 时序模型。使用视觉、本体感知和触觉时，VideoMAEv2 平均准确率为 83.55%，单帧基线为 79.79%。\n4. 目前工作/实机 Demo：\n4.1 将模型作为在线举升判定器，在 20 件未见物体上测试。视触方案实际执行的 200 次举升中成功 164 次，成功率 82.0%，比无触觉判定器高 10.5 个百分点。",
+    "images": [
+      {
+        "path": "assets/reading/8ffaed9a2f9b761f709ee6498ad6547b23b38f495599c129212b54f103e4e36e.webp",
+        "alt": "An xArm7 and Tilburg Hand feed vision, proprioception, and four Digit 360 streams to a lift-or-regrasp stability predictor.",
+        "width": 901,
+        "height": 460
+      }
+    ]
+  },
+  {
+    "id": "tactile-driven-gentle-grasping-2023",
+    "year": 2026,
+    "publicationYear": 2023,
+    "venue": "ICRA",
+    "category": "dexterous-manipulation",
+    "title": "Tactile-Driven Gentle Grasping for Human-Robot Collaborative Tasks",
+    "url": "https://www.sensedex.online/assets/reading/papers/tactile-driven-gentle-grasping-2023.pdf",
+    "source": "https://research-information.bris.ac.uk/en/publications/tactile-driven-gentle-grasping-for-human-robot-collaborative-task/",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n用五指触觉闭环控制欠驱动软手，让机器人平稳地从人手中接过软硬和形状各异的物体。\n2. 项目需求：\n五个指尖应持续更新接触信息。控制器需要在物体滑动或开始交接时尽快调整闭合量，同时限制触压。\n3. 创新点：\n3.1 在 Pisa/IIT SoftHand 的五个指尖安装微型 TacTip，异步采集和处理光学触觉图像，有效控制更新频率达到 286 Hz。\n3.2 将五路触觉读数用于单驱动闭合调节，并用触觉反馈引导 UR5 在交接时平移跟随，减少与操作者相互拉扯。\n4. 目前工作/实机 Demo：\n4.1 使用 43 件不同几何形状和刚度的实物验证抓取，展示人将香蕉等物体递给机器人的过程。\n4.2 交接实验按论文的严格成功标准统计为 80%，将物体滑落但仍落入料箱的部分成功计入后为 87%。",
+    "images": [
+      {
+        "path": "assets/reading/609fe48e7fac615b3f3b2bded5127c5445021701aa700d3f0496215427d24448.webp",
+        "alt": "Four frames show a Pisa/IIT SoftHand grasping a banana handed over by a person.",
+        "width": 901,
+        "height": 625
+      }
+    ]
+  },
+  {
+    "id": "learning-gentle-grasping-vision-sound-touch-2025",
+    "year": 2026,
+    "publicationYear": 2025,
+    "venue": "IROS",
+    "category": "robot-learning",
+    "title": "Learning Gentle Grasping Using Vision, Sound, and Touch",
+    "url": "https://www.sensedex.online/assets/reading/papers/learning-gentle-grasping-vision-sound-touch-2025.pdf",
+    "source": "https://lasr.org/research/gentle-grasping",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n利用声音标注抓取是否轻柔，再训练视触模型选择能稳妥拿起易损物体的调整动作。\n2. 项目需求：\n需要同时评估提起后的稳定性和夹持时的轻柔程度，并降低逐个标定触觉传感器和建立接触力模型的成本。\n3. 创新点：\n3.1 在 xArm7 与 Allegro Hand 平台采集外部视觉、拇指和中指的 DIGIT 触觉图像以及麦克风信号，将抓取时的声响作为轻柔程度的代理标签。\n3.2 动作条件模型用视触观测评估候选重抓动作，分别预测成功举升和轻柔抓取的概率。按轻柔概率约束选择稳定性最高的动作。\n4. 目前工作/实机 Demo：\n4.1 论文采集 1,500 次实际抓取。图 1 用草莓说明任务，正式实验使用过度挤压时会发声的可变形玩具，分别采用直立和横放的初始姿态。\n4.2 每种方法实机测试 100 次。视触策略同时达到稳定和轻柔条件的比例为 73%，纯视觉策略为 56%。",
+    "images": [
+      {
+        "path": "assets/reading/2f822191b8df29df7cd80f1dd23861c4a6bdabd9cf21fde4d3869a95c5dac350.webp",
+        "alt": "A diagram shows vision and touch guiding the grasp of a strawberry and sound indicating grasp gentleness.",
+        "width": 901,
+        "height": 373
+      }
+    ]
+  },
+  {
+    "id": "more-than-a-feeling-grasp-and-regrasp-2018",
+    "year": 2026,
+    "publicationYear": 2018,
+    "venue": "RA-L",
+    "category": "robot-learning",
+    "title": "More Than a Feeling: Learning to Grasp and Regrasp Using Vision and Touch",
+    "url": "https://www.sensedex.online/assets/reading/papers/more-than-a-feeling-grasp-and-regrasp-2018.pdf",
+    "source": "https://sites.google.com/view/more-than-a-feeling",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n第一次接触后，用视触反馈为下一次抓取选动作，逐步调整抓取姿态与夹持力。\n2. 项目需求：\n夹住物体时，指尖遮挡会降低外部视觉判断效果。重抓策略需要结合接触细节评估动作，并避免不必要的夹持力。\n3. 创新点：\n3.1 在 Sawyer 机械臂的 WSG-50 平行夹爪安装两块 GelSight，配合外部相机自主采集约 6,450 次抓取试验。\n3.2 多模态卷积网络同时读入视觉、触觉和候选动作，预测调整后的抓取成功率。候选动作改变位置、朝向或夹持力，策略按预测结果迭代重抓。\n4. 目前工作/实机 Demo：\n4.1 简单的未见物体测试组中，视触策略的抓取成功率为 94.0%，纯视觉为 63.2%。\n4.2 论文对策略执行过程中采集的数据继续训练后，在更难的未见物体组取得 73.6%，纯视觉为 50.0%。另用候选力扫描分析模型何时减少施力。",
+    "images": [
+      {
+        "path": "assets/reading/233f6546e81b8125c4d7a0991d63fd520e77e3bc13b051c9c14aecf2a31a7358.webp",
+        "alt": "A GelSight-equipped gripper adjusts its grip on a green object by rotating and translating.",
+        "width": 619,
+        "height": 901
+      }
+    ]
+  },
+  {
+    "id": "feeling-of-success-grasp-outcomes-2017",
+    "year": 2026,
+    "publicationYear": 2017,
+    "venue": "CoRL",
+    "category": "perception-sensing",
+    "title": "The Feeling of Success: Does Touch Sensing Help Predict Grasp Outcomes?",
+    "url": "https://www.sensedex.online/assets/reading/papers/feeling-of-success-grasp-outcomes-2017.pdf",
+    "source": "https://proceedings.mlr.press/v78/calandra17a.html",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n在夹爪闭合后、举升前，用视觉与触觉预测抓取结果，量化触觉信息的贡献。\n2. 项目需求：\n外观相似的抓取可能有不同的受力和接触形变。应在同一实验平台上比较视觉、触觉和两者融合，并测试模型能否指导实机选抓。\n3. 创新点：\n3.1 采用 WSG-50 平行夹爪、两枚 GelSight 与正面 RGB 相机，自主采集 9,000 多次抓取，训练由 ResNet 分支提取特征的预测模型。\n3.2 通过单指与双指触觉、视觉和视触融合等消融，比较局部接触形变与外部图像对抓取结果预测的影响。\n4. 目前工作/实机 Demo：\n4.1 预测测试中，视触融合准确率为 77.8%，双指触觉为 75.6%，纯视觉为 68.8%。\n4.2 在 12 件从未参与训练或测试的实物上各重复 10 次，依据预测模型选择抓取。论文报告视触方案较纯视觉的实机抓取成功率提升约 14 个百分点。",
+    "images": [
+      {
+        "path": "assets/reading/d2ff6106c2f9cdd3ae29d553ddbf44aa9a12a259861fb25fd6777bc197997fe7.webp",
+        "alt": "A parallel-jaw gripper fitted with two GelSight sensors holds a yellow toy.",
+        "width": 901,
+        "height": 872
+      }
+    ]
+  },
+  {
+    "id": "pp-tac-paper-picking-2025",
+    "year": 2026,
+    "publicationYear": 2025,
+    "venue": "RSS",
+    "category": "dexterous-manipulation",
+    "title": "PP-Tac: Paper Picking Using Omnidirectional Tactile Feedback in Dexterous Robotic Hands",
+    "url": "https://www.sensedex.online/assets/reading/papers/pp-tac-paper-picking-2025.pdf",
+    "source": "https://www.roboticsproceedings.org/rss21/p056.html",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n让灵巧手像人一样，先沿桌面滑动薄片，再夹住翘起的边缘提起。\n2. 项目需求：\n纸张、塑料袋和布片贴在桌面时，可夹持的高度很小。指尖要控制法向力和滑动，避免薄片在夹紧前移开或变形失控。\n3. 创新点：\n3.1 将半球形 R-Tac 安装在四个指尖，利用其触觉反馈检测接触力和滑移。\n3.2 使用扩散策略生成模仿人手滑移、捏取的动作轨迹，再用触觉闭环对轨迹作在线修正。\n4. 目前工作/实机 Demo：\n4.1 在带四指触觉的灵巧手平台执行滑移与捏取，验证对象涵盖纸张、塑料袋、布料与牛皮纸手提袋等不同厚度和刚度的薄片。\n4.2 论文报告整套 PP-Tac 在实机薄片抓取实验中的总体成功率为 87.5%。",
+    "images": [
+      {
+        "path": "assets/reading/a8f89a614f18df83a02d4e0cb20cde5a2e0cf8f15d2df4cb16db759c378ad6fc.webp",
+        "alt": "Human paper-picking motions alongside the robot's sliding and pinching sequence and the four-fingertip R-Tac sensing setup.",
+        "width": 1052,
+        "height": 478
+      }
+    ]
+  },
+  {
+    "id": "haptic-bayesian-grasp-stability-2021",
+    "year": 2026,
+    "publicationYear": 2021,
+    "venue": "Front. Robot. AI",
+    "category": "planning-control",
+    "title": "Grasp Stability Prediction for a Dexterous Robotic Hand Combining Depth Vision and Haptic Bayesian Exploration",
+    "url": "https://www.sensedex.online/assets/reading/papers/haptic-bayesian-grasp-stability-2021.pdf",
+    "source": "https://doi.org/10.3389/frobt.2021.703869",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n用深度视觉估计未知物体大致位置，再主动探摸，找出在定位误差和执行扰动下仍能抓稳的接触位置。\n2. 项目需求：\n物体缺少先验模型，深度点云也可能不完整。机器人需要在探测次数有限的条件下更新抓取质量估计。\n3. 创新点：\n3.1 以 RGB-D 点云提供初始位姿，使用装有 OptoForce 三轴力传感器的 Allegro Hand 在候选位置试抓，计算抓取质量。\n3.2 将标准贝叶斯优化 BO、考虑输入不确定性的无迹贝叶斯优化 UBO 与均匀探索对比。UBO 将定位偏差纳入候选抓取评分。\n4. 目前工作/实机 Demo：\n4.1 使用 UR5 与 Allegro Hand 进行实物试验，测试对象包括瓶子、管接头和蓝色异形件。\n4.2 贝叶斯方法较均匀探索用更少的试探收敛到高评分位置。UBO 在最终提起物体并保持 10 秒的实机测试中成功率最高。",
+    "images": [
+      {
+        "path": "assets/reading/bd473ffc226c0d034b542149bb9e09bbe39b6f7df8c5609f95b3bdc1fb59a294.webp",
+        "alt": "A UR5, Allegro Hand, and RGB-D camera illustrate the Bayesian exploration pipeline and representative test objects.",
+        "width": 1020,
+        "height": 444
+      }
+    ]
+  },
+  {
+    "id": "vision-tactile-deformable-grasping-transformer-2025",
+    "year": 2026,
+    "publicationYear": 2025,
+    "venue": "TMECH",
+    "category": "dexterous-manipulation",
+    "title": "Learning Generalizable Vision-Tactile Robotic Grasping Strategy for Deformable Objects via Transformer",
+    "url": "https://www.sensedex.online/assets/reading/papers/vision-tactile-deformable-grasping-transformer-2025.pdf",
+    "source": "https://github.com/GTLIDAR/DeformableObjectsGrasping",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n让刚性夹爪先轻捏和滑探物体，根据接触过程中的视觉和触觉变化选择夹持力，降低搬运水果时滑落或压伤的风险。\n2. 项目需求：\n物体硬度、表面摩擦和几何形状会共同影响夹持结果。系统需要同步读取外部 RealSense 和指端 GelSight 的图像序列，并在实际提起前对候选夹持力进行判断。\n3. 创新点：\n3.1 分别从轻捏、滑动动作中学习时空特征，再融合视觉与触觉表征。将同一组表征与多个候选力输入分类器，筛选能够稳定搬运的力。\n3.2 在公开滑移数据上比较 TimeSformer、ViViT 与 CNN–LSTM，并用大规模水果抓取数据预训练，检验模型能否迁移到不同几何形状。\n4. 目前工作/实机 Demo：\n4.1 留出猕猴桃的离线预测中，TimeSformer 达到 80.2% 准确率，ViViT 为 76.0%，CNN–LSTM 为 75.0%。\n4.2 在七轴 KUKA LBR iiwa 上验证已见与未见水果的在线抓取，每种水果重复 50 次。另用玉米和香蕉等长条物体评估形状迁移，直接跨形状使用仍有失败案例。",
+    "images": [
+      {
+        "path": "assets/reading/1606dd6fa8e7f08e7e5548ba7b16a30c8745c2e78423c683425ef369dc929d8a.webp",
+        "alt": "KUKA robot with a vision-tactile gripper and bins of fruit, with a close-up of the gripping setup.",
+        "width": 578,
+        "height": 440
+      }
+    ]
+  },
+  {
+    "id": "gelsight-geometry-and-force-2017",
+    "year": 2026,
+    "publicationYear": 2017,
+    "venue": "Sensors",
+    "category": "perception-sensing",
+    "title": "GelSight: High-Resolution Robot Tactile Sensors for Estimating Geometry and Force",
+    "url": "https://www.sensedex.online/assets/reading/papers/gelsight-geometry-and-force-2017.pdf",
+    "source": "https://www.mdpi.com/1424-8220/17/12/2762",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n在软凝胶外覆反光薄膜，让内部相机观察接触形成的压痕。由压痕形状恢复物体表面，从凝胶的面内变形推断受力和滑移。\n2. 项目需求：\n指端传感器需要同时识别接触区域、细微纹理和抓握状态。光照、反光膜和标定条件需保持可控，软表面也要能贴合不同几何形状。\n3. 创新点：\n3.1 多方向彩色照明把表面方向转成颜色变化。用已知球体标定颜色与表面梯度的对应关系，再将梯度积分为深度。\n3.2 追踪表面标记在接触过程中的位移，利用不同区域的变形差别识别切向力、扭矩和局部初始滑移。\n4. 目前工作/实机 Demo：\n4.1 文中对三类未见接触件开展力与扭矩测量对照，报告各力分量的 R² 高于 0.9，同时指出误差仍受接触几何和训练样本覆盖影响。\n4.2 综述了 GelSight 在织物纹理识别、物体硬度推断、抓取滑移检测和 USB 插接中的实机应用。",
+    "images": [
+      {
+        "path": "assets/reading/875388d67eccc840ec4714439f7b61c7f33ddbe570605cac707ed82027525890.webp",
+        "alt": "A cookie pressed into an elastomer, the resulting imprint, and its reconstructed surface.",
+        "width": 1049,
+        "height": 302
+      }
+    ]
+  },
+  {
+    "id": "digit-compact-tactile-sensor-2020",
+    "year": 2026,
+    "publicationYear": 2020,
+    "venue": "RA-L",
+    "category": "design-hardware",
+    "title": "DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor With Application to In-Hand Manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/digit-compact-tactile-sensor-2020.pdf",
+    "source": "https://github.com/facebookresearch/digit-design",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n把相机式触觉传感器缩小成可安装在多指手指端的模块，用实际接触图像闭环控制手内小物体运动。\n2. 项目需求：\n实验需要器件足够紧凑，凝胶磨损后能方便更换，并在真实关节噪声下连续跟踪两个指端的接触状态。\n3. 创新点：\n3.1 将相机、照明和凝胶集成到约 20 × 27 × 18 mm 的三件式外壳，采用压装连接便于拆换和重复装配。开源提供制造文件。\n3.2 从两个指端的触觉图像提取玻璃球接触关键点，结合关节状态学习动作造成的接触变化，并在模型预测控制中滚动选择指令。\n4. 目前工作/实机 Demo：\n4.1 在装有 DIGIT 的 Allegro 手上，用拇指和中指滚动玻璃球，使触觉图像上的接触点接近目标位置。学习模型优于手调比例控制器。\n4.2 约四分之一的试验中玻璃球会在动作完成前掉落，论文指出低层执行噪声和运动预测偏差仍会影响稳定性。",
+    "images": [
+      {
+        "path": "assets/reading/a1c7c9047190aece6c3f87e7a2736607e1705e5d1d2d59d822c83bd529b9816b.webp",
+        "alt": "DIGIT sensors on an Allegro hand as two fingers manipulate a glass marble.",
+        "width": 666,
+        "height": 451
+      }
+    ]
+  },
+  {
+    "id": "digit-360-multimodal-fingertip-2024",
+    "year": 2026,
+    "publicationYear": 2024,
+    "venue": "arXiv",
+    "category": "design-hardware",
+    "title": "Digitizing Touch with an Artificial Multimodal Fingertip",
+    "url": "https://www.sensedex.online/assets/reading/papers/digit-360-multimodal-fingertip-2024.pdf",
+    "source": "https://digit.ml/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n在一枚半球柔性指尖内同时感知接触几何、受力、振动、温度等信息，并让指尖直接处理部分信号以缩短动作延迟。\n2. 项目需求：\n光学系统需要覆盖曲面和微小压痕，动态信号需要更高采样率，指端计算、电路和弹性层还要能装入同一模块。\n3. 创新点：\n3.1 在柔性表面沉积薄银反光层，并定制超广角镜头观察多方向接触。结合压力、惯性、振动和其他传感通道获取时域信息。\n3.2 集成端侧神经网络加速器，允许低延迟感知直接驱动机器人手作出撤回动作。\n4. 目前工作/实机 Demo：\n4.1 指尖样机在实验中分辨 7 μm 的空间细节。报告的法向力和剪切力分辨率分别为 1.01 mN 和 1.27 mN，并测到最高 10 kHz 的振动。\n4.2 实机触碰撤回演示中，文中对照条件下从事件到动作的延迟由外部计算的 6 ms 降至端侧的 1.2 ms。",
+    "images": [
+      {
+        "path": "assets/reading/dfcd14a59f9419cad4efa5f0d24119ea82aa13877532e106d45295bed1497602.webp",
+        "alt": "Robotic hand fitted with multimodal fingertips, with example tactile images and surface-audio spectra.",
+        "width": 1239,
+        "height": 706
+      }
+    ]
+  },
+  {
+    "id": "genforce-cross-sensor-force-sensing-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "Nat. Commun.",
+    "category": "perception-sensing",
+    "title": "Training tactile sensors to learn force sensing from each other",
+    "url": "https://www.sensedex.online/assets/reading/papers/genforce-cross-sensor-force-sensing-2026.pdf",
+    "source": "https://www.nature.com/articles/s41467-026-68753-1",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n让已采集力标签的触觉传感器为其他传感器提供训练信号，减少换装指尖或更换感测原理后重新进行大量力标定的工作。\n2. 项目需求：\nGelSight、uSkin 和 TacTip 的观测形式、标记排布、接触曲率及材料硬度不同。迁移需要对齐形变信号，并处理同样形变在不同材料上对应不同受力的问题。\n3. 创新点：\n3.1 把相机标记位移和磁传感器输出统一成标记形变图，借助位置配对数据学习跨传感器形变转换，再将源域力标签用于目标传感器。\n3.2 用材料差异补偿进一步校正力估计。论文分别验证了同类型传感器换配置和不同感测原理之间的迁移。\n4. 目前工作/实机 Demo：\n4.1 uSkin 到 TacTip 的异构迁移中，法向力平均绝对误差由 7.76 N 降到 0.52 N。\n4.2 在实机夹爪上混装不同指端，以迁移模型闭环夹取薯片、葡萄等未见物体，并使用两侧力信号检测和补偿滑移。",
+    "images": [
+      {
+        "path": "assets/reading/6759fe7ef1c8e87941ac4a83e5b56d0100730dc10ccb0b2a6c995f440fda260c.webp",
+        "alt": "GenForce overview showing transferable tactile memory, shared marker representations, and force prediction across sensors.",
+        "width": 1246,
+        "height": 1246
+      }
+    ]
+  },
+  {
+    "id": "9dtact-shape-reconstruction-force-estimation-2024",
+    "year": 2026,
+    "publicationYear": 2024,
+    "venue": "RA-L",
+    "category": "perception-sensing",
+    "title": "9DTact: A Compact Vision-Based Tactile Sensor for Accurate 3D Shape Reconstruction and Generalizable 6D Force Estimation",
+    "url": "https://www.sensedex.online/assets/reading/papers/9dtact-shape-reconstruction-force-estimation-2024.pdf",
+    "source": "https://linchangyi1.github.io/9DTact/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n用一枚紧凑的相机式触觉传感器同时重建接触表面三维形状，并估计三轴力和三轴力矩。\n2. 项目需求：\n指端器件要易装配、照明稳定，并能在物体几何变化后保持力估计精度。制造上尽量减少在凝胶上绘制辅助标记的工序。\n3. 创新点：\n3.1 改进 DTact 的亮度到深度标定，用半透明凝胶形变引起的亮度变化恢复接触形貌。\n3.2 将原始触觉图像转成稠密形变表征，并用约 10 万组图像与力配对样本训练六维力估计网络。数据覆盖 175 个物体。\n4. 目前工作/实机 Demo：\n4.1 在真实标定台架上用力/力矩传感器同步采集真值，另以几何压头评估形貌重建。\n4.2 按物体划分训练集与测试集时，未见物体测试的三轴力平均绝对误差为 0.35、0.40、0.41 N，三轴力矩误差为 0.011、0.010、0.002 N·m。",
+    "images": [
+      {
+        "path": "assets/reading/5e03b61e427a36e9e17dc737ce7546631a1082841eef66113224afdfc11460ad.webp",
+        "alt": "9DTact exploded hardware view and optical cross-section with the camera, LED board, and gel layers.",
+        "width": 677,
+        "height": 576
+      }
+    ]
+  },
+  {
+    "id": "densetact-2-shape-force-reconstruction-2023",
+    "year": 2026,
+    "publicationYear": 2023,
+    "venue": "ICRA",
+    "category": "perception-sensing",
+    "title": "DenseTact 2.0: Optical Tactile Sensor for Shape and Force Reconstruction",
+    "url": "https://www.sensedex.online/assets/reading/papers/densetact-2-shape-force-reconstruction-2023.pdf",
+    "source": "https://arm.stanford.edu/research/robot-manipulation-dexterity/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n把半球软指尖的接触图像同时用于表面形状重建与六轴合力、合力矩估计，为多指手操控提供局部接触反馈。\n2. 项目需求：\n柔性半球大变形时仍要获得可辨认的图案。传感器之间存在个体差异，还需要减少换装后采集标定数据的工作量。\n3. 创新点：\n3.1 在软凝胶内部可视的一侧形成随机纹理，用相机和内部照明读取形变。分别以已知几何压头和 ATI 力/力矩传感器建立形状及受力真值。\n3.2 分别训练深度重建和负载回归模型，并利用旧传感器预训练权重迁移到新传感器。\n4. 目前工作/实机 Demo：\n4.1 两枚软指尖夹持 ATI 参考传感器，对照展示原始图像、深度图、三维重建表面及力估计。论文报告深度按像素计算的误差为 0.3633 mm，力和力矩平均绝对误差为 0.410 N 和 0.387 N·mm。\n4.2 新指尖迁移标定仅用约 12% 的原训练数据量，即可获得与常规训练相近的性能。",
+    "images": [
+      {
+        "path": "assets/reading/ca55e20acc41d88c1c464627de7be73a46696918c0c7ad380c2c91850711c80a.webp",
+        "alt": "Two DenseTact domes pinch an ATI reference sensor alongside raw images, depth maps, reconstructed surfaces, and force values.",
+        "width": 575,
+        "height": 528
+      }
+    ]
+  },
+  {
+    "id": "minsight-fingertip-tactile-sensor-2023",
+    "year": 2026,
+    "publicationYear": 2023,
+    "venue": "Adv. Intell. Syst.",
+    "category": "design-hardware",
+    "title": "Minsight: A Fingertip-Sized Vision-Based Tactile Sensor for Robotic Manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/minsight-fingertip-tactile-sensor-2023.pdf",
+    "source": "https://institute-tue.ellis.eu/en/projects/minsight-learning-based-tactile-sensing-for-robotics",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n把 Insight 缩小到人类指尖量级，让安装在灵巧手上的单目柔性指尖实时输出接触位置和分布式三维力。\n2. 项目需求：\n紧凑结构仍要覆盖侧面接触，并让法向和切向载荷都形成可读的图像变化。推理速度需要满足实时触觉闭环。\n3. 创新点：\n3.1 使用集成骨架的柔性外壳、微型相机以及带准直结构的 RGB 灯环，保持曲面感知的同时把体积缩小到 Insight 的约五分之一。\n3.2 优化输入图像分辨率与推理流程，从图像预测沿传感器表面的力向量图，在树莓派 4B 上实现 60 Hz 更新。\n4. 目前工作/实机 Demo：\n4.1 台架标定的平均绝对力误差为 0.07 N，接触位置误差为 0.6 mm。\n4.2 三自由度机械手依靠触觉闭环跟随移动的人指，并在软弹性体样品中区分是否埋有硬块，二分类准确率为 98%。",
+    "images": [
+      {
+        "path": "assets/reading/db6440ead7542967b66ecf14130ec14e4011d5a2565248edbb3a450f2fe3cde1.webp",
+        "alt": "Minsight assembly, image-to-force processing, tactile finger tracking, and embedded-lump detection.",
+        "width": 1153,
+        "height": 734
+      }
+    ]
+  },
+  {
+    "id": "anyrotate-corl-2024",
+    "year": 2026,
+    "publicationYear": 2024,
+    "venue": "CoRL",
+    "category": "dexterous-manipulation",
+    "title": "AnyRotate: Gravity-Invariant In-Hand Object Rotation with Sim-to-Real Touch",
+    "url": "https://www.sensedex.online/assets/reading/papers/anyrotate-corl-2024.pdf",
+    "source": "https://maxyang27896.github.io/anyrotate/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n用同一个灵巧手策略完成手内旋转，即使机械臂改变手掌朝向、重力在手坐标系中的方向随之变化，物体也能稳定转动。\n2. 项目需求：\n接触面积和受力会随物体形状、摩擦和手掌朝向变化。控制器需要在无法直接观测物体物理参数时，从多指接触与关节历史判断物体是否移位或抓握是否变得不稳。\n3. 创新点：\n3.1 将光学触觉图像编码为可与仿真对齐的连续接触量，包括接触深度、局部接触姿态和三轴接触力。实机上通过平面压入与剪切数据训练触觉观测模型。\n3.2 在仿真中用带特权状态的教师策略学习目标轴旋转，再把控制行为蒸馏给仅使用可部署观测的时序学生策略，供不同手掌朝向和目标旋转轴共用。\n4. 目前工作/实机 Demo：\n4.1 在 UR5 末端安装配备四个视触觉指尖的 16 自由度 Allegro Hand，验证掌心朝上或朝下、拇指朝上或朝下、手基座朝上或朝下等六种关键姿态。\n4.2 策略从仿真零样本迁移至实机。作者展示了对未见物体的转动和抓握受扰时的恢复，并对比低维触觉输入的稳定性。",
+    "images": [
+      {
+        "path": "assets/reading/fce0adcde97d27de1946e27bed278931eed1ef708f57fa99bc381b96cd519b4b.webp",
+        "alt": "AnyRotate hardware and multi-axis in-hand rotation in six hand orientations",
+        "width": 1209,
+        "height": 628
+      }
+    ]
+  },
+  {
+    "id": "rotateit-corl-2023",
+    "year": 2026,
+    "publicationYear": 2023,
+    "venue": "CoRL",
+    "category": "dexterous-manipulation",
+    "title": "General In-Hand Object Rotation with Vision and Touch",
+    "url": "https://www.sensedex.online/assets/reading/papers/rotateit-corl-2023.pdf",
+    "source": "https://haozhi.io/rotateit/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n让多指灵巧手持续绕指定轴转动物体，涵盖对指尖协调要求较高的横向旋转。RotateIt 结合外部深度图、指尖触觉和关节本体感知。\n2. 项目需求：\n操控时手指会遮挡相机，单一传感器难以同时辨别物体形状、当前姿态以及指尖接触。策略还需适应训练中未出现的物体。\n3. 创新点：\n3.1 先在仿真中用物体姿态、物理参数和形状点云等特权信息训练教师策略；再用视触觉 Transformer 从可在实机采集的时序观测估计潜在状态并驱动策略。\n3.2 从深度观测中分离物体深度，并与四个指尖的触觉图像、关节状态结合。训练时分别学习多轴旋转，论文附录给出将多个轴的策略蒸馏成一个策略的方案。\n4. 目前工作/实机 Demo：\n4.1 在有深度相机和四个光学触觉指尖的灵巧手上，展示了不同物体绕多种轴连续旋转。实机定量对比集中在手坐标系的 x 轴，另外的轴由视频展示。\n4.2 论文另用 15 个未参与训练且更难操控的物体评估分布外泛化，并分析输入物体形状对跟踪目标旋转轴和维持抓握的影响。",
+    "images": [
+      {
+        "path": "assets/reading/fe8e6bf21143317f9dce3e4417221cd6d45c2814f6219adf373cae27244185e7.webp",
+        "alt": "RotateIt rotation axes, robot setup, depth observations, and fingertip tactile image",
+        "width": 1155,
+        "height": 771
+      }
+    ]
+  },
+  {
+    "id": "neuralfeels-scirobot-2024",
+    "year": 2026,
+    "publicationYear": 2024,
+    "venue": "Sci. Robot.",
+    "category": "perception-sensing",
+    "title": "NeuralFeels with neural fields: Visuotactile perception for in-hand manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/neuralfeels-scirobot-2024.pdf",
+    "source": "https://suddhu.github.io/neural-feels/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n让灵巧手在操控时在线估计手中物体的三维形状与六自由度姿态，用外部视野和手内接触共同约束估计。\n2. 项目需求：\n物体常被手指遮挡，单个指尖又只能看见局部接触。系统需要跨时间整合接触片段，并支持事先没有物体 CAD 的情况。\n3. 创新点：\n3.1 前端将 RGB-D 相机观测和 DIGIT 触觉图像转成各自的深度观测。后端在线优化物体神经场表达几何，并以位姿图跟踪物体运动。\n3.2 用已知的传感器和手部运动学把多视角数据放入共同几何约束。已有 CAD 时可固定形状先验以减少姿态漂移；未知几何时则从接触与外部视觉增量重建。\n4. 目前工作/实机 Demo：\n4.1 用配备四个 DIGIT 指尖的 Allegro Hand 记录实机操作。FeelSight 评测含 40 次仿真和 30 次实机操作，比较仅视觉、仅触觉和融合输入。\n4.2 论文报告重建 F 分数约 81%，平均位姿漂移 4.7 mm；使用已知 CAD 时降至 2.3 mm。所用操控策略负责产生物体运动，NeuralFeels 输出的是形状与位姿估计。",
+    "images": [
+      {
+        "path": "assets/reading/5502d0b886c7d5f3a95b80a2d4764f3f2b11f44b2ecb45ab63ff4fbef8a5ca1d.webp",
+        "alt": "NeuralFeels hardware and reconstructed object shapes with tracked poses",
+        "width": 1280,
+        "height": 501
+      }
+    ]
+  },
+  {
+    "id": "3dtacdex-icra-2025",
+    "year": 2026,
+    "publicationYear": 2025,
+    "venue": "ICRA",
+    "category": "robot-learning",
+    "title": "Canonical Representation and Force-Based Pretraining of 3D Tactile for Dexterous Visuo-Tactile Policy Learning",
+    "url": "https://www.sensedex.online/assets/reading/papers/3dtacdex-icra-2025.pdf",
+    "source": "https://3dtacdex.github.io/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n把灵巧手上分布式三维触觉转化成便于策略学习的表征，让手指根据局部接触和整体施力完成精细操作。\n2. 项目需求：\n多片触觉传感器安装方向和坐标不同，同类接触在原始输入中可能具有不同几何表达。仅用少量任务演示难以学到各接触点之间或传感器之间的受力关系。\n3. 创新点：\n3.1 构建规范化三维触觉表征，对齐分布式触觉阵列的局部坐标，使编码器可在不同指部位置学习结构一致的受力模式。\n3.2 共享一个编码器做两项自监督预训练：遮蔽局部触点并预测其力，以及预测传感阵列合力。预训练编码器随后并入视触觉模仿学习框架。\n4. 目前工作/实机 Demo：\n4.1 实机由 JAKA MiniCobo、装有分布式 PaXini 触觉传感器的 LEAP Hand 和主相机组成。遥操作相机用于采集演示。开盒、重定向、翻转和装配四项实机任务平均成功率为 78%。\n4.2 触觉预训练的消融实验中，去掉合力预测后的平均成功率为 28%，去掉局部力预测后的平均成功率为 48%，论文分别检验了两类力信号的作用。",
+    "images": [
+      {
+        "path": "assets/reading/7f6c2d3e80b5654f71dfc7f2155dfb6fc1265dca4ccf003fcca3d840bf774665.webp",
+        "alt": "3DTacDex real setup with a LEAP Hand, PaXini tactile sensors, and JAKA MiniCobo arm",
+        "width": 680,
+        "height": 517
+      }
+    ]
+  },
+  {
+    "id": "adaptac-dex-iros-2025",
+    "year": 2026,
+    "publicationYear": 2025,
+    "venue": "IROS",
+    "category": "robot-learning",
+    "title": "Adaptive Visuo-Tactile Fusion with Predictive Force Attention for Dexterous Manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/adaptac-dex-iros-2025.pdf",
+    "source": "https://adaptac-dex.github.io/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n让同一套操控策略根据当前接触阶段动态融合视觉和触觉。接近物体时先利用视觉定位，准备接触或已发生遮挡时加强指尖信息的作用。\n2. 项目需求：\n视觉点云和触觉信号的信息密度不一致，接触力还会因对象、速度与姿态变化而波动。融合权重需要随操作进程变化，并能从演示数据中学习。\n3. 创新点：\n3.1 用预训练触觉编码器和稀疏点云编码器分别提取多指三维触觉与视觉特征，联合预测未来合力，训练时可从时序数据获得预测监督。\n3.2 把未来预测合力和当前观测合力一起输入注意力融合模块，调节两种模态的权重，再由扩散策略生成动作。论文对比当前力与未来力的预测和引导作用。\n4. 目前工作/实机 Demo：\n4.1 使用装有 PaXini 传感器的四指 LEAP Hand 完成开盒、物体重定向和海绵翻转。三项实机任务的成功率分别为 100%、90% 和 90%，平均约 93%。\n4.2 研究还更换三项任务的操作对象以测试泛化，未见对象上的平均成功率为 75%。作者记录了动作序列中的注意力权重随接触变化的过程。",
+    "images": [
+      {
+        "path": "assets/reading/810f25df3fa635d796f30f62ab571122672de32e35f78da85580ed84984198d6.webp",
+        "alt": "Predictive force attention architecture and modality weights during a sponge flip",
+        "width": 731,
+        "height": 537
+      }
+    ]
+  },
+  {
+    "id": "sparsh-x-corl-2025",
+    "year": 2026,
+    "publicationYear": 2025,
+    "venue": "CoRL",
+    "category": "perception-sensing",
+    "title": "Tactile Beyond Pixels: Multisensory Touch Representations for Robot Manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/sparsh-x-corl-2025.pdf",
+    "source": "https://akashsharma02.github.io/sparsh-x-ssl/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n把 Digit 360 的多模态指尖信号编码成通用触觉表征，供接触丰富的操控策略与物性辨识共用。\n2. 项目需求：\n光学触觉图像描述局部形变，但短时振动、手指运动和压力变化来自不同传感通道。编码器需要处理不同采样频率、空间维度与接触持续时间。\n3. 创新点：\n3.1 在约一百万次触觉交互上训练 Sparsh-X。Transformer 分别提取触觉图像、音频振动、加速度和压力特征，再交换跨通道信息。\n3.2 按模态遮蔽学生端的局部或全局输入，用教师端表征作为自监督目标。预训练所得触觉嵌入可交给策略、物体状态估计器或物性分类器。\n4. 目前工作/实机 Demo：\n4.1 用带 Digit 360 指尖的 Allegro Hand 验证插头插入和在手转动任务。插入实验中，论文报告相对仅用触觉图像的端到端方案，策略成功率提高 63%。\n4.2 另外评估从触觉恢复物体状态及材料用量、动作与物体类别、接触力等物理信息，比较各模态组合在不同下游任务中的贡献。",
+    "images": [
+      {
+        "path": "assets/reading/12a94ab49ac5a94a433f700a54c4b39a6235bf69869af59b24e30d8174fea383.webp",
+        "alt": "Sparsh-X fuses four Digit 360 modalities for policy learning and physical property estimation",
+        "width": 1044,
+        "height": 437
+      }
+    ]
+  },
+  {
+    "id": "visuo-tactile-world-models-arxiv-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "arXiv",
+    "category": "robot-learning",
+    "title": "Visuo-Tactile World Models",
+    "url": "https://www.sensedex.online/assets/reading/papers/visuo-tactile-world-models-arxiv-2026.pdf",
+    "source": "https://arxiv.org/abs/2602.06001",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n将视觉与触觉一并用于动作条件世界模型，使机器人在内部预测里判断什么时候接触、夹持、运输和释放物体。\n2. 项目需求：\n视觉观测中的遮挡或外观相似状态容易让模型混淆悬空与压触、空抓与持物。预测应保留物体的持续存在，并让其运动符合动作和接触关系。\n3. 创新点：\n3.1 用 Cosmos 视觉编码器与 Sparsh-X 触觉编码器生成状态嵌入，以控制动作作为条件，用共享动态模型预测后续的视觉与触觉状态。\n3.2 让模型自回归预测多步结果，再用交叉熵方法搜索动作序列。比较加入触觉后的预测在物体持续存在、运动规律和真实规划方面的差异。\n4. 目前工作/实机 Demo：\n4.1 在 Franka Panda 和带 Digit 360 指尖的 Allegro Hand 平台上进行实机规划，测试按按钮、推水果、擦布和叠方块等任务。论文报告与仅视觉模型相比，多步接触任务的零样本实机成功率最高提高 35%。\n4.2 用 20 条示范微调模型，进一步验证把盘子放入碗碟架的新任务。该条目所依据的版本为 arXiv 预印本。",
+    "images": [
+      {
+        "path": "assets/reading/63a7ce8ae89076f00c5d97606d5e1ce1c73ae3473a6f50a59b5dcc3bd5a012a5.webp",
+        "alt": "Vision-only and visuo-tactile imagined rollouts for cube stacking",
+        "width": 1280,
+        "height": 524
+      }
+    ]
+  },
+  {
+    "id": "dextac-tase-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "TASE",
+    "category": "dexterous-manipulation",
+    "title": "DexTac: Learning Contact-Aware Visuotactile Policies via Hand-by-Hand Teaching",
+    "url": "https://www.sensedex.online/assets/reading/papers/dextac-tase-2026.pdf",
+    "source": "https://doi.org/10.1109/TASE.2026.3702990",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n通过手把手示教学习能感知接触的灵巧手策略，并将接触力与接触位置带入动作修正，完成单手注射器按压。\n2. 项目需求：\n只记录示教关节轨迹难以复现抓住针筒、稳住接触和精准按压的过程。只有合力的反馈也难区分正确触点与可能造成滑移的触点。\n3. 创新点：\n3.1 在手把手示教中同步记录外部视觉、关节运动和指尖形变数据。由形变点云估计接触力和压力中心（CoP），作为多维触觉示教信息。\n3.2 策略同时预测原始动作及触觉参考，执行时用实际触觉与预测接触力、CoP 的偏差修正关节命令，以保持正确的施力位置。\n4. 目前工作/实机 Demo：\n4.1 真实灵巧手对 30、50 和 60 mL 注射器的平均成功率为 91.67%，作者比较了完整策略、仅力反馈及无触觉等方案。\n4.2 对训练中未出现的 20 mL 注射器进行零样本测试，在 20 次试验中完整成功 13 次。正式发表记录为 TASE 2026，这里配套的英文 PDF 是作者预印本。",
+    "images": [
+      {
+        "path": "assets/reading/b745a7a689c463f18a18b28ab466241d5d655a7d472b9d6c733549cfa9a6e75b.webp",
+        "alt": "DexTac hand-by-hand demonstration, contact-aware policy, and tactile-refined syringe manipulation",
+        "width": 764,
+        "height": 429
+      }
+    ]
+  },
+  {
+    "id": "contact-grounded-policy-rss-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "RSS",
+    "category": "robot-learning",
+    "title": "Contact-Grounded Policy: Dexterous Visuotactile Policy with Generative Contact Grounding",
+    "url": "https://www.sensedex.online/assets/reading/papers/contact-grounded-policy-rss-2026.pdf",
+    "source": "https://www.roboticsproceedings.org/rss22/p005.html",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n让多指手学习物体接触后应如何反应。以拧盖为例，动作能否继续取决于各指的接触位置、局部摩擦和滑移，单看手指是否移动到目标位置并不足够。\n\n2. 项目需求：\n采集同步的视觉、触觉、实际关节状态和控制器参考轨迹。使用柔顺控制器执行策略，使手指能在接触时产生可控的位姿偏差。\n\n3. 创新点：\n3.1 将实际机器人状态与触觉反馈编码到紧凑的潜空间，用条件扩散模型联合预测两者的未来轨迹。\n3.2 以预测的实际状态与触觉为条件，通过学习得到的接触一致性映射生成控制目标。这样可以把期望接触转换为控制器能执行的指令。\n\n4. 目前工作/实机 Demo：\n在带四枚 Digit360 的 Allegro V5 实机和带密集触觉阵列的五指仿真手上验证。图 1 展示拧盖和手内翻盒实机任务，以及易碎物抓取、翻盒和擦拭的仿真任务。",
+    "images": [
+      {
+        "path": "assets/reading/ebca67dcc307455a4fd4aac0917b9089384683f9dc11d22d10cc86e02ecfcdc1.webp",
+        "alt": "Figure 1. Teleoperation setups, contact-grounded policy predictions, and simulated and physical tasks.",
+        "width": 1280,
+        "height": 568
+      }
+    ]
+  },
+  {
+    "id": "eyesight-hand-iros-2024",
+    "year": 2026,
+    "publicationYear": 2024,
+    "venue": "IROS",
+    "category": "design-hardware",
+    "title": "EyeSight Hand: Design of a Fully-Actuated Dexterous Robot Hand with Integrated Vision-Based Tactile Sensors and Compliant Actuation",
+    "url": "https://www.sensedex.online/assets/reading/papers/eyesight-hand-iros-2024.pdf",
+    "source": "https://eyesighthand.github.io/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n设计一只适合全手接触操作的灵巧手，在掌部和手指布置视觉触觉传感器，同时通过机械柔顺性缓解接触冲击。\n\n2. 项目需求：\n在有限的手部空间内选用可集成的触觉单元和紧凑传动。需要足够的驱动强度与速度，也需要低反射惯量和可回驱性，便于接触任务和重复采集示范。\n\n3. 创新点：\n3.1 采用七自由度全驱动结构和准直驱传动，将八枚紧凑的 GelSight Svelte 传感器集成到手上。\n3.2 模仿学习训练时随机屏蔽外部视觉输入，促使策略使用近场触觉反馈完成接触阶段的动作。\n\n4. 目前工作/实机 Demo：\n验证了开瓶盖、切橡皮泥和盘子取放。消融试验比较了视觉、触觉及视觉随机屏蔽对任务表现的影响。",
+    "images": [
+      {
+        "path": "assets/reading/bec0d2e1eb75ae01dfddcb986d388cf578959592e99d2dbcf8b3fbc9c7bcbfed.webp",
+        "alt": "Figure 1. EyeSight Hand and autonomous bottle opening, plasticine cutting, and plate pick-and-place.",
+        "width": 1280,
+        "height": 407
+      }
+    ]
+  },
+  {
+    "id": "vitacformer-rss-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "RSS",
+    "category": "robot-learning",
+    "title": "ViTacFormer: Learning Cross-Modal Representation for Visuo-Tactile Dexterous Manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/vitacformer-rss-2026.pdf",
+    "source": "https://roboticsproceedings.org/rss22/p129.html",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n把外部视觉提供的场景信息与手指触觉提供的局部接触信息结合起来，通过示范学习连续的多指操作。\n\n2. 项目需求：\n同步采集双目、腕部视角、指尖触觉与动作。操作者佩戴外骨骼手套和 VR 头显，在第一视角中查看机器人画面与触觉反馈。\n\n3. 创新点：\n3.1 用交叉注意力融合视觉和触觉，再用自回归预测头估计后续触觉，学习对接触变化敏感的跨模态表示。\n3.2 先用简单交互训练表示，再加入难度更高的接触任务。把学习到的表示接入模仿学习策略，生成多指操作序列。\n\n4. 目前工作/实机 Demo：\n在多指实机上进行了接触丰富任务的对比实验。论文还展示了需要连续执行 11 个阶段、历时约 2.5 分钟的长程操作。",
+    "images": [
+      {
+        "path": "assets/reading/821fd21a0db5e3d5540a707633269b0e626934a7e6a7dd4e12ec74a2994839d3.webp",
+        "alt": "Figure 1. ViTacFormer robot hardware, exoskeleton teleoperation, and the first-person VR interface.",
+        "width": 1119,
+        "height": 844
+      }
+    ]
+  },
+  {
+    "id": "f-tac-hand-nmi-2025",
+    "year": 2026,
+    "publicationYear": 2025,
+    "venue": "NMI",
+    "category": "perception-sensing",
+    "title": "Embedding high-resolution touch across robotic hands enables adaptive human-like grasping",
+    "url": "https://www.sensedex.online/assets/reading/papers/f-tac-hand-nmi-2025.pdf",
+    "source": "https://doi.org/10.1038/s42256-025-01053-3",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n让机械手像人手一样利用掌面和指节接触物体。触觉覆盖到整手后，控制器可以根据多处接触调整抓姿，同时抓取和搬运多个物体。\n\n2. 项目需求：\n触觉阵列需要同时具备高空间分辨率和大覆盖面积。传感器还要适应异形掌面与指节，避免妨碍关节活动。\n\n3. 创新点：\n3.1 在 F-TAC Hand 中布置多块高分辨率触觉单元，覆盖指尖、指节及掌面。图 1 以人手感知数据为参照比较了覆盖范围。\n3.2 用抓取能量描述手与物体的接触构型，并采样可行抓姿。执行时根据实际接触调整手部动作，处理预期外的物体位置变化。\n\n4. 目前工作/实机 Demo：\n将机械手接入 Kinova Gen3 完成多物体搬运，展示了球体尺寸变化、手指功能受限与物体位置偏差下的抓取调整。",
+    "images": [
+      {
+        "path": "assets/reading/0b3fa7556396295083a3cafb4614a26cec61309df9fab0dcb34dfb2340c41b26.webp",
+        "alt": "Figure 1. Tactile sensing coverage on the F-TAC Hand and a comparison with a human hand grasp.",
+        "width": 1176,
+        "height": 511
+      }
+    ]
+  },
+  {
+    "id": "t-rex-corl-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "CoRL",
+    "category": "foundation-models",
+    "title": "T-Rex: Tactile-Reactive Dexterous Manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/t-rex-corl-2026.pdf",
+    "source": "https://tactile-reactive-dexterous.github.io/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n让视觉语言动作模型保留任务规划能力，同时以较高频率处理触觉变化，适应柔性物体和精细力控任务。\n\n2. 项目需求：\n人类第一视角视频提供丰富任务经验，机器人侧还需要同步的触觉和动作信号，覆盖挤压、插入、擦拭等接触动作。\n\n3. 创新点：\n3.1 将第一视角预训练与约 100 小时的机器人触觉遥操作数据结合，按基本动作组织数据采集。\n3.2 以不同频率运行变速率的 Transformer 专家，视觉运动分支生成较慢的动作计划，触觉分支根据时序触觉编码快速调整动作。\n\n4. 目前工作/实机 Demo：\n在 12 项实机操作任务中对照多类策略，覆盖柔性物体操作、精细力调节及动作顺序与语言联合约束。",
+    "images": [
+      {
+        "path": "assets/reading/590f33dc0a741f27d4e908b2f63a550e31303121151ac0457efdab1b54e8471d.webp",
+        "alt": "Figure 1. T-Rex human-video pretraining, tactile teleoperation dataset, model experts, and manipulation tasks.",
+        "width": 1070,
+        "height": 592
+      }
+    ]
+  },
+  {
+    "id": "fact-arxiv-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "arXiv",
+    "category": "foundation-models",
+    "title": "FACT: A Multimodal Force–Action–Track Foundation Model for Human-to-Robot Dexterity",
+    "url": "https://www.sensedex.online/assets/reading/papers/fact-arxiv-2026.pdf",
+    "source": "https://fact-1-0.github.io/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n利用带交互力记录的人类示范降低机器人采集成本，并让跨平台迁移后的策略能在接触时调整受力和动作。\n\n2. 项目需求：\n采集对齐的第一视角视频与人手触觉，联合机器人示范预训练。还需要可跨平台共享的任务表示，以减轻人手与机械手构型差异。\n\n3. 创新点：\n3.1 构建 EgoForce 数据集，并用视觉轨迹引导粗规划，同时预测后续视频、视觉轨迹及初步动作。\n3.2 根据当前及历史触觉联合预测未来的力和修正动作，两阶段协同训练，把粗动作细化为精细操作。\n\n4. 目前工作/实机 Demo：\n预印本展示了洗牌、系鞋带、演奏及移液等机器人微调任务，并通过对照试验分析未来力预测和视觉轨迹对表现的贡献。",
+    "images": [
+      {
+        "path": "assets/reading/7dd16f65f05c5db429791a03b1ec2e5251a7db7f1f11345ecbcfdb770d2ac20b.webp",
+        "alt": "Figure 1. EgoForce human data, FACT coarse-to-fine architecture, and robot fine-tuning tasks.",
+        "width": 1280,
+        "height": 549
+      }
+    ]
+  },
+  {
+    "id": "fingervip-corl-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "CoRL",
+    "category": "perception-sensing",
+    "title": "FingerViP: Learning Real-World Dexterous Manipulation with Fingertip Visual Perception",
+    "url": "https://www.sensedex.online/assets/reading/papers/fingervip-corl-2026.pdf",
+    "source": "https://fingervip.github.io/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n用指尖上的微型相机提供近场多视角观察，改善机械手伸入狭窄且容易遮挡的空间时的操作能力。\n\n2. 项目需求：\n相机需要足够紧凑，避免增加手指外形尺寸和限制关节活动。观察要与关节状态同步，使策略能结合每个移动视角及机械手姿态。\n\n3. 创新点：\n3.1 将微型 RGB 相机装入多个指尖，与第三视角相机互补。近场图像保留接触前后容易被手或障碍物挡住的局部信息。\n3.2 将指尖相机位姿与关节电流编码到扩散式视觉运动策略，联合预测机械臂和灵巧手动作。\n\n4. 目前工作/实机 Demo：\n在伸入盒子按按钮、从不稳定支撑上取杆、拉开帘子取物、打开柜门取物四类任务中验证了多视角指尖视觉。",
+    "images": [
+      {
+        "path": "assets/reading/568e86333b9d7c9b4bf7da6ca6b29cf56c5840a6ed05b68b88c8d6f10ab97b8f.webp",
+        "alt": "Figure 1. FingerViP fingertip cameras and manipulation examples in occluded and confined spaces.",
+        "width": 1076,
+        "height": 427
+      }
+    ]
+  },
+  {
+    "id": "dexjoco-x-arxiv-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "arXiv",
+    "category": "robot-learning",
+    "title": "DexJoCo-X: Benchmarking Action Representations for Multi-Hand Dexterous Manipulation",
+    "url": "https://www.sensedex.online/assets/reading/papers/dexjoco-x-arxiv-2026.pdf",
+    "source": "https://arxiv.org/abs/2610.03278",
+    "sourceLabel": "Preprint Page",
+    "note": "1. 项目想法：\n在同一组环境和任务里比较不同机械手的动作表示，检验哪些操作能力可跨手型共享，哪些仍需各手专用的控制表达。\n\n2. 项目需求：\n为不同手型统一场景、任务成功条件和数据导出方式。示范还需要经过各手型的动作重定向、执行与成功验证。\n\n3. 创新点：\n3.1 为七种机械手提供六个单臂或双臂仿真任务，共 2,100 条均衡示范。通过场景随机化与自动检查扩展示范。\n3.2 在受控条件下比较原生关节动作、功能对齐表示和带本体专用解码的策略，区分表示、预训练和架构的影响。\n\n4. 目前工作/实机 Demo：\n预印本报告的是仿真评测，任务包括提篮、敲钉、汉诺塔、操作微波炉、解锁平板和拍照。共同任务协议可用于继续对比跨手型策略。",
+    "images": [
+      {
+        "path": "assets/reading/96c8c91d03feb970bcf5e6fcc47ad732d6a29ff2e3aaf62d16a86fee1a4d1da6.webp",
+        "alt": "Figure 1. DexJoCo-X tasks, seven hand embodiments, demonstration collection, and evaluation.",
+        "width": 1280,
+        "height": 770
+      }
+    ]
+  },
+  {
+    "id": "fast-reactive-grasping-in-finger-vision-2021",
+    "year": 2026,
+    "publicationYear": 2021,
+    "venue": "IROS",
+    "category": "design-hardware",
+    "title": "Fast Reactive Grasping with In-Finger Vision and In-Hand FPGA-Accelerated CNNs",
+    "url": "https://www.sensedex.online/assets/reading/papers/fast-reactive-grasping-in-finger-vision-2021.pdf",
+    "source": "https://doi.org/10.1109/IROS51168.2021.9636043",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n把物体识别放在机器人手上处理，缩短从指尖看见目标到抓取闭合的时间。\n2. 项目需求：\n五路指尖相机同步采集时，需要限制机器人总线的图像带宽，并为快速接物与人机交接提供低延迟目标位置。\n3. 创新点：\n3.1 将五枚微型相机集成到软手指尖，在手内 FPGA 上部署资源受限的编码器–解码器 CNN，执行逐像素物体分割。\n3.2 以分割掩码生成局部检测和定位信息，再传给抓取控制器，降低原始视频传输负担。板上 CNN 推理吞吐量为 3.58 GOPS。\n4. 目前工作/实机 Demo：\n4.1 在 ARMAR-6 上接住下落直尺，报告系统响应中位数为 154 ms。\n4.2 电钻从人手交接到机器人的 10 次试验成功 9 次，并展示了从杯中精细抓取和操作铅笔。",
+    "images": [
+      {
+        "path": "assets/reading/68085d398a8cd77557f5d9bc7fc0f5ae60b61f1a65cb1e530e641d1e08417175.webp",
+        "alt": "A soft humanoid hand catches a falling ruler, with the thumb camera view and binary segmentation shown beside it.",
+        "width": 901,
+        "height": 505
       }
     ]
   }
