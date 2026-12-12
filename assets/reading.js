@@ -31,11 +31,14 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       ? { venue, year } : null;
   }
 
-  function publishedTitle(entry) {
-    const title = trimmedText(entry.title) || 'Untitled note';
+  function fourDigitYear(value) {
+    const year = typeof value === 'number' ? String(value) : trimmedText(value).normalize('NFKC');
+    return /^[1-9]\d{3}$/.test(year) ? year : '';
+  }
+
+  function publicationOf(entry) {
     let venue = trimmedText(entry.venue).normalize('NFKC').replace(/ +/g, ' ');
-    let year = typeof entry.publicationYear === 'number'
-      ? String(entry.publicationYear) : trimmedText(entry.publicationYear).normalize('NFKC');
+    let year = fourDigitYear(entry.publicationYear);
     if (!venue || !year) {
       const citation = sourcePublication(entry.source);
       if (citation && (!venue || venue.toLowerCase() === citation.venue.toLowerCase()) && (!year || year === citation.year)) {
@@ -43,7 +46,12 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
         year ||= citation.year;
       }
     }
-    if (!/^[A-Za-z0-9][A-Za-z0-9 .&+/-]{0,39}$/.test(venue) || !/[A-Za-z]/.test(venue) || !/^[1-9]\d{3}$/.test(year)) return title;
+    return { venue, year };
+  }
+
+  function publishedTitle(entry, { venue, year } = publicationOf(entry)) {
+    const title = trimmedText(entry.title) || 'Untitled note';
+    if (!/^[A-Za-z0-9][A-Za-z0-9 .&+/-]{0,39}$/.test(venue) || !/[A-Za-z]/.test(venue) || !year) return title;
 
     const citation = `${venue} ${year}`;
     const existingTag = title.match(/[（(]([^()（）]*)[）)]$/);
@@ -117,24 +125,22 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     return gallery;
   }
 
-  function readingYear(entry) {
-    const yearValue = typeof entry.year === 'number' ? String(entry.year) : trimmedText(entry.year);
-    if (!/^[1-9]\d{3}$/.test(yearValue)) return null;
-    const year = textElement('time', yearValue);
-    year.dateTime = yearValue;
-    return year;
+  function yearElement(value) {
+    const time = textElement('time', value);
+    time.dateTime = value;
+    return time;
   }
 
   function readingMetadata(entry, full = false) {
     const source = trimmedText(entry.source);
     const sourceLink = readingLink(source, trimmedText(entry.sourceLabel) || 'Source Link');
     const category = categoryLabels.get(entry.category);
-    const year = full ? readingYear(entry) : null;
+    const year = full ? fourDigitYear(entry.year) : '';
     const original = full ? readingLink(trimmedText(entry.url), 'Original article') : null;
     const parts = [sourceLink || source, category];
     if (year) {
       const read = textElement('span', 'Read in ');
-      read.append(year);
+      read.append(yearElement(year));
       parts.push(read);
     }
     if (original && original.href !== sourceLink?.href) parts.push(original);
@@ -151,9 +157,9 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     return `./note/?${query}`;
   }
 
-  function readingItem(entry, index) {
+  function readingItem({ entry, index, publication }) {
     const item = document.createElement('li');
-    item.append(readingYear(entry) || document.createElement('span'));
+    if (publication.year) item.append(yearElement(publication.year));
 
     const article = textElement('article', '', 'reading-card');
     const content = textElement('div', '', 'reading-summary');
@@ -166,13 +172,13 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       thumbnail.setAttribute('aria-hidden', 'true');
       const photo = readingPhoto(cover);
       photo.alt = '';
-      if (photo.width) thumbnail.style.width = `${photo.width / 3}px`;
+      if (photo.width) photo.style.maxWidth = `${photo.width / 3}px`;
       thumbnail.append(photo);
       article.append(thumbnail);
     }
 
-    const title = publishedTitle(entry);
-    const heading = document.createElement('h2');
+    const title = publishedTitle(entry, publication);
+    const heading = document.createElement('h3');
     const titleLink = textElement('a', title);
     titleLink.href = href;
     heading.append(titleLink);
@@ -196,11 +202,33 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     return item;
   }
 
-  function renderEntries(entries) {
-    const shown = [];
+  function groupEntries(entries) {
+    const groups = new Map([...categoryLabels, [uncategorized, 'Uncategorized']].map(([id, label]) => (
+      [id, { id, label, items: [] }]
+    )));
     for (const [index, entry] of entries.entries()) {
-      if (!select.value || categoryOf(entry) === select.value) shown.push(readingItem(entry, index));
+      groups.get(categoryOf(entry)).items.push({ entry, index, publication: publicationOf(entry) });
     }
+    const populated = Array.from(groups.values()).filter(group => group.items.length);
+    for (const { items } of populated) {
+      items.sort((first, second) => Number(second.publication.year) - Number(first.publication.year));
+    }
+    return populated;
+  }
+
+  function renderEntries(groups) {
+    const visible = groups.filter(group => !select.value || group.id === select.value);
+    const shown = visible.map(({ id, label, items }) => {
+      const section = textElement('section', '', 'reading-group');
+      const heading = textElement('h2', label, 'reading-group-title');
+      heading.id = `reading-group-${id}`;
+      section.setAttribute('aria-labelledby', heading.id);
+      const notes = textElement('ol', '', 'reading-list');
+      notes.setAttribute('role', 'list');
+      notes.append(...items.map(readingItem));
+      section.append(heading, notes);
+      return section;
+    });
     list.replaceChildren(...shown);
     list.hidden = shown.length === 0;
     status.hidden = shown.length > 0;
@@ -363,15 +391,13 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     if (section) document.getElementById(section.id).scrollIntoView();
   }
 
-  function prepareFilter(entries) {
-    const present = new Set(entries.map(categoryOf));
-    if (present.size === 0 || (present.size === 1 && present.has(uncategorized))) return;
-    for (const [id, title] of categoryLabels) {
-      if (present.has(id)) select.add(new Option(title, id));
+  function prepareFilter(groups) {
+    if (!groups.length || (groups.length === 1 && groups[0].id === uncategorized)) return;
+    for (const { id, label } of groups) {
+      select.add(new Option(label, id));
     }
-    if (present.has(uncategorized)) select.add(new Option('Uncategorized', uncategorized));
     filter.hidden = false;
-    select.addEventListener('change', () => renderEntries(entries));
+    select.addEventListener('change', () => renderEntries(groups));
   }
 
   async function loadReading() {
@@ -386,8 +412,9 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       const entries = data.filter(entry => entry && typeof entry === 'object' && !Array.isArray(entry));
       if (detail) renderDetail(entries);
       else {
-        prepareFilter(entries);
-        renderEntries(entries);
+        const groups = groupEntries(entries);
+        prepareFilter(groups);
+        renderEntries(groups);
       }
     } catch {
       status.textContent = 'Reading notes could not be loaded. Please try refreshing the page.';
