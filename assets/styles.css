@@ -113,11 +113,7 @@ a { color: inherit; }
 .teaching-reading a:is(:hover, :focus-visible) { color: var(--accent); }
 .reading-page > h1 { margin-bottom: .8em; }
 .reading-intro { margin: 0 0 1.6em; color: var(--muted); }
-.reading-contents { margin: 0 0 1.2em; }
-.reading-contents h2 { margin: 0 0 .55em; color: #302c38; font-size: .95em; }
-.reading-contents ul { display: flex; flex-wrap: wrap; gap: .45em .55em; margin: 0; padding: 0; list-style: none; }
-.reading-contents a { display: block; padding: .32em .7em; border-radius: .3em; background: #f5f0f5; color: var(--accent); font-size: .86em; text-decoration: none; }
-.reading-contents a:is(:hover, :focus-visible) { background: #ede2ed; }
+.reading-layout:has(> #reading-contents[hidden]) { display: block; }
 .reading-filter { margin-bottom: 1.4em; color: var(--muted); font-size: .86em; }
 .reading-filter label { margin-inline-end: .55em; }
 .reading-filter select { max-width: 100%; padding: .35em .55em; color: var(--text); background: #fff; border: 1px solid #d8d0dd; border-radius: .25em; font: inherit; }

@@ -395,6 +395,8 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
 
   function prepareGroupNavigation(groups) {
     if (!groups.length || (groups.length === 1 && groups[0].id === uncategorized)) return;
+    const desktop = window.matchMedia('(min-width: 961px)');
+    const directory = contents.querySelector('details');
     const links = contents.querySelector('ul');
     for (const { id, label } of groups) {
       select.add(new Option(label, id));
@@ -407,10 +409,13 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
           select.value = '';
           renderEntries(groups);
         }
+        if (!desktop.matches) directory.open = false;
       });
       item.append(link);
       links.append(item);
     }
+    directory.open = desktop.matches;
+    desktop.addEventListener('change', () => { directory.open = desktop.matches; });
     contents.hidden = false;
     filter.hidden = false;
     select.addEventListener('change', () => renderEntries(groups));

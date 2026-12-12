@@ -9,8 +9,9 @@
     <title>Recent Reads | SenseDex Lab</title>
     <link rel="icon" href="../../assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/sensedex-mark-small.png">
-    <link rel="stylesheet" href="../../assets/styles.css?v=20261212-reading-contents">
-    <script type="module" src="../../assets/reading.js?v=20261212-reading-contents"></script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261212-reading-sidebar">
+    <link rel="stylesheet" href="../../assets/page-contents.css?v=20261211-shared-contents">
+    <script type="module" src="../../assets/reading.js?v=20261212-reading-sidebar"></script>
     <script src="../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../assets/visits.js" defer></script>
   </head>
@@ -52,24 +53,28 @@
         </div>
       </div>
     </header>
-    <main id="main-content" class="container main-content news-page">
+    <main id="main-content" class="container main-content news-page contents-page">
       <a class="paper-back" href="../../teaching/#competitions">← Teaching</a>
       <!-- Page content is maintained in data/reading.json. -->
-      <section class="publications reading-page" aria-labelledby="reading-heading">
-        <h1 id="reading-heading">Recent Reads</h1>
-        <p class="reading-intro">Papers and articles I’ve been thinking about.</p>
-        <nav id="reading-contents" class="reading-contents" aria-labelledby="reading-contents-heading" hidden>
-          <h2 id="reading-contents-heading">Categories</h2>
-          <ul></ul>
+      <div class="page-with-contents reading-layout">
+        <nav id="reading-contents" class="page-contents" aria-label="Categories" hidden>
+          <details>
+            <summary>Categories</summary>
+            <ul role="list"></ul>
+          </details>
         </nav>
-        <div id="reading-filter" class="reading-filter" hidden>
-          <label for="reading-category">Filter by category</label>
-          <select id="reading-category"><option value="">All categories</option></select>
-        </div>
-        <p id="reading-status" class="reading-empty" role="status" hidden></p>
-        <div id="reading-list" hidden></div>
-        <noscript><p>Enable JavaScript to view the reading notes.</p></noscript>
-      </section>
+        <section class="publications reading-page" aria-labelledby="reading-heading">
+          <h1 id="reading-heading">Recent Reads</h1>
+          <p class="reading-intro">Papers and articles I’ve been thinking about.</p>
+          <div id="reading-filter" class="reading-filter" hidden>
+            <label for="reading-category">Filter by category</label>
+            <select id="reading-category"><option value="">All categories</option></select>
+          </div>
+          <p id="reading-status" class="reading-empty" role="status" hidden></p>
+          <div id="reading-list" hidden></div>
+          <noscript><p>Enable JavaScript to view the reading notes.</p></noscript>
+        </section>
+      </div>
     </main>
   </body>
 </html>
