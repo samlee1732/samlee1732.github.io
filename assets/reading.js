@@ -213,9 +213,10 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
   }
 
   function groupEntries(entries) {
-    const groups = new Map([...categoryLabels, [uncategorized, 'Uncategorized']].map(([id, label]) => (
-      [id, { id, label, items: [] }]
+    const groups = new Map(READING_CATEGORIES.map(({ id, labelEn, labelZh }) => (
+      [id, { id, label: labelEn, labelZh, items: [] }]
     )));
+    groups.set(uncategorized, { id: uncategorized, label: 'Uncategorized', labelZh: '未分类', items: [] });
     for (const [index, entry] of entries.entries()) {
       groups.get(categoryOf(entry)).items.push({
         entry, index, publication: publicationOf(entry), added: Date.parse(entry.createdAt) || 0,
@@ -233,12 +234,18 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     const display = sortByAdded && visible.length ? [{
       id: select.value || 'recently-added',
       label: select.value ? visible[0].label : 'Recently Added',
+      labelZh: select.value ? visible[0].labelZh : '最近新增',
       items: visible.flatMap(group => group.items)
         .sort((first, second) => second.added - first.added || first.index - second.index),
     }] : visible;
-    const shown = display.map(({ id, label, items }) => {
+    const shown = display.map(({ id, label, labelZh, items }) => {
       const section = textElement('section', '', 'reading-group');
       const heading = textElement('h2', label, 'reading-group-title');
+      if (labelZh) {
+        const translation = textElement('span', labelZh, 'reading-group-translation');
+        translation.lang = 'zh-CN';
+        heading.append(' ', translation);
+      }
       heading.id = `reading-group-${id}`;
       heading.tabIndex = -1;
       section.setAttribute('aria-labelledby', heading.id);
