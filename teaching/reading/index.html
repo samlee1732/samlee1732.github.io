@@ -9,9 +9,9 @@
     <title>Recent Reads | SenseDex Lab</title>
     <link rel="icon" href="../../assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/sensedex-mark-small.png">
-    <link rel="stylesheet" href="../../assets/styles.css?v=20261212-reading-sidebar">
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261213-reading-sort">
     <link rel="stylesheet" href="../../assets/page-contents.css?v=20261211-shared-contents">
-    <script type="module" src="../../assets/reading.js?v=20261212-reading-sidebar"></script>
+    <script type="module" src="../../assets/reading.js?v=20261213-reading-sort"></script>
     <script src="../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../assets/visits.js" defer></script>
   </head>
@@ -67,8 +67,11 @@
           <h1 id="reading-heading">Recent Reads</h1>
           <p class="reading-intro">Papers and articles I’ve been thinking about.</p>
           <div id="reading-filter" class="reading-filter" hidden>
-            <label for="reading-category">Filter by category</label>
-            <select id="reading-category"><option value="">All categories</option></select>
+            <div id="reading-category-filter" class="reading-category-filter" hidden>
+              <label for="reading-category">Filter by category</label>
+              <select id="reading-category"><option value="">All categories</option></select>
+            </div>
+            <button id="reading-sort" class="reading-sort" type="button" aria-controls="reading-list" aria-label="Sort: Published. Switch to date added">Sort: Published</button>
           </div>
           <p id="reading-status" class="reading-empty" role="status" hidden></p>
           <div id="reading-list" hidden></div>

@@ -7,10 +7,13 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
   const contents = document.querySelector('#reading-contents');
   const filter = document.querySelector('#reading-filter');
   const select = document.querySelector('#reading-category');
+  const sort = document.querySelector('#reading-sort');
   const categoryLabels = new Map(READING_CATEGORIES.map(category => [category.id, category.labelEn]));
   const uncategorized = 'uncategorized';
   const noteIdPattern = /^[a-z0-9][a-z0-9-]{0,79}$/;
   const inlineImagePattern = /【图片:([a-f0-9]{16})】/g;
+  const addedDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'Asia/Shanghai' });
+  let sortByAdded = false;
 
   function categoryOf(entry) {
     return categoryLabels.has(entry.category) ? entry.category : uncategorized;
@@ -158,9 +161,15 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     return `./note/?${query}`;
   }
 
-  function readingItem({ entry, index, publication }) {
+  function readingItem({ entry, index, publication, added }) {
     const item = document.createElement('li');
-    if (publication.year) item.append(yearElement(publication.year));
+    if (sortByAdded && added) {
+      const date = textElement('time', addedDate.format(added));
+      date.dateTime = new Date(added).toISOString();
+      item.append(date);
+    } else if (!sortByAdded && publication.year) {
+      item.append(yearElement(publication.year));
+    }
 
     const article = textElement('article', '', 'reading-card');
     const content = textElement('div', '', 'reading-summary');
@@ -208,7 +217,9 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       [id, { id, label, items: [] }]
     )));
     for (const [index, entry] of entries.entries()) {
-      groups.get(categoryOf(entry)).items.push({ entry, index, publication: publicationOf(entry) });
+      groups.get(categoryOf(entry)).items.push({
+        entry, index, publication: publicationOf(entry), added: Date.parse(entry.createdAt) || 0,
+      });
     }
     const populated = Array.from(groups.values()).filter(group => group.items.length);
     for (const { items } of populated) {
@@ -219,7 +230,13 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
 
   function renderEntries(groups) {
     const visible = groups.filter(group => !select.value || group.id === select.value);
-    const shown = visible.map(({ id, label, items }) => {
+    const display = sortByAdded && visible.length ? [{
+      id: select.value || 'recently-added',
+      label: select.value ? visible[0].label : 'Recently Added',
+      items: visible.flatMap(group => group.items)
+        .sort((first, second) => second.added - first.added || first.index - second.index),
+    }] : visible;
+    const shown = display.map(({ id, label, items }) => {
       const section = textElement('section', '', 'reading-group');
       const heading = textElement('h2', label, 'reading-group-title');
       heading.id = `reading-group-${id}`;
@@ -231,6 +248,7 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       section.append(heading, notes);
       return section;
     });
+    list.classList.toggle('reading-by-added-date', sortByAdded);
     list.replaceChildren(...shown);
     list.hidden = shown.length === 0;
     status.hidden = shown.length > 0;
@@ -405,11 +423,16 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       link.href = `#reading-group-${id}`;
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        if (select.value && select.value !== id) {
+        if (!desktop.matches) directory.open = false;
+        if (sortByAdded) {
+          event.preventDefault();
+          select.value = id;
+          renderEntries(groups);
+          document.getElementById(link.hash.slice(1))?.focus();
+        } else if (select.value && select.value !== id) {
           select.value = '';
           renderEntries(groups);
         }
-        if (!desktop.matches) directory.open = false;
       });
       item.append(link);
       links.append(item);
@@ -417,8 +440,22 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     directory.open = desktop.matches;
     desktop.addEventListener('change', () => { directory.open = desktop.matches; });
     contents.hidden = false;
+    select.closest('#reading-category-filter')?.removeAttribute('hidden');
     filter.hidden = false;
     select.addEventListener('change', () => renderEntries(groups));
+  }
+
+  function prepareSort(groups) {
+    if (!sort) return;
+    filter.hidden = groups.length === 0;
+    sort.addEventListener('click', () => {
+      sortByAdded = !sortByAdded;
+      const label = sortByAdded ? 'Sort: Date added' : 'Sort: Published';
+      const next = sortByAdded ? 'publication year' : 'date added';
+      sort.textContent = label;
+      sort.setAttribute('aria-label', `${label}. Switch to ${next}`);
+      renderEntries(groups);
+    });
   }
 
   async function loadReading() {
@@ -435,6 +472,7 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       else {
         const groups = groupEntries(entries);
         prepareGroupNavigation(groups);
+        prepareSort(groups);
         renderEntries(groups);
         const target = document.getElementById(location.hash.slice(1));
         if (target?.classList.contains('reading-group-title')) target.scrollIntoView();

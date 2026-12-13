@@ -576,17 +576,28 @@ def publication_overview(papers, reviews, patents, projects):
 
 
 def reading_overview():
-    return f'''      <section class="publications reading-page" aria-labelledby="reading-heading">
-        <h1 id="reading-heading">{READING_TITLE}</h1>
-        <p class="reading-intro">{READING_DESCRIPTION}</p>
-        <div id="reading-filter" class="reading-filter" hidden>
-          <label for="reading-category">Category</label>
-          <select id="reading-category"><option value="">All categories</option></select>
-        </div>
-        <p id="reading-status" class="reading-empty" role="status" hidden></p>
-        <ol id="reading-list" class="reading-list" role="list" hidden></ol>
-        <noscript><p>Enable JavaScript to view the reading notes.</p></noscript>
-      </section>'''
+    return f'''      <div class="page-with-contents reading-layout">
+        <nav id="reading-contents" class="page-contents" aria-label="Categories" hidden>
+          <details>
+            <summary>Categories</summary>
+            <ul role="list"></ul>
+          </details>
+        </nav>
+        <section class="publications reading-page" aria-labelledby="reading-heading">
+          <h1 id="reading-heading">{READING_TITLE}</h1>
+          <p class="reading-intro">{READING_DESCRIPTION}</p>
+          <div id="reading-filter" class="reading-filter" hidden>
+            <div id="reading-category-filter" class="reading-category-filter" hidden>
+              <label for="reading-category">Filter by category</label>
+              <select id="reading-category"><option value="">All categories</option></select>
+            </div>
+            <button id="reading-sort" class="reading-sort" type="button" aria-controls="reading-list" aria-label="Sort: Published. Switch to date added">Sort: Published</button>
+          </div>
+          <p id="reading-status" class="reading-empty" role="status" hidden></p>
+          <div id="reading-list" hidden></div>
+          <noscript><p>Enable JavaScript to view the reading notes.</p></noscript>
+        </section>
+      </div>'''
 
 
 def reading_detail():
@@ -630,7 +641,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if slug == READING_DETAIL_ROUTE:
         styles_version = '20261211-reading-pdf'
     elif slug == READING_ROUTE:
-        styles_version = '20261211-reading-details'
+        styles_version = '20261213-reading-sort'
     elif slug == 'teaching':
         styles_version = '20261211-teaching-reading-light-gray'
     elif slug == f'teaching/{CAR_RACE_SLUG}':
@@ -650,6 +661,9 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if slug == READING_DETAIL_ROUTE:
         contents_class = ' reading-detail-main'
         course_assets += f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
+    elif slug == READING_ROUTE:
+        contents_class = ' contents-page'
+        course_assets += f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
     elif source in CONTENTS_SOURCES:
         contents_class = ' contents-page'
         title_in_chinese = source in {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG} or slug.startswith(f'{PCB_COURSE_ROUTE}/')
@@ -667,7 +681,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if slug == READING_DETAIL_ROUTE:
         lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-reading-pdf"></script>'
     elif slug == READING_ROUTE:
-        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-reading-categories"></script>'
+        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261213-reading-sort"></script>'
     return f'''<!doctype html>
 <html lang="en"{html_class}>
   <head>
