@@ -126,7 +126,16 @@ a { color: inherit; }
   font-weight: 400;
   font-display: swap;
 }
-.reading-sort { padding: .2em .55em; border: 1px solid #d8d0dd; border-radius: .25em; background: #faf6f9; color: var(--accent); font: 400 1rem/1.35 Tiny5, monospace; }
+.reading-sort {
+  min-height: 30px;
+  padding: .2em .65em;
+  border: 1px solid #d8d0dd;
+  border-radius: .25em;
+  background: #faf6f9;
+  color: #712653;
+  font: 400 .875rem/1.35 Tiny5, monospace;
+  letter-spacing: .035em;
+}
 .reading-sort:hover { border-color: var(--accent); }
 .reading-group + .reading-group { margin-top: 2.1em; }
 .reading-group-title { margin: 0 0 .85em; color: #302c38; font-size: 1.05em; line-height: 1.4; font-weight: 600; scroll-margin-top: 1em; }
