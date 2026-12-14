@@ -414,7 +414,16 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     heading.id = 'reading-pdf-heading';
     const header = textElement('div', '', 'paper-section-heading');
     header.lang = 'zh-CN';
-    header.append(heading, original);
+    const links = textElement('div', '', 'reading-pdf-links');
+    links.append(original);
+    const translated = readingLink(trimmedText(entry.pdf_link), 'pdf_link');
+    if (translated) {
+      translated.title = '在 GitHub 查看汉化 PDF';
+      translated.target = '_blank';
+      translated.rel = 'noopener noreferrer';
+      links.append(translated);
+    }
+    header.append(heading, links);
 
     const frame = textElement('iframe', '', 'paper-pdf-viewer');
     frame.title = `PDF: ${title}`;

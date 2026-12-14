@@ -199,6 +199,7 @@ a { color: inherit; }
 .reading-gallery .reading-figure { margin-top: .65em; }
 .reading-pdf { margin-top: clamp(28px, 3vw, 44px); }
 .reading-pdf .paper-section-heading h2 { font-size: 1.1em; }
+.reading-pdf-links { display: flex; flex-wrap: wrap; gap: .4em 1em; font-size: .85em; }
 .reading-pdf .paper-section-heading a { color: var(--accent); text-decoration: none; }
 .reading-pdf .paper-section-heading a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .15em; }
 @media (min-width: 961px) {

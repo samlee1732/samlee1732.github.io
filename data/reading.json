@@ -19,7 +19,8 @@
         "height": 350
       }
     ],
-    "createdAt": "2026-12-11T12:19:56Z"
+    "createdAt": "2026-12-11T12:19:56Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/01-2024-C-IROS-YuDLOFollowing-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "fingereye-continuous-vision-tactile-sensing-2026",
@@ -40,7 +41,8 @@
         "height": 498
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/02-2026-C-CoRL-XuFingerEye-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "temporal-visuo-tactile-grasp-stability-2026",
@@ -61,7 +63,8 @@
         "height": 460
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/03-2026-P-arXiv-NakaharaTemporalGraspStability-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "tactile-driven-gentle-grasping-2023",
@@ -82,7 +85,8 @@
         "height": 625
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/04-2023-C-ICRA-FordTactileDrivenGentleGrasping-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "learning-gentle-grasping-vision-sound-touch-2025",
@@ -103,7 +107,8 @@
         "height": 373
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/05-2025-C-IROS-NakaharaLearningGentleGrasping-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "more-than-a-feeling-grasp-and-regrasp-2018",
@@ -124,7 +129,8 @@
         "height": 901
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/06-2018-J-RAL-CalandraMoreThanAFeeling-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "feeling-of-success-grasp-outcomes-2017",
@@ -145,7 +151,8 @@
         "height": 872
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/07-2017-C-CoRL-CalandraFeelingOfSuccess-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "pp-tac-paper-picking-2025",
@@ -166,7 +173,8 @@
         "height": 478
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/08-2025-C-RSS-LinPP-Tac-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "haptic-bayesian-grasp-stability-2021",
@@ -187,7 +195,8 @@
         "height": 444
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/09-2021-J-FRAI-SiddiquiHapticBayesianExploration-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "vision-tactile-deformable-grasping-transformer-2025",
@@ -208,7 +217,8 @@
         "height": 440
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/10-2025-J-TMECH-HanTransformerDeformableGrasping-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "gelsight-geometry-and-force-2017",
@@ -229,7 +239,8 @@
         "height": 302
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/11-2017-J-Sensors-YuanGelSight-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "digit-compact-tactile-sensor-2020",
@@ -250,7 +261,8 @@
         "height": 451
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/12-2020-J-RAL-LambetaDIGIT-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "digit-360-multimodal-fingertip-2024",
@@ -271,7 +283,8 @@
         "height": 706
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/13-2024-P-arXiv-LambetaDigit360-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "genforce-cross-sensor-force-sensing-2026",
@@ -292,7 +305,8 @@
         "height": 1246
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/14-2026-J-NatCommun-ChenGenForce-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "9dtact-shape-reconstruction-force-estimation-2024",
@@ -313,7 +327,8 @@
         "height": 576
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/15-2024-J-RAL-Lin9DTact-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "densetact-2-shape-force-reconstruction-2023",
@@ -334,7 +349,8 @@
         "height": 528
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/16-2023-C-ICRA-DoDenseTact2-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "minsight-fingertip-tactile-sensor-2023",
@@ -355,7 +371,8 @@
         "height": 734
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/17-2023-J-AIS-AndrussowMinsight-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "anyrotate-corl-2024",
@@ -376,7 +393,8 @@
         "height": 628
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/18-2025-C-CoRL-YangAnyRotate-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "rotateit-corl-2023",
@@ -397,7 +415,8 @@
         "height": 771
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/19-2023-C-CoRL-QiRotateIt-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "neuralfeels-scirobot-2024",
@@ -418,7 +437,8 @@
         "height": 501
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/20-2024-J-SciRob-SureshNeuralFeels-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "3dtacdex-icra-2025",
@@ -439,7 +459,8 @@
         "height": 517
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/21-2025-C-ICRA-Wu3DTacDex-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "adaptac-dex-iros-2025",
@@ -460,7 +481,8 @@
         "height": 537
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/22-2025-C-IROS-LiAdapTac-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "sparsh-x-corl-2025",
@@ -481,7 +503,8 @@
         "height": 437
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/23-2025-C-CoRL-HigueraSparshX-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "visuo-tactile-world-models-arxiv-2026",
@@ -502,7 +525,8 @@
         "height": 524
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/24-2026-P-arXiv-HigueraVTWM-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "dextac-tase-2026",
@@ -523,7 +547,8 @@
         "height": 429
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/25-2026-J-TASE-ZhangDexTac-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "contact-grounded-policy-rss-2026",
@@ -544,7 +569,8 @@
         "height": 568
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/26-2026-C-RSS-XuContactGroundedPolicy-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "eyesight-hand-iros-2024",
@@ -565,7 +591,8 @@
         "height": 407
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/27-2024-C-IROS-RomeroEyeSightHand-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "vitacformer-rss-2026",
@@ -586,7 +613,8 @@
         "height": 844
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/28-2026-C-RSS-HengViTacFormer-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "f-tac-hand-nmi-2025",
@@ -607,7 +635,8 @@
         "height": 511
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/29-2025-J-NMI-ZhaoFTACHand-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "t-rex-corl-2026",
@@ -628,7 +657,8 @@
         "height": 592
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/30-2026-C-CoRL-NiuTRex-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "fact-arxiv-2026",
@@ -649,7 +679,8 @@
         "height": 549
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/31-2026-P-arXiv-CaoFACT-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "fingervip-corl-2026",
@@ -671,7 +702,8 @@
         "height": 427
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/32-2026-C-CoRL-ZhangFingerViP-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "dexjoco-x-arxiv-2026",
@@ -692,7 +724,8 @@
         "height": 770
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/33-2026-P-arXiv-JiangDexJoCoX-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "fast-reactive-grasping-in-finger-vision-2021",
@@ -713,7 +746,8 @@
         "height": 505
       }
     ],
-    "createdAt": "2026-12-12T04:56:49Z"
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/2021-C-IROS-HundhausenFastReactiveGrasping-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "genesis-handover-corl-2026",
@@ -734,7 +768,8 @@
         "height": 534
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/34-2026-C-CoRL-ScheidemannGENESISHandover-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "openai-dactyl-in-hand-manipulation-ijrr-2019",
@@ -755,7 +790,8 @@
         "height": 576
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/35-2020-J-IJRR-AndrychowiczLearningDexterousInHandManipulation-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "tactile-skin-in-hand-translation-icra-2025",
@@ -776,7 +812,8 @@
         "height": 729
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/36-2025-C-ICRA-YinTactileInHandTranslation-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "tac2motion-humanoids-workshop-2025",
@@ -797,7 +834,8 @@
         "height": 612
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/37-2025-P-arXiv-KimTac2Motion-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "geometric-in-hand-regrasp-icra-2018",
@@ -819,7 +857,8 @@
       }
     ],
     "createdAt": "2026-12-12T06:00:05Z",
-    "tag": "J2-ZhQ"
+    "tag": "J2-ZhQ",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/38-2018-C-ICRA-SundaralingamGeometricInHandRegrasp-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "regrasping-icra-1987",
@@ -841,7 +880,8 @@
       }
     ],
     "createdAt": "2026-12-12T06:00:05Z",
-    "tag": "J2-ZhQ"
+    "tag": "J2-ZhQ",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/39-1987-C-ICRA-TournassoudRegrasping-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "learning-to-regrasp-corl-2021",
@@ -863,7 +903,8 @@
       }
     ],
     "createdAt": "2026-12-12T06:00:05Z",
-    "tag": "J2-ZhQ"
+    "tag": "J2-ZhQ",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/40-2021-C-CoRL-ChengLearningToRegrasp-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "multimodal-regrasp-planning-iros-2023",
@@ -885,7 +926,8 @@
       }
     ],
     "createdAt": "2026-12-12T06:00:05Z",
-    "tag": "J2-ZhQ"
+    "tag": "J2-ZhQ",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/41-2023-C-IROS-HuMultiModalRegrasp-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "dexterous-functional-grasping-corl-2023",
@@ -907,7 +949,8 @@
       }
     ],
     "createdAt": "2026-12-12T06:00:05Z",
-    "tag": "J2-ZhQ"
+    "tag": "J2-ZhQ",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/42-2023-C-CoRL-AgarwalDexterousFunctionalGrasping-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "grasp-as-you-say-neurips-2024",
@@ -929,7 +972,8 @@
       }
     ],
     "createdAt": "2026-12-12T06:00:05Z",
-    "tag": "J2-ZhQ"
+    "tag": "J2-ZhQ",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/43-2024-C-NeurIPS-WeiDexGYS-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "afforddexgrasp-iccv-2025",
@@ -951,7 +995,8 @@
       }
     ],
     "createdAt": "2026-12-12T06:00:05Z",
-    "tag": "J2-ZhQ"
+    "tag": "J2-ZhQ",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/44-2025-C-ICCV-WeiAffordDexGrasp-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "dexvlg-iccv-2025",
@@ -973,7 +1018,8 @@
       }
     ],
     "createdAt": "2026-12-12T06:00:05Z",
-    "tag": "J2-ZhQ"
+    "tag": "J2-ZhQ",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/45-2025-C-ICCV-HeDexVLG-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   },
   {
     "id": "graspgen-x-cvpr-2026",
