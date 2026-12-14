@@ -817,7 +817,8 @@
         "height": 581
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "tag": "J2-ZhQ"
   },
   {
     "id": "regrasping-icra-1987",
@@ -838,7 +839,8 @@
         "height": 389
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "tag": "J2-ZhQ"
   },
   {
     "id": "learning-to-regrasp-corl-2021",
@@ -859,7 +861,8 @@
         "height": 575
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "tag": "J2-ZhQ"
   },
   {
     "id": "multimodal-regrasp-planning-iros-2023",
@@ -880,7 +883,8 @@
         "height": 585
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "tag": "J2-ZhQ"
   },
   {
     "id": "dexterous-functional-grasping-corl-2023",
@@ -901,7 +905,8 @@
         "height": 618
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "tag": "J2-ZhQ"
   },
   {
     "id": "grasp-as-you-say-neurips-2024",
@@ -922,7 +927,8 @@
         "height": 412
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "tag": "J2-ZhQ"
   },
   {
     "id": "afforddexgrasp-iccv-2025",
@@ -943,7 +949,8 @@
         "height": 476
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "tag": "J2-ZhQ"
   },
   {
     "id": "dexvlg-iccv-2025",
@@ -964,6 +971,29 @@
         "height": 929
       }
     ],
-    "createdAt": "2026-12-12T06:00:05Z"
+    "createdAt": "2026-12-12T06:00:05Z",
+    "tag": "J2-ZhQ"
+  },
+  {
+    "id": "graspgen-x-cvpr-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "CVPR",
+    "category": "foundation-models",
+    "tag": "J2-ZhQ",
+    "title": "GraspGen-X: Cross-Embodiment 6-DOF Diffusion-based Grasping",
+    "url": "https://www.sensedex.online/assets/reading/papers/graspgen-x-cvpr-2026.pdf",
+    "source": "https://github.com/NVlabs/GraspGenX",
+    "sourceLabel": "Code on GitHub",
+    "note": "1. 项目想法：\n用同一个抓姿生成模型适配不同夹爪，使机器人更换末端夹爪后，仍能对新物体预测可执行的六自由度抓姿。\n\n2. 项目需求：\n输入物体或场景点云、夹爪 URDF 和闭合轨迹，输出夹爪基座在 SE(3) 中的位置与朝向。面向新夹爪的测试同时考察抓取稳定性和候选抓姿的覆盖范围。\n\n3. 创新点：\n3.1 用全开与半开状态下的扫掠体积描述手指闭合过程，以两个轴对齐包围盒的尺寸和相对中心位置组成 12 维夹爪表示。\n3.2 将夹爪表示与物体点云同时输入扩散生成器和抓姿判别器。生成器采样多组位姿，判别器为候选打分。训练采用程序化生成的夹爪与物理仿真数据。\n\n4. 目前工作/实机 Demo：\n论文用 UR10 搭载 Robotiq 2F-140 夹爪进行零样本抓取，在独立物体和杂乱货架测试中的综合成功率为 79.0%。研究也在配备平行夹爪的 AgileX PiPER 上展示了同一模型的迁移。该工作适合作为跨夹爪几何抓姿生成的参考。",
+    "images": [
+      {
+        "path": "assets/reading/38e63b1c62e4ee187cd82941cff628b61c984d9c1186aced92800f7cf88e7156.webp",
+        "alt": "Figure 1. GraspGen-X overview: simulated grasp data from procedural grippers trains one model for 6-DOF grasp generation on unseen grippers and objects.",
+        "width": 1280,
+        "height": 564
+      }
+    ],
+    "createdAt": "2026-12-14T04:36:59Z"
   }
 ]
