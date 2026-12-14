@@ -638,10 +638,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         'team': '20261126-team-photo-backgrounds',
         'teaching': '20261124-smartcar-guide',
     }.get(section, '20261124-compact-pages-2' if compact else '20261114-teaching-competitions')
-    if slug == READING_DETAIL_ROUTE:
-        styles_version = '20261211-reading-pdf'
-    elif slug == READING_ROUTE:
-        styles_version = '20261213-reading-sort-type'
+    if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
+        styles_version = '20261214-reading-tags'
     elif slug == 'teaching':
         styles_version = '20261211-teaching-reading-light-gray'
     elif slug == f'teaching/{CAR_RACE_SLUG}':
@@ -662,7 +660,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         contents_class = ' reading-detail-main'
         course_assets += f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
     elif slug == READING_ROUTE:
-        contents_class = ' contents-page'
+        contents_class = ' contents-page reading-index-main'
         course_assets += f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
     elif source in CONTENTS_SOURCES:
         contents_class = ' contents-page'
@@ -678,10 +676,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if source == CONTROL_LECTURE_TEMPLATE:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/lecture-notes.css">'
                          f'\n    <script type="module" src="{prefix}assets/lecture-notes.mjs?v={LECTURE_NOTES_VERSION}"></script>')
-    if slug == READING_DETAIL_ROUTE:
-        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261211-reading-pdf"></script>'
-    elif slug == READING_ROUTE:
-        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261213-reading-sort"></script>'
+    if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
+        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261214-reading-tags"></script>'
     return f'''<!doctype html>
 <html lang="en"{html_class}>
   <head>

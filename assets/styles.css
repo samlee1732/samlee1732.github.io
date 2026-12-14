@@ -146,7 +146,7 @@ a { color: inherit; }
 }
 .reading-sort:hover { border-color: var(--accent); }
 .reading-group + .reading-group { margin-top: 2.1em; }
-.reading-group-title { margin: 0 0 .85em; color: #302c38; font-size: 1.05em; line-height: 1.4; font-weight: 600; scroll-margin-top: 1em; }
+.reading-group-title { margin: 0 0 .85em; color: #302c38; font-size: 1.05em; line-height: 1.4; font-weight: 600; scroll-margin-top: 1em; overflow-wrap: anywhere; }
 .reading-group-translation {
   display: inline-block;
   margin-inline-start: .42em;
@@ -171,6 +171,7 @@ a { color: inherit; }
 .reading-list h3 a:is(:hover, :focus-visible) { color: var(--accent); }
 .reading-source { margin: .2em 0 .55em; }
 .reading-source a { color: var(--accent); text-decoration: none; }
+.reading-tag { color: #712653; font-weight: 600; }
 .reading-card { display: grid; grid-column: 2; grid-template-columns: min(33.333%, 213px) minmax(0, 1fr); align-items: start; gap: clamp(.55em, 2vw, 1em); }
 .reading-summary { grid-column: 2; min-width: 0; }
 .reading-cover { display: block; grid-column: 1; width: fit-content; max-width: 100%; }

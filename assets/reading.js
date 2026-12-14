@@ -13,7 +13,13 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
   const noteIdPattern = /^[a-z0-9][a-z0-9-]{0,79}$/;
   const inlineImagePattern = /【图片:([a-f0-9]{16})】/g;
   const addedDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'Asia/Shanghai' });
-  let sortByAdded = false;
+  const tagOrder = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+  const sortOptions = [
+    { mode: 'published', label: 'Published', description: 'publication year' },
+    { mode: 'added', label: 'Date added', description: 'date added' },
+    { mode: 'tag', label: 'Tag', description: 'tag' },
+  ];
+  let sortIndex = 0;
 
   function categoryOf(entry) {
     return categoryLabels.has(entry.category) ? entry.category : uncategorized;
@@ -142,6 +148,8 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     const year = full ? fourDigitYear(entry.year) : '';
     const original = full ? readingLink(trimmedText(entry.url), 'Original article') : null;
     const parts = [sourceLink || source, category];
+    const tag = trimmedText(entry.tag);
+    if (tag) parts.push(textElement('bdi', tag, 'reading-tag'));
     if (year) {
       const read = textElement('span', 'Read in ');
       read.append(yearElement(year));
@@ -161,7 +169,7 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     return `./note/?${query}`;
   }
 
-  function readingItem({ entry, index, publication, added }) {
+  function readingItem({ entry, index, publication, added }, sortByAdded) {
     const item = document.createElement('li');
     if (sortByAdded && added) {
       const date = textElement('time', addedDate.format(added));
@@ -212,6 +220,10 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     return item;
   }
 
+  function byPublication(first, second) {
+    return Number(second.publication.year) - Number(first.publication.year) || first.index - second.index;
+  }
+
   function groupEntries(entries) {
     const groups = new Map(READING_CATEGORIES.map(({ id, labelEn, labelZh }) => (
       [id, { id, label: labelEn, labelZh, items: [] }]
@@ -224,20 +236,47 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     }
     const populated = Array.from(groups.values()).filter(group => group.items.length);
     for (const { items } of populated) {
-      items.sort((first, second) => Number(second.publication.year) - Number(first.publication.year));
+      items.sort(byPublication);
     }
     return populated;
   }
 
-  function renderEntries(groups) {
-    const visible = groups.filter(group => !select.value || group.id === select.value);
-    const display = sortByAdded && visible.length ? [{
+  function groupByTag(items) {
+    const tags = new Map();
+    for (const item of items) {
+      const tag = trimmedText(item.entry.tag);
+      if (!tags.has(tag)) tags.set(tag, []);
+      tags.get(tag).push(item);
+    }
+    const sortedTags = [...tags.keys()].filter(Boolean).sort(tagOrder.compare);
+    if (tags.has('')) sortedTags.push('');
+    return sortedTags.map((tag, index) => ({
+      id: `tag-${index + 1}`,
+      label: tag || 'Untagged',
+      labelZh: tag ? '' : '未标记',
+      items: tags.get(tag).sort(byPublication),
+    }));
+  }
+
+  function readingGroupsForSort(visible, mode) {
+    if (mode === 'published' || !visible.length) return visible;
+
+    const items = visible.flatMap(group => group.items);
+    if (mode === 'tag') return groupByTag(items);
+
+    return [{
       id: select.value || 'recently-added',
       label: select.value ? visible[0].label : 'Recently Added',
       labelZh: select.value ? visible[0].labelZh : '最近新增',
-      items: visible.flatMap(group => group.items)
-        .sort((first, second) => second.added - first.added || first.index - second.index),
-    }] : visible;
+      items: items.sort((first, second) => second.added - first.added || first.index - second.index),
+    }];
+  }
+
+  function renderEntries(groups) {
+    const visible = groups.filter(group => !select.value || group.id === select.value);
+    const { mode } = sortOptions[sortIndex];
+    const sortByAdded = mode === 'added';
+    const display = readingGroupsForSort(visible, mode);
     const shown = display.map(({ id, label, labelZh, items }) => {
       const section = textElement('section', '', 'reading-group');
       const heading = textElement('h2', label, 'reading-group-title');
@@ -251,7 +290,7 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       section.setAttribute('aria-labelledby', heading.id);
       const notes = textElement('ol', '', 'reading-list');
       notes.setAttribute('role', 'list');
-      notes.append(...items.map(readingItem));
+      notes.append(...items.map(item => readingItem(item, sortByAdded)));
       section.append(heading, notes);
       return section;
     });
@@ -431,11 +470,11 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         if (!desktop.matches) directory.open = false;
-        if (sortByAdded) {
+        if (sortOptions[sortIndex].mode !== 'published') {
           event.preventDefault();
           select.value = id;
           renderEntries(groups);
-          document.getElementById(link.hash.slice(1))?.focus();
+          list.querySelector('.reading-group-title')?.focus();
         } else if (select.value && select.value !== id) {
           select.value = '';
           renderEntries(groups);
@@ -456,9 +495,9 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     if (!sort) return;
     filter.hidden = groups.length === 0;
     sort.addEventListener('click', () => {
-      sortByAdded = !sortByAdded;
-      const label = sortByAdded ? 'Sort: Date added' : 'Sort: Published';
-      const next = sortByAdded ? 'publication year' : 'date added';
+      sortIndex = (sortIndex + 1) % sortOptions.length;
+      const label = `Sort: ${sortOptions[sortIndex].label}`;
+      const next = sortOptions[(sortIndex + 1) % sortOptions.length].description;
       sort.textContent = label;
       sort.setAttribute('aria-label', `${label}. Switch to ${next}`);
       renderEntries(groups);
