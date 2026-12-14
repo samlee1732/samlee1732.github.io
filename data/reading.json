@@ -657,6 +657,7 @@
     "publicationYear": 2026,
     "venue": "CoRL",
     "category": "perception-sensing",
+    "tag": "J3-WeiG",
     "title": "FingerViP: Learning Real-World Dexterous Manipulation with Fingertip Visual Perception",
     "url": "https://www.sensedex.online/assets/reading/papers/fingervip-corl-2026.pdf",
     "source": "https://fingervip.github.io/",
