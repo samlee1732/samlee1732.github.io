@@ -14,6 +14,7 @@ DATA = ROOT / 'data/publications.json'
 NAV_SCRIPT_VERSION = '20261124-smartcar-guide'
 AIC_RESULTS_SLUG = 'ai-for-industry-challenge-results'
 AIC_RESULTS_TITLE = 'AI for Industry Challenge Results'
+CNC_COMPETITION_SLUG = 'vocational-skills-2027'
 CAR_RACE_SLUG = 'national-intelligent-car-race'
 CAR_RACE_TITLE = 'Dragon Gate Leap · 鲤跃龙门专项备赛'
 MOTOR_SELECTION_SLUG = 'motor-selection'
@@ -1047,6 +1048,14 @@ def main():
         homepage, reading_detail(), READING_DETAIL_ROUTE, 'Reading Note',
         'Full reading notes and references from SenseDex Lab.',
         source='reading', back=(READING_ROUTE + '/', READING_TITLE), indexable=False))
+    cnc_content = (ROOT / 'data' / f'{CNC_COMPETITION_SLUG}.html').read_text()
+    cnc_folder = teaching_folder / CNC_COMPETITION_SLUG
+    cnc_folder.mkdir(exist_ok=True)
+    (cnc_folder / 'index.html').write_text(content_page(
+        homepage, cnc_content, f'teaching/{CNC_COMPETITION_SLUG}', '2027 Vocational College Skills Competition',
+        'CNC Machine Tool Assembly, Commissioning, and Retrofitting.',
+        source=CNC_COMPETITION_SLUG, back=(f'teaching/#{CNC_COMPETITION_SLUG}', 'Teaching'),
+        indexable=bool(cnc_content.strip())))
     car_race_content = (ROOT / 'data' / f'{CAR_RACE_SLUG}.html').read_text()
     car_race_folder = teaching_folder / CAR_RACE_SLUG
     car_race_folder.mkdir(exist_ok=True)
