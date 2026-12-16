@@ -1,0 +1,377 @@
+<section class="cnc-reader" id="vocational-skills-2027" lang="zh-CN">
+  <h1 class="visually-hidden">数控机床装调与技术改造</h1>
+  <article id="p31" class="sheet" data-contents-label="31　软限位设定与进给速度" aria-label="第 31 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>CNC基本参数设定</small>
+      <h3>软限位设定</h3>
+      <table><tbody><tr><th>参数</th><th>1320</th><th>各轴移动范围正极限</th></tr></tbody></table>
+      <table><tbody><tr><th>参数</th><th>1321</th><th>各轴移动范围负极限</th></tr></tbody></table>
+      <p>在回参考点之前，设定最大值（参数1320 = 99999999）<br><span class="indent">　　　　　　　　　　</span>最小值（参数1321 = -99999999）</p>
+      <p>参数1320的设定值小于参数1321的设定值时，行程无限大。</p>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>CNC基本参数设定</small>
+      <h3>进给速度参数</h3>
+      <table><thead><tr><th>快速进给</th><th>基准速度</th><th>倍率信号（%）</th></tr></thead><tbody><tr><th scope="row">0</th><td>参数1423</td><td>手动进给倍率（JV）<br>（0 ~ 655.34%）</td></tr>
+      <tr><th scope="row">1</th><td>参数1420，1424</td><td>快速进给倍率（ROV）<br>（100%，50%，25%，F0）</td></tr></tbody></table>
+      <h4 class="line-label">1423：各轴手动连续进给（JOG进给）时的进给速度 [mm/min]</h4>
+      <p>该数设定的为手动进给速度的基准速度，需要与倍率信号*JV进行相乘，得出的速度为实际手动进给速度。</p>
+      <h4 class="line-label">1420：快速移动时的速度 [mm/min]</h4>
+      <p>快速移动速度受参数设定的最大值，进给电机的最高转速，机械性能等因素的限制。<br>在自动运行方式下，程序指令G00以及固定循环的定位等，均以此速度移动。</p>
+      <h4 class="line-label">1424：各轴手动快速移动时的速度 [mm/min]</h4>
+      <p>设为0时，使用1420参数的设定值。</p>
+    </section>
+    <footer>31</footer>
+  </article>
+  <article id="p76" class="sheet" data-contents-label="76　αi -B放大器整体连接" aria-label="第 76 页">
+    <section class="slide cover">
+      <div class="chapter"><img src="../../assets/teaching/vocational-skills-2027/chapter.webp" width="720" height="960" alt="" loading="lazy"><h3>任务5 αi -B放大器整体硬件连接</h3></div>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>αi -B放大器整体连接</small>
+      <h3>αi -B放大器整体连接</h3>
+      <a class="figure" href="../../assets/teaching/vocational-skills-2027/p76-b.svg" aria-label="放大查看αi -B放大器整体连接图"><img src="../../assets/teaching/vocational-skills-2027/p76-b.svg" width="1052" height="853" alt="αi -B放大器整体连接图" loading="lazy"></a>
+    </section>
+    <footer>76</footer>
+  </article>
+  <article id="p86" class="sheet" data-contents-label="86　伺服设定画面" aria-label="第 86 页">
+    <section class="slide cover">
+      <div class="chapter"><img src="../../assets/teaching/vocational-skills-2027/chapter.webp" width="720" height="960" alt="" loading="lazy"><h3>任务2 伺服设定画面及初始化</h3></div>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>伺服设定画面及初始化</small>
+      <h3>伺服设定画面</h3>
+      <h4>进入伺服设定画面</h4>
+      <p>状态下接通电源：</p>
+      <p>①CNC与伺服放大器之间的开始通信时，伺服放大器的LED指示灯显示为“U”。</p>
+      <p>②设定显示伺服设定画面用的参数</p>
+      <table><thead><tr><th>参数</th><th>#7</th><th>#6</th><th>#5</th><th>#4</th><th>#3</th><th>#2</th><th>#1</th><th>#0</th></tr></thead><tbody><tr><th scope="row">3111</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>SVS</td></tr></tbody></table>
+      <p>#0(SVS)　0:不显示伺服设定/伺服调整画面<br><span class="indent">　　　　　</span>1: 显示伺服设定/伺服调整画面</p>
+      <p>调整结束后，请将该参数置为0。</p>
+    </section>
+    <footer>86</footer>
+  </article>
+  <article id="p87" class="sheet" data-contents-label="87　伺服设定及初始化" aria-label="第 87 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>伺服设定画面及初始化</small>
+      <h3>伺服设定及初始化</h3>
+      <p>进入到伺服设定画面，设定各参数项；</p>
+      <a class="figure" href="../../assets/teaching/vocational-skills-2027/p87-a.svg" aria-label="放大查看伺服设定画面及各项对应参数"><img src="../../assets/teaching/vocational-skills-2027/p87-a.svg" width="1092" height="712" alt="伺服设定画面及各项对应参数" loading="lazy"></a>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>伺服设定画面及初始化</small>
+      <h3>伺服设定及初始化</h3>
+      <p>①初始化设定位</p>
+      <table><thead><tr><th>参数</th><th>#7</th><th>#6</th><th>#5</th><th>#4</th><th>#3</th><th>#2</th><th>#1</th><th>#0</th></tr></thead><tbody><tr><th scope="row">2000</th><td></td><td></td><td></td><td></td><td></td><td></td><td>DGP</td><td></td></tr></tbody></table>
+      <p>#1：DGP　　0：进行伺服参数的初始设定。<br><span class="indent">　　　　　　</span>1：结束伺服参数的初始设定。</p>
+      <p>初始化设定完成后，第一位自动变为1，其他位请勿修改。</p>
+      <p>注：此参数修改后，会发生000号报警，此时不用切断电源，等所有初始化参数设定完成后，一次断电即可。</p>
+    </section>
+    <footer>87</footer>
+  </article>
+  <article id="p89" class="sheet" data-contents-label="89　AMR与CMR" aria-label="第 89 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>伺服设定画面及初始化</small>
+      <h3>伺服设定及初始化</h3>
+      <p>③按照下标设定AMR</p>
+      <table><thead><tr><th></th><th>#7</th><th>#6</th><th>#5</th><th>#4</th><th>#3</th><th>#2</th><th>#1</th><th>#0</th></tr></thead><tbody><tr><th scope="row">ais电机</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><th scope="row">βis电机</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+      <p>④按照下标设定CMR</p>
+      <a class="figure" href="../../assets/teaching/vocational-skills-2027/p89-a.svg" aria-label="放大查看指令被乘比 CMR 示意图"><img src="../../assets/teaching/vocational-skills-2027/p89-a.svg" width="1320" height="448" alt="指令被乘比 CMR 示意图" loading="lazy"></a>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>伺服设定画面及初始化</small>
+      <h3>伺服设定及初始化</h3>
+      <p>(1) CMR计算公式</p>
+      <p class="formula">CMR=　最小移动单位（CNC侧） / 检测单位（伺服侧）</p>
+      <p>(2) 指令被乘比设定值：</p>
+      <p class="formula">CMR为1~48时　　　　设定值=CMR*2</p>
+      <p class="formula">CMR为1/2~1/27时　　设定值=1/CMR+100</p>
+      <p>当指令和电机输出为1倍关系时，参数值设为2。通常情况下，此参数设定值为2。（参数1820设定为2）</p>
+    </section>
+    <footer>89</footer>
+  </article>
+  <article id="p93" class="sheet" data-contents-label="93　新版伺服设定画面" aria-label="第 93 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>伺服设定画面及初始化</small>
+      <h3>伺服设定及初始化</h3>
+      <h4>新版伺服设定画面：</h4>
+      <div class="split"><div><p>① 按下<kbd>SYSTEM</kbd>；</p>
+      <p>② 按扩展键数次<kbd>▶</kbd>；</p>
+      <p>③ 按下软键<kbd>伺服设定</kbd>；</p>
+      <p>④按下软键<kbd>▶</kbd>；</p>
+      <p>⑤按下软键“切换”，进入新版设定画面。</p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p93-a.svg" aria-label="放大查看伺服设定画面中的切换软键"><img src="../../assets/teaching/vocational-skills-2027/p93-a.svg" width="586" height="650" alt="伺服设定画面中的切换软键" loading="lazy"></a></div></div>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>伺服设定画面及初始化</small>
+      <h3>伺服设定及初始化</h3>
+      <h4>新版伺服设定画面：</h4>
+      <div class="split"><div><p>①按照各项内容的注释设定相应值；</p>
+      <p>②翻页后继续设定其它项；</p>
+      <p>③所以项目设定完成后，点击下图中软键“设定”；</p>
+      <p>④之后按下下图中软键“轴改变”，完成其它轴的设定。</p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p93-b.svg" aria-label="放大查看伺服设定的两页画面及软键标注"><img src="../../assets/teaching/vocational-skills-2027/p93-b.svg" width="924" height="514" alt="伺服设定的两页画面及软键标注" loading="lazy"></a></div></div>
+    </section>
+    <footer>93</footer>
+  </article>
+  <article id="p94" class="sheet" data-contents-label="94　全闭环设定" aria-label="第 94 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>全闭环设定</small>
+      <h3>全闭环设定</h3>
+      <h4>全闭环的连接及参数：</h4>
+      <p>①光栅尺（针对TTL信号）的反馈信号电缆连接到分离型检测单元的JF10x接口上。</p>
+      <a class="figure" href="../../assets/teaching/vocational-skills-2027/p94-a.svg" aria-label="放大查看光栅尺与分离型检测单元连接图"><img src="../../assets/teaching/vocational-skills-2027/p94-a.svg" width="1200" height="590" alt="光栅尺与分离型检测单元连接图" loading="lazy"></a>
+      <p>❖　<strong>FANUC</strong>系统可以用TTL、1VPP、<strong>FANUC</strong>串口信号光栅尺，此处介绍TTL信号情况。</p>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>伺服设定画面及初始化</small>
+      <h3>全闭环设定</h3>
+      <p>②设定参数</p>
+      <table><thead><tr><th>参数</th><th>#7</th><th>#6</th><th>#5</th><th>#4</th><th>#3</th><th>#2</th><th>#1</th><th>#0</th></tr></thead><tbody><tr><th>1815</th><td></td><td></td><td></td><td></td><td></td><td></td><td>OPT</td><td></td></tr></tbody></table>
+      <p>#1：OPT　　0：使用电动机内置的脉冲编码器检测位置　　1：使用直线尺检测位置。</p>
+      <p>③柔性齿轮比N/M的计算：　　11.3、柔性齿轮比N/M的计算</p>
+      <math display="block"><mtable columnalign="right center left"><mtr><mtd><mfrac><mtext>进给变比N</mtext><mtext>进给变比M</mtext></mfrac></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mtext>电机每转的反馈脉冲数</mtext><mtext>电机每转由直线尺输入的反馈脉冲数</mtext></mfrac></mtd></mtr><mtr><mtd></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mtext>电机每转移动量/检测单位</mtext><mtext>电机每转由直线尺输入的反馈脉冲数</mtext></mfrac></mtd></mtr></mtable></math>
+      <p>例：直线尺的A/B相每1个脉冲：5/10000mm(检测单位0.5μ)<br>　　电机每1转移动量：12mm/rev<br>　　检测单位：1/1000mm</p>
+      <math display="block"><mfrac><mtext>N</mtext><mtext>M</mtext></mfrac><mo>=</mo><mfrac><mtext>12/0.001</mtext><mtext>12/0.0005</mtext></mfrac><mo>=</mo><mfrac><mtext>1</mtext><mtext>2</mtext></mfrac></math>
+    </section>
+    <footer>94</footer>
+  </article>
+  <article id="p95" class="sheet" data-contents-label="95　伺服调整画面" aria-label="第 95 页">
+    <section class="slide cover">
+      <div class="chapter"><img src="../../assets/teaching/vocational-skills-2027/chapter.webp" width="720" height="960" alt="" loading="lazy"><h3>任务3 伺服调整画面及设定</h3></div>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>伺服调整画面及设定</small>
+      <h3>伺服调整画面</h3>
+      <h4>进入伺服调整画面：</h4>
+      <div class="split"><div><p>按下系统功能键 <kbd>SYSTEM</kbd> ，再按扩展软键 <kbd>▶</kbd> ，按下软键 <kbd>伺服调整</kbd> ，显示伺服设定画面：</p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p95-b.svg" aria-label="放大查看伺服调整画面的参数及诊断号"><img src="../../assets/teaching/vocational-skills-2027/p95-b.svg" width="1070" height="620" alt="伺服调整画面的参数及诊断号" loading="lazy"></a></div></div>
+    </section>
+    <footer>95</footer>
+  </article>
+  <article id="p107" class="sheet" data-contents-label="107　基准点式参考点建立" aria-label="第 107 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>基准点式参考点建立和调整</small>
+      <h3>基准点式参考点建立</h3>
+      <p>此设定方法必须使用绝对位置编码器进行控制，通过在机床上特定位置设定原点标记，使移动工作台上的标记点与之重合来建立参考点。</p>
+      <p>PRM1005#1=1　无挡块参考点　　 PRM1815#5=1　绝对位置控制</p>
+      <p>操作：</p>
+      <p>① 电机旋转两圈以上远离参考点，关机；</p>
+      <p>② 开机手动移动工作台，使之与机床的参考点标记重合；</p>
+      <a class="figure" href="../../assets/teaching/vocational-skills-2027/p107-a.svg" aria-label="放大查看移动工作台的标记与参考点对准示意图"><img src="../../assets/teaching/vocational-skills-2027/p107-a.svg" width="1540" height="222" alt="移动工作台的标记与参考点对准示意图" loading="lazy"></a>
+      <p>③ 手动设定PRM1815#4=1，关机开机后参考点建立；</p>
+      <p>④ 参考点建立后再执行手动回参考点，则系统自动判断返回方向，并以快速速度进行定位。</p>
+      <p>注：不执行第一步操作，有时会造成原点不能正常设定。</p>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>基准点式参考点建立和调整</small>
+      <h3>基准点式参考点建立</h3>
+      <p>对准标记设定参考点，是一种使机床移动到标记的位置，从而简单设定参考点的方法。</p>
+      <a class="figure" href="../../assets/teaching/vocational-skills-2027/p107-b.svg" aria-label="放大查看机床标记与工作台标记"><img src="../../assets/teaching/vocational-skills-2027/p107-b.svg" width="1240" height="252" alt="机床标记与工作台标记" loading="lazy"></a>
+      <p class="boxed">通过MDI工作模式，手动将参数1815#4设定为1。当前位置将记忆为参考点位置。</p>
+    </section>
+    <footer>107</footer>
+  </article>
+  <article id="p113" class="sheet" data-contents-label="113　主轴控制轴数确认" aria-label="第 113 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>主轴通讯方式</small>
+      <h3>主轴控制轴数确认</h3>
+      <p>轴数设置No.988：设置0，默认一个主轴；设置-1，无主轴；</p>
+      <table><tbody><tr><th>No988</th><td>轴数设置<br>0：一个主轴　　　　－1：无主轴</td></tr></tbody></table>
+      <div class="boxed"><h4>0iF主轴电机屏蔽方法</h4>
+      <p>方法一：设置No.988= <strong>-1</strong>，同时使24204= <strong>0</strong></p>
+      <p>方法二：设置No.3716#0= <strong>0</strong>　No.3717= <strong>0</strong></p></div>
+    </section>
+    <section class="slide cover">
+      <div class="chapter"><img src="../../assets/teaching/vocational-skills-2027/chapter.webp" width="720" height="960" alt="" loading="lazy"><h3>任务2 主轴参数设定</h3></div>
+    </section>
+    <footer>113</footer>
+  </article>
+  <article id="p118" class="sheet" data-contents-label="118　主轴位置检测器" aria-label="第 118 页">
+    <section class="slide cover">
+      <div class="chapter"><img src="../../assets/teaching/vocational-skills-2027/chapter.webp" width="720" height="960" alt="" loading="lazy"><h3>任务3 主轴位置控制及定向参数设定</h3></div>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>主轴位置控制及定向参数设定</small>
+      <h3>主轴位置控制及主轴位置检测器</h3>
+      <p>在主轴控制中，主轴除了进行速度控制提供切削力的输出外，也在特定的情况下进行位置控制，如换刀时执行的主轴定向、加工中的刚性攻丝、镗孔等，在进行位置控制时，需要主轴端加装位置编码器。</p>
+      <a class="figure" href="../../assets/teaching/vocational-skills-2027/p118-b.svg" aria-label="放大查看齿轮传动外置式编码器安装结构"><img src="../../assets/teaching/vocational-skills-2027/p118-b.svg" width="602" height="568" alt="齿轮传动外置式编码器安装结构" loading="lazy"></a>
+      <p class="caption">齿轮传动外置式编码器安装结构</p>
+    </section>
+    <footer>118</footer>
+  </article>
+  <article id="p119" class="sheet" data-contents-label="119　电机端传感器" aria-label="第 119 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>主轴位置控制及定向参数设定</small>
+      <h3>主轴位置控制及主轴位置检测器</h3>
+      <p>位置编码器种类：</p>
+      <p>主轴的位置编码器根据主轴的连接结构中，分成安装在主轴侧的位置编码器及安装在电机端的位置编码器（必须主轴与主轴电机端的直连或1:1传动）。</p>
+      <div class="split"><div><p>电机端：</p>
+      <p>①Mzi传感器：</p>
+      <p>安装在电机后端的齿盘结构，输出信号为正弦波。</p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p119-a.svg" aria-label="放大查看电机端 Mzi 传感器"><img src="../../assets/teaching/vocational-skills-2027/p119-a.svg" width="1140" height="399" alt="电机端 Mzi 传感器" loading="lazy"></a></div></div>
+      <table class="param"><tbody><tr><th>参数</th><td>4002</td><td>主轴位置传感器类型。设定：#0=1，使用Mzi传感器。</td></tr></tbody></table>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>主轴位置控制及定向参数设定</small>
+      <h3>主轴位置控制及主轴位置检测器</h3>
+      <div class="split"><div><p>电机端：</p>
+      <p>②内置Bzi/Czi传感器</p>
+      <p>内装主轴电机用传感器，齿盘结构、正弦波输出。</p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p119-b.svg" aria-label="放大查看内置 Bzi/Czi 传感器"><img src="../../assets/teaching/vocational-skills-2027/p119-b.svg" width="1064" height="566" alt="内置 Bzi/Czi 传感器" loading="lazy"></a></div></div>
+      <table class="param"><tbody><tr><th>参数</th><td>4002</td><td>主轴位置传感器类型。设定：#0=1，使用Bzi/CZi传感器。</td></tr></tbody></table>
+    </section>
+    <footer>119</footer>
+  </article>
+  <article id="p120" class="sheet" data-contents-label="120　主轴端编码器" aria-label="第 120 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>主轴位置控制及定向参数设定</small>
+      <h3>主轴位置控制及主轴位置检测器</h3>
+      <div class="split"><div><p>主轴端：</p>
+      <p>①ai主轴编码器</p>
+      <p>主轴编码器，输出为方波信号。</p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p120-a.svg" aria-label="放大查看ai 主轴编码器"><img src="../../assets/teaching/vocational-skills-2027/p120-a.svg" width="1140" height="507" alt="ai 主轴编码器" loading="lazy"></a></div></div>
+      <table class="param"><tbody><tr><th>参数</th><td>4002</td><td>主轴位置传感器类型。设定：#1=1，使用ai主轴编码器。</td></tr></tbody></table>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>主轴位置控制及定向参数设定</small>
+      <h3>主轴位置控制及主轴位置检测器</h3>
+      <div class="split"><div><p>主轴端：</p>
+      <p>②ais主轴编码器</p>
+      <p>主轴编码器，输出为正弦波信号。</p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p120-b.svg" aria-label="放大查看ais 主轴编码器"><img src="../../assets/teaching/vocational-skills-2027/p120-b.svg" width="1140" height="507" alt="ais 主轴编码器" loading="lazy"></a></div></div>
+      <table class="param"><tbody><tr><th>参数</th><td>4002</td><td>主轴位置传感器类型。设定：#2=1，使用ais主轴编码器。</td></tr></tbody></table>
+    </section>
+    <footer>120</footer>
+  </article>
+  <article id="p121" class="sheet" data-contents-label="121　外置传感器与一转信号" aria-label="第 121 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>主轴位置控制及定向参数设定</small>
+      <h3>主轴位置控制及主轴位置检测器</h3>
+      <div class="split"><div><p>主轴端：</p>
+      <p>③外置Bzi/Czi传感器</p>
+      <p>齿盘结构，输出信号为正弦波。</p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p121-a.svg" aria-label="放大查看外置 Bzi/Czi 传感器"><img src="../../assets/teaching/vocational-skills-2027/p121-a.svg" width="1140" height="528" alt="外置 Bzi/Czi 传感器" loading="lazy"></a></div></div>
+      <table class="param"><tbody><tr><th>参数</th><td>4002</td><td>主轴位置传感器类型。设定：#0=1、#1=1，使用主轴端Bzi、Czi主轴编码器。</td></tr></tbody></table>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>主轴位置控制及定向参数设定</small>
+      <h3>主轴位置控制及主轴位置检测器</h3>
+      <div class="split"><div><p>主轴端：</p>
+      <p>③外部一转信号</p>
+      <p>使用外部一转信号作为主轴位置基准，配合主轴内置传感器进行位置控制。</p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p121-b.svg" aria-label="放大查看外部一转信号"><img src="../../assets/teaching/vocational-skills-2027/p121-b.svg" width="1140" height="562" alt="外部一转信号" loading="lazy"></a></div></div>
+      <table class="param"><tbody><tr><th>参数</th><td>4002</td><td>主轴位置传感器类型设定，　#0 =1。</td></tr>
+      <tr><th>参数</th><td>4004</td><td>#2=1</td></tr></tbody></table>
+    </section>
+    <footer>121</footer>
+  </article>
+  <article id="p122" class="sheet" data-contents-label="122　主轴定向" aria-label="第 122 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>主轴位置控制及定向参数设定</small>
+      <h3>主轴定向</h3>
+      <p>数控机床在执行刀库换刀、精镗加工时，需要主轴旋转到固定位置并保持该位置，以进行刀具的交换及加工中的让刀，这种控制主轴定位到固定位置的控制方式称之为定向。</p>
+      <a class="figure" href="../../assets/teaching/vocational-skills-2027/p122-a.webp" aria-label="放大查看刀库换刀和精镗加工"><img src="../../assets/teaching/vocational-skills-2027/p122-a.webp" width="1440" height="589" alt="刀库换刀和精镗加工" loading="lazy"></a>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>主轴位置控制及定向参数设定</small>
+      <h3>主轴定向</h3>
+      <div class="split"><div><p>定向位置调整：</p>
+      <table class="steps"><tbody><tr><th>第一步</th><td><ul><li>设定No3117#1=1</li><li>执行M19定向</li></ul></td></tr>
+      <tr><th>第二步</th><td><ul><li>定位完成后，复位进行主轴自由状态。</li><li>手盘主轴到指定位置。</li></ul></td></tr>
+      <tr><th>第三步</th><td><ul><li>进入诊断画面，检索诊断No445数值</li><li>将该值补偿至No4077即可。</li></ul></td></tr></tbody></table></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p122-b.svg" aria-label="放大查看诊断画面中的 0445 位置数据"><img src="../../assets/teaching/vocational-skills-2027/p122-b.svg" width="680" height="780" alt="诊断画面中的 0445 位置数据" loading="lazy"></a></div></div>
+    </section>
+    <footer>122</footer>
+  </article>
+  <article id="p123" class="sheet" data-contents-label="123　主轴监控画面" aria-label="第 123 页">
+    <section class="slide cover">
+      <div class="chapter"><img src="../../assets/teaching/vocational-skills-2027/chapter.webp" width="720" height="960" alt="" loading="lazy"><h3>任务4 主轴设定及调整画面</h3></div>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>主轴设定及调整画面</small>
+      <h3>主轴监控画面</h3>
+      <p>主轴监控画面包含“主轴设定”、“主轴调整”、“主轴监视”三个画面，可以进行主轴参数的设定、调整及状态的监控。</p>
+      <a class="figure" href="../../assets/teaching/vocational-skills-2027/p123-b.svg" aria-label="放大查看主轴设定、主轴调整和主轴监视画面"><img src="../../assets/teaching/vocational-skills-2027/p123-b.svg" width="1500" height="702" alt="主轴设定、主轴调整和主轴监视画面" loading="lazy"></a>
+    </section>
+    <footer>123</footer>
+  </article>
+  <article id="p139" class="sheet" data-contents-label="139　加工程序备份与恢复" aria-label="第 139 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>文本备份和NC数据输出功能</small>
+      <h3>加工程序备份与恢复</h3>
+      <div class="split"><div><p>例：程序文件的备份</p>
+      <p>所有 IO 画面下进行备份：</p>
+      <p>③ 进行 “P设定” 与 “F名称” 设定：</p>
+      <p>“P设定”：指定要进行备份的程序文件名称，如：备份O6666文件；</p>
+      <p>“F名称”：备份文件保存至存储设备，显示的文件名称，如：BFM2。</p>
+      <p>注：若备份全部NC程序，输入O-9999按P设定，执行后以默认文件名称ALL-PROG.TXT输出至存储卡。</p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p139-a.svg" aria-label="放大查看CF卡中的程序和系统中的程序"><img src="../../assets/teaching/vocational-skills-2027/p139-a.svg" width="925" height="944" alt="CF卡中的程序和系统中的程序" loading="lazy"></a></div></div>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>文本备份和NC数据输出功能</small>
+      <h3>加工程序备份与恢复</h3>
+      <div class="split"><div><p>例：程序文件的恢复</p>
+      <p>所有 IO 画面下进行恢复：</p>
+      <p>① 编辑模式下，按键 <kbd>程序</kbd></p>
+      <p>② 按软键 <kbd>F 读取 ▼</kbd> 或 <kbd>N读取 ▼</kbd></p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p139-b.svg" aria-label="放大查看程序恢复画面中的 F 读取和 N 读取软键"><img src="../../assets/teaching/vocational-skills-2027/p139-b.svg" width="748" height="570" alt="程序恢复画面中的 F 读取和 N 读取软键" loading="lazy"></a></div></div>
+    </section>
+    <footer>139</footer>
+  </article>
+  <article id="p141" class="sheet" data-contents-label="141　NC数据输出功能" aria-label="第 141 页">
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>文本备份和NC数据输出功能</small>
+      <h3>NC数据输出功能</h3>
+      <p>步骤：</p>
+      <p>① 设置参数：</p>
+      <p>　PRM313#0=1(NC数据输出功能有效)</p>
+      <p>　PRM20=4(CF卡)或17(USB存储器)</p>
+      <p>　PRM138#0=1(多路径系统时对文本文件的扩展名附加路径号)</p>
+      <p>② 解除急停状态，NC置于EDIT方式</p>
+      <a class="figure" href="../../assets/teaching/vocational-skills-2027/p141-a.svg" aria-label="放大查看NC数据输出操作示意图"><img src="../../assets/teaching/vocational-skills-2027/p141-a.svg" width="960" height="240" alt="NC数据输出操作示意图" loading="lazy"></a>
+    </section>
+    <section class="slide">
+      <img class="imprint" src="../../assets/teaching/vocational-skills-2027/beijing-fanuc.webp" width="159" height="83" alt="BEIJING FANUC 智造无限">
+      <small>文本备份和NC数据输出功能</small>
+      <h3>NC数据输出功能</h3>
+      <div class="split"><div><p>文本数据输出中，进展条上显示进展状况。</p></div>
+      <div><a class="figure" href="../../assets/teaching/vocational-skills-2027/p141-b.svg" aria-label="放大查看文本数据输出的进展条"><img src="../../assets/teaching/vocational-skills-2027/p141-b.svg" width="750" height="576" alt="文本数据输出的进展条" loading="lazy"></a></div></div>
+    </section>
+    <footer>141</footer>
+  </article>
+</section>
+<dialog id="cnc-zoom" lang="zh-CN" aria-label="查看大图">
+  <form method="dialog"><button type="button" aria-pressed="false">放大</button><button type="submit" autofocus>关闭</button></form>
+  <div class="zoom-view"></div>
+</dialog>

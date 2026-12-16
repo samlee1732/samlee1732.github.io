@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="448" viewBox="0 0 1320 448" xml:lang="zh-CN">
+  <defs>
+    <marker id="head" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 16 8 0 16Z" fill="#151515"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#151515" stroke-width="2.3" stroke-linejoin="round">
+    <rect x="181" y="42" width="120" height="56"/>
+    <rect x="431" y="42" width="190" height="56"/>
+    <rect x="704" y="42" width="190" height="56"/>
+    <rect x="990" y="42" width="190" height="56"/>
+    <g marker-end="url(#head)">
+      <path d="M301 70H430"/>
+      <path d="M621 70H703"/>
+      <path d="M894 70H989"/>
+      <path d="M595 250H526V99"/>
+    </g>
+    <path d="M1103 98V176"/>
+    <circle cx="1103" cy="218" r="42"/>
+    <path d="M1061 218H915"/>
+    <rect x="878" y="208" width="37" height="74"/>
+    <path d="M878 250 915 274" stroke-dasharray="8 5"/>
+    <path d="M878 250H783"/>
+    <rect x="595" y="220" width="188" height="60"/>
+    <path d="M915 274H937V396H995"/>
+    <rect x="995" y="368" width="296" height="56"/>
+    <path d="M151 143H259L352 70 310 143H354V193H151Z"/>
+    <path d="M306 226H389L526 176 440 226H464V276H306Z"/>
+  </g>
+  <g fill="#151515" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="30" text-anchor="middle">
+    <g font-size="28">
+      <text x="83" y="44">设定单位</text>
+      <text x="83" y="79">CNC插补</text>
+      <text x="83" y="114">指令</text>
+      <text x="252.5" y="178">最小移动单位</text>
+      <text x="385" y="261">检测单位</text>
+    </g>
+    <text x="241" y="80">*CMR</text>
+    <text x="526" y="80">误差计数器</text>
+    <text x="799" y="80">伺服环增益</text>
+    <text x="1085" y="80">放大器电机</text>
+    <text x="1103" y="228">PC</text>
+    <text x="689" y="262" font-size="34">n/m</text>
+    <text x="1143" y="406">分离型位置检测器</text>
+  </g>
+</svg>

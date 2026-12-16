@@ -55,7 +55,7 @@ COURSES = {
     'pcb-design': ('PCB Design', '印制电路板设计'),
 }
 CONTENTS_SOURCES = COURSES.keys() | {f'pcb-{lab}' for lab in PCB_PRACTICES} | {
-    MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, AIC_RESULTS_SLUG,
+    MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, AIC_RESULTS_SLUG,
 }
 CONTENTS_VERSION = '20261211-shared-contents'
 esc = html.escape
@@ -138,7 +138,7 @@ class SearchTextParser(HTMLParser):
     VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
                  'link', 'meta', 'param', 'source', 'track', 'wbr'}
     SECTION_IDS = {'contact', 'research-interests', 'news', 'competitions', 'team', 'teaching',
-                   AIC_RESULTS_SLUG, CAR_RACE_SLUG, MOTOR_SELECTION_SLUG} | COURSES.keys() | PCB_PRACTICES.keys()
+                   AIC_RESULTS_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, MOTOR_SELECTION_SLUG} | COURSES.keys() | PCB_PRACTICES.keys()
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -265,6 +265,7 @@ def search_index(papers, reviews, patents, projects, homepage, news_content, com
         ('contact', 'Contact · 联系方式', 'Contact', '联系 联系方式 邮箱 邮件 地址 办公室'),
         ('competitions', 'Student Competitions · 指导学生竞赛', 'Teaching',
          '比赛 竞赛 学生 团队 指导教师 成果 图片 数控机床装调与技术改造 吴雨清 宗德宁 邝伟源 魏胜 李森 全国大学生智能汽车竞赛'),
+        (CNC_COMPETITION_SLUG, 'CNC 2027 · 数控机床装调与技术改造', 'Teaching', '职业院校技能大赛 FANUC 数控机床'),
         (CAR_RACE_SLUG, CAR_RACE_TITLE, 'Teaching', '全国大学生智能汽车竞赛 智能车 备赛 赛题'),
         (MOTOR_SELECTION_SLUG, MOTOR_SELECTION_TITLE, 'Teaching', '自动控制 电机 关节 轮毂 扭矩 转速 轮腿机器人'),
         ('news', 'News · 最新动态', 'News', '新闻 动态 消息'),
@@ -291,7 +292,7 @@ def search_index(papers, reviews, patents, projects, homepage, news_content, com
             emails = re.findall(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}', text)
             if emails:
                 description = ' · '.join(emails) + ' · ' + text
-        if block in COURSES or block == CAR_RACE_SLUG:
+        if block in COURSES or block in {CAR_RACE_SLUG, CNC_COMPETITION_SLUG}:
             url = 'teaching/' + block + '/'
         elif block == MOTOR_SELECTION_SLUG:
             url = f'{MOTOR_SELECTION_ROUTE}/'
@@ -665,11 +666,14 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         course_assets += f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
     elif source in CONTENTS_SOURCES:
         contents_class = ' contents-page'
-        title_in_chinese = source in {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG} or slug.startswith(f'{PCB_COURSE_ROUTE}/')
+        title_in_chinese = source in {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG} or slug.startswith(f'{PCB_COURSE_ROUTE}/')
         content = with_page_contents(content, '目录' if title_in_chinese else 'On this page')
         course_assets += (f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
                           f'\n    <script src="{prefix}assets/page-contents.js?v={CONTENTS_VERSION}" defer></script>')
     lesson_assets = ''
+    if source == CNC_COMPETITION_SLUG:
+        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/cnc-reader.css?v=20261217">'
+                         f'\n    <script src="{prefix}assets/cnc-reader.js?v=20261217" defer></script>')
     if source == MOTOR_SELECTION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={MOTOR_PURCHASE_VERSION}">'
                          f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>'
@@ -1063,7 +1067,7 @@ def main():
         homepage, car_race_content, f'teaching/{CAR_RACE_SLUG}', CAR_RACE_TITLE,
         'Rules, a wheel-legged robot design, and a six-week preparation plan for Dragon Gate Leap in the 22nd intelligent car race.',
         source=CAR_RACE_SLUG, back=(f'teaching/#{CAR_RACE_SLUG}', 'Teaching')))
-    teaching_content += '\n' + car_race_content
+    teaching_content += '\n' + cnc_content + '\n' + car_race_content
     control_lectures = load_control_lectures()
     for course_id, (title, _) in COURSES.items():
         course_content = (ROOT / 'data' / (course_id + '.html')).read_text()

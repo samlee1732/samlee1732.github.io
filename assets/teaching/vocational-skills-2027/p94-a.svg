@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" xml:lang="zh-CN">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5" stroke="#525252" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="ticks" width="8" height="25" patternUnits="userSpaceOnUse">
+      <path d="M1 0V25" stroke="#202020" stroke-width="1.8"/>
+    </pattern>
+    <pattern id="screw" width="42" height="32" patternUnits="userSpaceOnUse" x="848" y="184">
+      <path d="M-1 1H9L14 6H26L31 1H43M-1 26H12L17 31H29L34 26H43M9 1 -13 31M31 1 12 26M51 1 29 31"
+            fill="none" stroke="#202020" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <g stroke="#171717" stroke-width="2.5" fill="none" stroke-linejoin="round">
+    <rect x="18" y="17" width="180" height="239"/>
+    <rect x="198" y="93" width="22" height="49"/>
+    <path d="M220 117.5H263"/>
+    <rect x="263" y="93" width="22" height="49"/>
+    <rect x="285" y="17" width="202" height="239"/>
+    <rect x="263" y="183" width="22" height="49"/>
+    <rect x="487" y="183" width="22" height="49"/>
+    <path d="M263 207.5H257Q239 207.5 239 225.5V389Q239 405 255 405H263"/>
+    <rect x="285" y="282" width="202" height="287"/>
+    <rect x="263" y="380.5" width="22" height="49"/>
+    <rect x="263" y="479.5" width="22" height="49"/>
+    <rect x="487" y="430" width="22" height="49"/>
+    <path d="M487 105H643Q672 105 672 134V228M509 207.5H579Q594 207.5 594 221V228"/>
+    <rect x="580" y="228" width="28" height="25"/>
+    <rect x="658" y="228" width="28" height="25"/>
+    <rect x="553" y="253" width="183" height="105"/>
+    <path d="M629 253V358"/>
+    <path d="M736 297H763V315H736"/>
+    <rect x="763" y="149" width="30" height="209"/>
+    <path d="M763 149H793V173H763ZM763 225H793V261H763ZM763 331H793V358H763Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M763 160H793M763 173H793M763 187H793M763 201H793M763 215H793M763 229H793M763 243H793M763 257H793M763 271H793M763 285H793M763 299H793M763 313H793M763 327H793M763 341H793" stroke-width="1.25"/>
+    <rect x="793" y="184" width="383" height="32" fill="url(#screw)" stroke="none"/>
+    <path d="M1176 185V213"/>
+    <rect x="822" y="99" width="356" height="77"/>
+    <rect x="846" y="124" width="308" height="27" fill="url(#ticks)" stroke-width="1"/>
+    <rect x="982" y="124" width="36" height="27" fill="#343434"/>
+    <rect x="970" y="176" width="60" height="76" fill="#fff"/>
+    <path d="M509 454.5H809M974 454.5H984Q1000 454.5 1000 438.5V151" stroke-width="8"/>
+    <rect x="809" y="403" width="165" height="103" stroke="none" fill="#272727"/>
+  </g>
+  <g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="30" fill="#151515">
+    <text x="34" y="62">控制单元</text>
+    <text x="311" y="62">伺服放大器</text>
+    <text x="296" y="326">分离型检测器</text>
+    <text x="296" y="364">接口</text>
+    <g text-anchor="middle">
+      <text x="682" y="316">电动机</text>
+      <text x="936" y="83">直线尺</text>
+      <text x="891.5" y="466" font-size="33" fill="#fff">检测器</text>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="600">
+      <text x="49" y="152">COP10A</text>
+      <text x="297" y="128">COP10B</text>
+      <text x="297" y="218">COP10A</text>
+      <text x="297" y="416">COP10B</text>
+      <text x="297" y="515">COP10A</text>
+      <text x="475" y="465" text-anchor="end">JF10x</text>
+      <text x="591" y="316" text-anchor="middle">PC</text>
+    </g>
+  </g>
+</svg>

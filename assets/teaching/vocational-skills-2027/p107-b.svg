@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 252" width="1240" height="252" role="img" aria-labelledby="title description" lang="zh-CN">
+  <title id="title">基准点式参考点建立</title>
+  <desc id="description">电机远离参考点方向移动两圈以上，关机。开机，按照设定的回零方向移动机床。即将到达期望的参考点位置时，使用手轮进行位置微调。</desc>
+  <g stroke="#151515" stroke-width="2.5" fill="#d9d9d9" stroke-linejoin="round">
+    <path d="M138 14H318Q330 14 330 26V104Q330 116 318 116H206L186 207L172 116H138Q126 116 126 104V26Q126 14 138 14Z"/>
+    <path d="M562 14H734Q746 14 746 26V79Q746 91 734 91H724L713 195L675 91H562Q550 91 550 79V26Q550 14 562 14Z"/>
+    <path d="M908 40H1112Q1124 40 1124 52V124Q1124 136 1112 136H994L968 202L943 136H908Q896 136 896 124V52Q896 40 908 40Z"/>
+  </g>
+  <g fill="#111" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="22" text-anchor="middle">
+    <text x="228" y="46"><tspan>电机远离参考点</tspan><tspan x="228" dy="26">方向移动两圈以</tspan><tspan x="228" dy="26">上，关机</tspan></text>
+    <text x="648" y="46"><tspan>开机，按照设定的</tspan><tspan x="648" dy="26">回零方向移动机床</tspan></text>
+    <text x="1010" y="69"><tspan>即将到达期望的参</tspan><tspan x="1010" dy="26">考点位置时，使用</tspan><tspan x="1010" dy="26">手轮进行位置微调</tspan></text>
+    <text x="495" y="155" font-size="27" font-weight="700">工作台</text>
+  </g>
+  <g stroke="#252525" stroke-width="1.5" stroke-linejoin="round">
+    <path fill="#777" d="M330 186H638V222H330Z"/>
+    <path fill="#353535" d="M330 186L352 164H660L638 186Z"/>
+    <path fill="#a7a7a7" d="M638 186L660 164V200L638 222Z"/>
+  </g>
+  <g stroke="#101010" fill="none">
+    <path stroke-width="4" d="M2 222H1164"/>
+    <circle cx="1092" cy="222" r="25" stroke-width="3"/>
+    <circle cx="1092" cy="222" r="21" stroke-width="1.5"/>
+    <path d="M1092 197V247" stroke-width="4"/>
+  </g>
+  <path d="M1158 210V234L1238 222Z" fill="#131313"/>
+</svg>

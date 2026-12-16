@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-labelledby="title description" lang="zh-CN">
+  <title id="title">NC数据输出功能</title>
+  <desc id="description">SYSTEM、扩展软键、所有IO、扩展软键、全部数据、(操作)、输出。文本数据，SRAM数据、用户文件。</desc>
+  <defs>
+    <marker id="arrow" orient="auto" refX="9" refY="5" markerWidth="10" markerHeight="10" viewBox="0 0 10 10">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#191919" stroke-width="1.25"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#191919" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M62 94H99"/><path d="M132 94H173"/><path d="M254 94H290"/>
+    <path d="M324 94H369"/><path d="M453 94H489"/><path d="M561 94H601"/>
+    <path d="M681 94L757 43"/><path d="M681 94L757 166"/>
+  </g>
+  <g fill="#252525">
+    <rect x="6" y="61" width="56" height="66"/>
+    <rect x="101" y="61" width="31" height="66"/>
+    <rect x="174" y="61" width="80" height="66"/>
+    <rect x="292" y="61" width="32" height="66"/>
+    <rect x="370" y="61" width="83" height="66"/>
+    <rect x="490" y="61" width="71" height="66"/>
+    <rect x="602" y="61" width="79" height="66"/>
+  </g>
+  <g stroke="#fff" stroke-width="1.7" fill="none" stroke-linejoin="round">
+    <rect x="16" y="71" width="36" height="28" rx="3"/>
+    <path d="M29 77L34 72L46 84L34 96L29 91"/>
+  </g>
+  <g fill="#fff">
+    <path d="M110 82L123 94L110 106Z M301 82L314 94L301 106Z"/>
+    <path d="M202 110H226L214 121Z M513 110H537L525 121Z M630 110H654L642 121Z"/>
+  </g>
+  <g fill="#dcdcdc" stroke="#bbb" stroke-width="1">
+    <rect x="759" y="6" width="192" height="80"/>
+    <rect x="759" y="129" width="192" height="105"/>
+  </g>
+  <g font-family="Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="23" text-anchor="middle" fill="#fff">
+    <text x="34" y="118" font-size="12">SYSTEM</text>
+    <text x="214" y="88" font-size="21">所有IO</text>
+    <text x="411" y="88">全部<tspan x="411" dy="25">数据</tspan></text>
+    <text x="525" y="88" font-size="21">(操作)</text>
+    <text x="641" y="88">输出</text>
+    <g fill="#111" text-decoration="underline">
+      <text x="855" y="54">文本数据</text>
+      <text x="855" y="176">SRAM数据</text>
+      <text x="855" y="205">用户文件</text>
+    </g>
+  </g>
+</svg>
