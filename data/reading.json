@@ -764,6 +764,9 @@
     "source": "https://doi.org/10.3929/ethz-c-000810469",
     "sourceLabel": "Publication Page",
     "note": "1. 项目想法：\n让机器人递出的工具能被接收者拿来直接使用。同一把羊角锤可以敲钉子，也可以起钉，任务决定适合的接触部位与方向，人的实时手型进一步决定应选择哪一种递交姿态。\n\n2. 项目需求：\n对每个物体和任务保留多个合理的人手–物体交互方式。把生成的手型和工具关系定位到真实物体坐标系，再用机器人机载相机观察接收者，处理手型差异与递交过程中手的位置变化。\n\n3. 创新点：\n3.1 多假设生成。给定物体观测与任务说明，用视觉语言模型生成多张手与工具的交互图像。结合深度与手部姿态估计，将每个假设恢复为可与真实工具对齐的三维相对变换。\n3.2 实时选择与跟随。递交开始时，按手指关节构型的相似度选择最匹配的假设。执行时把选定的相对变换锚定在人的实时手部位姿上，持续更新机器人末端目标。\n\n4. 目前工作/实机 Demo：\n作者先单独评估交互假设生成，再将完整系统部署在带机械臂的移动机器人上。12 名参与者体验了 5 种任务–物体组合，10 人认为递交姿态比 AFT-Handover 基线更符合指定任务。按录像分类，两种方法各完成 60 次试验，其中拿到即可使用的递交从 6 次增至 16 次。前一项是参与者的比较判断，后一项是试验观察结果。",
+    "createdAt": "2026-12-12T06:00:05Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/34-2026-C-CoRL-ScheidemannGENESISHandover-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf",
+    "tag": "J2-ZhQ",
     "images": [
       {
         "path": "assets/reading/754fcbac8b5d93a9e82e5121742df7c511b807d1c433d7300e60e670298ca5e6.webp",
@@ -771,9 +774,7 @@
         "width": 1146,
         "height": 534
       }
-    ],
-    "createdAt": "2026-12-12T06:00:05Z",
-    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/34-2026-C-CoRL-ScheidemannGENESISHandover-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
+    ]
   },
   {
     "id": "openai-dactyl-in-hand-manipulation-ijrr-2019",
