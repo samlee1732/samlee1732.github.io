@@ -741,6 +741,9 @@
     "source": "https://doi.org/10.1109/IROS51168.2021.9636043",
     "sourceLabel": "Publication Page",
     "note": "1. 项目想法：\n把物体识别放在机器人手上处理，缩短从指尖看见目标到抓取闭合的时间。\n2. 项目需求：\n五路指尖相机同步采集时，需要限制机器人总线的图像带宽，并为快速接物与人机交接提供低延迟目标位置。\n3. 创新点：\n3.1 将五枚微型相机集成到软手指尖，在手内 FPGA 上部署资源受限的编码器–解码器 CNN，执行逐像素物体分割。\n3.2 以分割掩码生成局部检测和定位信息，再传给抓取控制器，降低原始视频传输负担。板上 CNN 推理吞吐量为 3.58 GOPS。\n4. 目前工作/实机 Demo：\n4.1 在 ARMAR-6 上接住下落直尺，报告系统响应中位数为 154 ms。\n4.2 电钻从人手交接到机器人的 10 次试验成功 9 次，并展示了从杯中精细抓取和操作铅笔。",
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/2021-C-IROS-HundhausenFastReactiveGrasping-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf",
+    "tag": "J3-WeiG",
     "images": [
       {
         "path": "assets/reading/68085d398a8cd77557f5d9bc7fc0f5ae60b61f1a65cb1e530e641d1e08417175.webp",
@@ -748,9 +751,7 @@
         "width": 901,
         "height": 505
       }
-    ],
-    "createdAt": "2026-12-12T04:56:49Z",
-    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/2021-C-IROS-HundhausenFastReactiveGrasping-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
+    ]
   },
   {
     "id": "genesis-handover-corl-2026",
