@@ -365,6 +365,9 @@
     "source": "https://institute-tue.ellis.eu/en/projects/minsight-learning-based-tactile-sensing-for-robotics",
     "sourceLabel": "Project Page",
     "note": "1. 项目想法：\n把 Insight 缩小到人类指尖量级，让安装在灵巧手上的单目柔性指尖实时输出接触位置和分布式三维力。\n2. 项目需求：\n紧凑结构仍要覆盖侧面接触，并让法向和切向载荷都形成可读的图像变化。推理速度需要满足实时触觉闭环。\n3. 创新点：\n3.1 使用集成骨架的柔性外壳、微型相机以及带准直结构的 RGB 灯环，保持曲面感知的同时把体积缩小到 Insight 的约五分之一。\n3.2 优化输入图像分辨率与推理流程，从图像预测沿传感器表面的力向量图，在树莓派 4B 上实现 60 Hz 更新。\n4. 目前工作/实机 Demo：\n4.1 台架标定的平均绝对力误差为 0.07 N，接触位置误差为 0.6 mm。\n4.2 三自由度机械手依靠触觉闭环跟随移动的人指，并在软弹性体样品中区分是否埋有硬块，二分类准确率为 98%。",
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/17-2023-J-AIS-AndrussowMinsight-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf",
+    "tag": "J1-LiS",
     "images": [
       {
         "path": "assets/reading/db6440ead7542967b66ecf14130ec14e4011d5a2565248edbb3a450f2fe3cde1.webp",
@@ -372,9 +375,7 @@
         "width": 1153,
         "height": 734
       }
-    ],
-    "createdAt": "2026-12-12T04:56:49Z",
-    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/17-2023-J-AIS-AndrussowMinsight-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
+    ]
   },
   {
     "id": "anyrotate-corl-2024",
