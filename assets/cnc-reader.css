@@ -5,15 +5,31 @@
 }
 .paper-back { margin-bottom: 18px; }
 .page-contents { color: #544e5a; font-size: 14px; }
-.page-contents a { display: flex; align-items: baseline; gap: 10px; line-height: 1.45; padding: 6px 8px; }
+.page-contents [data-page-contents] > ul { overflow-y: auto; }
+.page-contents [data-page-contents] > ul > li + li { border-top: 1px solid var(--contents-border); }
+.page-contents .contents-group > summary { padding: 8px 7px; line-height: 1.5; gap: 4px; }
+.contents-group > summary:hover, .contents-group:has(a[aria-current]) > summary { color: var(--accent); }
+.contents-group > summary::after { font-size: 12px; }
+.page-contents .contents-group > ul { padding: 0 0 4px 10px; }
+.page-contents a { display: flex; align-items: baseline; gap: 8px; line-height: 1.45; padding: 5px 6px; }
 .page-contents .folio { flex: none; min-width: 3ch; font-variant-numeric: tabular-nums; text-align: right; color: var(--accent); }
 .page-contents a[aria-current] .folio { font-weight: bold; }
 @media (min-width: 961px) {
   .page-with-contents { grid-template-columns: 230px minmax(0, 1fr); gap: clamp(20px, 2vw, 32px); }
+  .page-contents [data-page-contents] > ul {
+    max-height: calc(100dvh - var(--header-offset, var(--header-height)) - 80px);
+  }
 }
 @media (max-width: 960px) {
   .page-contents { position: sticky; top: var(--header-offset, var(--header-height)); z-index: 3; }
-  .page-contents ul { max-height: calc(90dvh - var(--header-offset, var(--header-height)) - 46px); overflow-y: auto; }
+  .page-contents [data-page-contents] > summary, .reader-mode { scroll-margin-top: -17px; }
+  /* Expanding the directory must not push the current page below the reading position. */
+  .page-contents:has([data-page-contents][open]) { border-radius: 9px 9px 0 0; }
+  .page-contents [data-page-contents] > ul {
+    position: absolute; inset-inline: -1px; top: 100%;
+    max-height: calc(100dvh - var(--header-offset, var(--header-height)) - 112px);
+    background: #faf6f9; border: 1px solid var(--contents-border); border-radius: 0 0 9px 9px;
+  }
   .page-contents a { padding-block: 10px; }
   .sheet { scroll-margin-top: 39px; }
 }

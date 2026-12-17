@@ -68,6 +68,7 @@ class PageContentsParser(HTMLParser):
         super().__init__()
         self.entries = []
         self.section_anchors = {}
+        self.group_titles = {}
         self.heading = None
 
     def handle_starttag(self, tag, attrs):
@@ -80,6 +81,8 @@ class PageContentsParser(HTMLParser):
             self.section_anchors[heading_id] = anchor
         if 'data-contents-exclude' in attrs:
             return
+        if attrs.get('data-contents-group'):
+            self.group_titles[anchor] = attrs['data-contents-group']
         label = attrs.get('data-contents-label')
         subsection = tag == 'h3' or 'data-contents-subsection' in attrs
         if label:
@@ -106,16 +109,22 @@ def with_page_contents(content, title):
     for anchor, label, subsection in parser.entries:
         target = parser.section_anchors.get(anchor, anchor)
         link = f'<a href="#{esc(target)}">{esc(label)}</a>'
-        if subsection and groups:
+        if anchor in parser.group_titles:
+            # A directory-only heading groups pages without adding a heading to the printed sheet.
+            groups.append((None, [link], parser.group_titles[anchor]))
+        elif subsection and groups:
             groups[-1][1].append(link)
         else:
-            groups.append((link, []))
+            groups.append((link, [], None))
     if not groups:
         raise ValueError('A page with a chapter directory must have at least one entry.')
     items = []
-    for link, children in groups:
+    for link, children, group_title in groups:
         nested = '<ul>' + ''.join(f'<li>{child}</li>' for child in children) + '</ul>' if children else ''
-        items.append(f'              <li>{link}{nested}</li>')
+        if group_title:
+            items.append(f'              <li><details class="contents-group" open><summary>{esc(group_title)}</summary>{nested}</details></li>')
+        else:
+            items.append(f'              <li>{link}{nested}</li>')
     item_markup = '\n'.join(items)
     return f'''      <div class="page-with-contents">
         <nav class="page-contents" aria-label="{esc(title)}">
@@ -668,12 +677,13 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         contents_class = ' contents-page'
         title_in_chinese = source in {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG} or slug.startswith(f'{PCB_COURSE_ROUTE}/')
         content = with_page_contents(content, '目录' if title_in_chinese else 'On this page')
+        script_version = '20261217-projects' if source == CNC_COMPETITION_SLUG else CONTENTS_VERSION
         course_assets += (f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
-                          f'\n    <script src="{prefix}assets/page-contents.js?v={CONTENTS_VERSION}" defer></script>')
+                          f'\n    <script src="{prefix}assets/page-contents.js?v={script_version}" defer></script>')
     lesson_assets = ''
     if source == CNC_COMPETITION_SLUG:
-        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/cnc-reader.css?v=20261217">'
-                         f'\n    <script src="{prefix}assets/cnc-reader.js?v=20261217" defer></script>')
+        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/cnc-reader.css?v=20261217-projects">'
+                         f'\n    <script src="{prefix}assets/cnc-reader.js?v=20261217-projects" defer></script>')
     if source == MOTOR_SELECTION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={MOTOR_PURCHASE_VERSION}">'
                          f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>'

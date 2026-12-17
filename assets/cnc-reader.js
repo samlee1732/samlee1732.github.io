@@ -4,6 +4,7 @@
   const reader = document.querySelector('.cnc-reader');
   if (!reader) return;
   const contents = document.querySelector('[data-page-contents]');
+  contents.lang = reader.lang;
   for (const link of contents.querySelectorAll('a')) {
     const [page, topic] = link.textContent.split('　');
     if (!topic) continue;
@@ -12,6 +13,27 @@
     number.textContent = page;
     link.replaceChildren(number, ' ' + topic);
   }
+
+  // Follow the current sheet within the directory without scrolling the document.
+  const list = contents.querySelector(':scope > ul');
+  function revealCurrent() {
+    if (!contents.open) return;
+    const current = list.querySelector('a[aria-current="location"]');
+    if (!current) return;
+    const group = current.closest('.contents-group');
+    if (group) group.open = true;
+    const bounds = list.getBoundingClientRect();
+    const item = current.getBoundingClientRect();
+    if (item.top < bounds.top || item.bottom > bounds.bottom) {
+      const heading = group?.getBoundingClientRect().top ?? item.top;
+      list.scrollTop += Math.max(heading - bounds.top, item.bottom - bounds.bottom);
+    }
+  }
+  new MutationObserver(revealCurrent).observe(list, {
+    attributes: true, subtree: true, attributeFilter: ['aria-current'],
+  });
+  contents.addEventListener('toggle', revealCurrent);
+  revealCurrent();
 
   // Keep the current page in view when switching from the printed layout to larger text.
   const toggle = document.createElement('button');
