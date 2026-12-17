@@ -276,6 +276,9 @@
     "source": "https://digit.ml/",
     "sourceLabel": "Project Page",
     "note": "1. 项目想法：\n在一枚半球柔性指尖内同时感知接触几何、受力、振动、温度等信息，并让指尖直接处理部分信号以缩短动作延迟。\n2. 项目需求：\n光学系统需要覆盖曲面和微小压痕，动态信号需要更高采样率，指端计算、电路和弹性层还要能装入同一模块。\n3. 创新点：\n3.1 在柔性表面沉积薄银反光层，并定制超广角镜头观察多方向接触。结合压力、惯性、振动和其他传感通道获取时域信息。\n3.2 集成端侧神经网络加速器，允许低延迟感知直接驱动机器人手作出撤回动作。\n4. 目前工作/实机 Demo：\n4.1 指尖样机在实验中分辨 7 μm 的空间细节。报告的法向力和剪切力分辨率分别为 1.01 mN 和 1.27 mN，并测到最高 10 kHz 的振动。\n4.2 实机触碰撤回演示中，文中对照条件下从事件到动作的延迟由外部计算的 6 ms 降至端侧的 1.2 ms。",
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/13-2024-P-arXiv-LambetaDigit360-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf",
+    "tag": "J1-LiS",
     "images": [
       {
         "path": "assets/reading/dfcd14a59f9419cad4efa5f0d24119ea82aa13877532e106d45295bed1497602.webp",
@@ -283,9 +286,7 @@
         "width": 1239,
         "height": 706
       }
-    ],
-    "createdAt": "2026-12-12T04:56:49Z",
-    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/13-2024-P-arXiv-LambetaDigit360-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
+    ]
   },
   {
     "id": "genforce-cross-sensor-force-sensing-2026",
