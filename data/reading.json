@@ -232,6 +232,9 @@
     "source": "https://www.mdpi.com/1424-8220/17/12/2762",
     "sourceLabel": "Publication Page",
     "note": "1. 项目想法：\n在软凝胶外覆反光薄膜，让内部相机观察接触形成的压痕。由压痕形状恢复物体表面，从凝胶的面内变形推断受力和滑移。\n2. 项目需求：\n指端传感器需要同时识别接触区域、细微纹理和抓握状态。光照、反光膜和标定条件需保持可控，软表面也要能贴合不同几何形状。\n3. 创新点：\n3.1 多方向彩色照明把表面方向转成颜色变化。用已知球体标定颜色与表面梯度的对应关系，再将梯度积分为深度。\n3.2 追踪表面标记在接触过程中的位移，利用不同区域的变形差别识别切向力、扭矩和局部初始滑移。\n4. 目前工作/实机 Demo：\n4.1 文中对三类未见接触件开展力与扭矩测量对照，报告各力分量的 R² 高于 0.9，同时指出误差仍受接触几何和训练样本覆盖影响。\n4.2 综述了 GelSight 在织物纹理识别、物体硬度推断、抓取滑移检测和 USB 插接中的实机应用。",
+    "createdAt": "2026-12-12T04:56:49Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/11-2017-J-Sensors-YuanGelSight-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf",
+    "tag": "J1-LiS",
     "images": [
       {
         "path": "assets/reading/875388d67eccc840ec4714439f7b61c7f33ddbe570605cac707ed82027525890.webp",
@@ -239,9 +242,7 @@
         "width": 1049,
         "height": 302
       }
-    ],
-    "createdAt": "2026-12-12T04:56:49Z",
-    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/11-2017-J-Sensors-YuanGelSight-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
+    ]
   },
   {
     "id": "digit-compact-tactile-sensor-2020",
