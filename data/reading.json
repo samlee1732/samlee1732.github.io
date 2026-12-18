@@ -787,6 +787,9 @@
     "source": "https://doi.org/10.1177/0278364919887447",
     "sourceLabel": "Publication Page",
     "note": "1. 项目想法：\n用强化学习训练 Dactyl，让 Shadow Dexterous Hand 在保持物体不掉落的同时，连续把物体转到给定朝向。策略在仿真中从零学习，再迁移到真实灵巧手。\n\n2. 项目需求：\n五指要在摩擦、尺寸、质量以及传感状态存在偏差时完成协同动作。用三台 RGB 相机训练独立的物体位姿估计模块，并采集五个指尖的位置，使控制策略能够用实机可获得的观测运行。\n\n3. 创新点：\n3.1 带记忆的控制。Actor 的 LSTM 接收五个指尖的位置、物体位置和相对目标朝向，输出各驱动关节的相对位置目标，每个动作维度离散为 11 档。PPO 的价值网络在训练时使用额外的仿真状态，部署时只执行策略网络。\n3.2 仿真到实机。对摩擦、物体尺寸及外观等物理和视觉因素做域随机化，使用与 OpenAI Five 同源的分布式 PPO 系统进行训练。独立训练的视觉网络向控制策略提供实机物体位姿估计。\n\n4. 目前工作/实机 Demo：\n在真实 Shadow Hand 上演示方块与棱柱重定向。策略自主学出了交替换指、多指协调以及借助重力调整姿态等动作。方块视觉试验中，单次最多达到 46 个连续目标，10 次试验的中位数为 11.5。IJRR 于 2019 年在线发表，刊于 2020 年卷期。",
+    "createdAt": "2026-12-12T06:00:05Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/35-2020-J-IJRR-AndrychowiczLearningDexterousInHandManipulation-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf",
+    "tag": "J2-ZhQ",
     "images": [
       {
         "path": "assets/reading/831e0acc7756205ad5496d214b0b93dd3b638ebc69167a66287b2acf2e0752c3.webp",
@@ -794,9 +797,7 @@
         "width": 1197,
         "height": 576
       }
-    ],
-    "createdAt": "2026-12-12T06:00:05Z",
-    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/35-2020-J-IJRR-AndrychowiczLearningDexterousInHandManipulation-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
+    ]
   },
   {
     "id": "tactile-skin-in-hand-translation-icra-2025",
