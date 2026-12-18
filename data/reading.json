@@ -810,6 +810,9 @@
     "source": "https://jessicayin.github.io/tactile-skin-rl/",
     "sourceLabel": "Project Page",
     "note": "1. 项目想法：\n让多指手通过协调换指，使工具沿掌面可控滑动，在手内完成平移。把学习动作策略和从有限传感信号推断物体状态分为两个阶段。\n\n2. 项目需求：\n将 ReSkin 贴在 Allegro Hand 掌面，用 16 个触觉单元取得法向和两个切向信号。仿真和实机采用一致的阈值编码，法向取 0 或 1，两个切向各自取 −1、0 或 +1，以保留剪切方向并减少模拟误差的影响。\n\n3. 创新点：\n3.1 先学习控制。将物体位置、速度、尺寸、质量、质心和摩擦系数等仿真特权信息，经 256 → 128 → 8 的 MLP 编成隐变量 z_t。z_t 与关节位置和历史动作等本体观测拼接，通过 512 → 256 → 128 的共享 MLP。动作头输出 16 维动作分布的均值，对应 PD 控制器的关节位置目标，价值头输出标量状态价值。层宽来自作者公开配置。\n3.2 再学习状态估计。冻结已训练的控制策略，用带时间信息的触觉和本体输入训练 Transformer 编码器，同时对齐特权隐变量与教师动作。部署时用编码器输出替代仿真特权信息，实现零样本 sim-to-real。\n\n4. 目前工作/实机 Demo：\n作者在掌面装有 ReSkin 的四指 Allegro Hand 上进行了约 190 次运行测试，改变了物体形状、质心和手掌倾角。含法向和两个有符号切向的策略，相比仅用法向、仅用切向或仅用本体状态的基线，展示了更好的手内平移和适应性。",
+    "createdAt": "2026-12-12T06:00:05Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/36-2025-C-ICRA-YinTactileInHandTranslation-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf",
+    "tag": "J2-ZhQ",
     "images": [
       {
         "path": "assets/reading/f2050601232283e21b05f3bea22d10545f064c3857319896df6f263f293b687f.webp",
@@ -817,9 +820,7 @@
         "width": 1029,
         "height": 729
       }
-    ],
-    "createdAt": "2026-12-12T06:00:05Z",
-    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/36-2025-C-ICRA-YinTactileInHandTranslation-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
+    ]
   },
   {
     "id": "tac2motion-humanoids-workshop-2025",
