@@ -98,6 +98,12 @@
 }
 .hand-entry-body h3 { margin: .1em 0 .25em; font-size: 1.04em; line-height: 1.35; }
 .hand-entry-body p { margin: 0; }
+.hand-entry-body .hand-origin {
+  margin: 0 0 .4em;
+  color: var(--muted);
+  font-size: .88em;
+}
+.hand-origin strong { margin-inline-end: .35em; font-weight: 650; }
 .hand-date {
   display: flex;
   flex-wrap: wrap;
