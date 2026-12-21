@@ -29,3 +29,33 @@
 .vitacleap-manual td { padding: .45em .6em; border: 1px solid #e8e2eb; text-align: start; vertical-align: top; }
 .vitacleap-manual th { background: #faf6f9; color: #302c38; }
 .vitacleap-manual th:first-child { width: 39%; }
+
+.vitacleap-manual [data-verification="pending"] {
+  --verification-background: #f2f2f4;
+  --verification-border: #dbdbe1;
+}
+.vitacleap-manual [data-verification="confirmed"] {
+  --verification-background: #fff4cf;
+  --verification-border: #e9d598;
+}
+.vitacleap-manual .vitacleap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4em .6em;
+  margin: .9em 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .87em;
+}
+.vitacleap-legend [data-verification],
+.vitacleap-status {
+  border: 1px solid var(--verification-border);
+  background: var(--verification-background);
+}
+.vitacleap-legend [data-verification] { padding: .14em .58em; border-radius: 5px; }
+.vitacleap-status { margin: .7em 0 1.05em; padding: .85em 1em; border-radius: 8px; }
+.vitacleap-manual .vitacleap-status-label { margin-bottom: .55em; color: #302c38; font-size: .88em; font-weight: 700; }
+.vitacleap-status > h3:first-of-type { margin-top: .65em; }
+.vitacleap-status > :last-child { margin-bottom: 0; }
+.vitacleap-status pre { border-color: var(--verification-border); background: rgb(255 255 255 / .6); }

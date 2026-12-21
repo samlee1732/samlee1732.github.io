@@ -704,7 +704,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
         lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261214-reading-tags"></script>'
     elif source == VITACLEAP_SOURCE:
-        lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/vitacleap-manual.css">'
+        lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/vitacleap-manual.css?v=20261221-verification">'
     return f'''<!doctype html>
 <html lang="{language}"{html_class}>
   <head>

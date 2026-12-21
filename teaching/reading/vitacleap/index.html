@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../../../assets/styles.css?v=20261124-smartcar-guide">
     <link rel="stylesheet" href="../../../assets/page-contents.css?v=20261211-shared-contents">
     <script src="../../../assets/page-contents.js?v=20261211-shared-contents" defer></script>
-    <link rel="stylesheet" href="../../../assets/vitacleap-manual.css">
+    <link rel="stylesheet" href="../../../assets/vitacleap-manual.css?v=20261221-verification">
     <script src="../../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../../assets/visits.js" defer></script>
   </head>
@@ -74,9 +74,15 @@
           <article class="publications vitacleap-manual" aria-labelledby="vitacleap-title">
             <h1 id="vitacleap-title">ViTacLEAP · CM5 操作指南</h1>
             <p>运动控制、摄像头检测和力预测均使用 <code>force-predict</code> Conda 环境。需要从另一台电脑操作时，可直接查看 <a href="#ssh">SSH 远程连接</a>。</p>
+            <ul class="vitacleap-legend" aria-label="验证状态图例">
+              <li>验证状态</li>
+              <li data-verification="pending">待确认</li>
+              <li data-verification="confirmed">实测可用</li>
+            </ul>
 
-            <section id="read-only" aria-labelledby="read-only-title">
+            <section id="read-only" class="vitacleap-status" data-verification="pending" aria-labelledby="read-only-title">
               <h2 id="read-only-title">开机与电机只读验收</h2>
+              <p class="vitacleap-status-label">待确认</p>
               <h3>开机后打开终端</h3>
               <pre><code>conda activate force-predict
 cd /home/sendl/Documents/vitacleap_ws/LEAP_Hand_API-main/python</code></pre>
@@ -100,8 +106,9 @@ python simple_read_motor_data.py /dev/ttyUSB0 --ids 0</code></pre>
               <p><a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/#control-table-of-ram-area">ROBOTIS XC330-M288-T 寄存器与单位</a></p>
             </section>
 
-            <section id="motion" aria-labelledby="motion-title">
+            <section id="motion" class="vitacleap-status" data-verification="pending" aria-labelledby="motion-title">
               <h2 id="motion-title">运动例程</h2>
+              <p class="vitacleap-status-label">待确认</p>
               <p>先做只读验收，再逐轴检查、小范围回参考位，最后做基础手势。</p>
               <h3>预览命令</h3>
               <pre><code>python leap_motion_demo.py axis --id 1 --degrees 4
@@ -127,37 +134,40 @@ python leap_motion_demo.py gesture curl --port /dev/ttyUSB0 --execute</code></pr
 
             <section id="camera-force" aria-labelledby="camera-force-title">
               <h2 id="camera-force-title">摄像头检测与力预测</h2>
-              <p>在 CM5 桌面终端运行。单路验收时，USB 摄像头 YLX-4K-S858 对应 <code>/dev/video0</code>。同时接入多路时，先确认每根手指对应的采集设备。</p>
-              <h3>只看画面和 ArUco 检测</h3>
-              <pre><code>conda activate force-predict
-cd /home/sendl/Documents/vitacleap_ws/predict/cm5_force_predict
-v4l2-ctl --list-devices
-python aruco_camera.py --scan</code></pre>
-              <p><code>--list-devices</code> 列出相机及其节点。<code>--scan</code> 依次检查采集设备，进入预览后按 <kbd>N</kbd> 切换下一路。</p>
-              <p>画面会框出 ArUco 标记，终端会打印检测到的 ID。目标标记使用 <code>DICT_5X5_100</code> 字典，ID 为 42。按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出预览，释放摄像头后再启动预测。</p>
+              <p>在 CM5 桌面终端运行。开始前先退出正在使用摄像头的程序。</p>
 
               <h3 id="index-camera" data-contents-label="查看指定摄像头">连接四个摄像头时，如何单独查看指定摄像头的画面？</h3>
               <p><small>提问时间 <time datetime="2026-12-21T11:14+08:00">2026 年 12 月 21 日 11:14</time>（北京时间）</small></p>
-              <p>以食指摄像头为例。先退出正在使用摄像头的程序，再在上面的预测目录运行下列命令。第一条列出采集设备，第二条逐个检查并预览可用的摄像头。</p>
-              <pre><code>v4l2-ctl --list-devices
+              <div class="vitacleap-status" data-verification="confirmed">
+                <p class="vitacleap-status-label">实测可用 · 扫描与预览</p>
+                <pre><code>cd /home/sendl/Documents/vitacleap_ws/predict/cm5_force_predict
+conda activate force-predict
 python aruco_camera.py --scan</code></pre>
-              <p>本次 CM5 扫描确认 <code>0</code>、<code>2</code>、<code>4</code>、<code>6</code> 都能出图。如果 <code>--scan --camera 0</code> 卡住，按 <kbd>Ctrl+C</kbd> 退出，然后用上面的 <code>--scan</code> 命令打开预览。</p>
-              <p>点击预览窗口，按 <kbd>N</kbd> 切换下一路。保持灵巧手静止，轻触食指的柔性表面，观察哪路画面随之变化。记下画面左上角 <code>Camera</code> 后的数字，停在这一画面即可查看食指这一支摄像头。按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出。</p>
-              <p>一个摄像头可能列出多个 <code>/dev/videoN</code>。如果某个节点打不开，可以用 <code>v4l2-ctl -d /dev/video4 --list-formats-ext</code> 查看它支持的采集格式，其中 <code>4</code> 换成实际编号。</p>
-              <p>如果几路画面很相似，可以关闭预览，暂时只接食指摄像头，再通过设备列表确认它所用的 USB 端口。</p>
-              <p>重启或重新插拔可能会改变设备编号。确认食指对应的采集节点后，记下下列输出中指向该节点的 <code>by-path</code> 链接，并保持食指摄像头使用同一个 USB 端口及接法。下次可以用这个链接查到食指当前的 <code>videoN</code>。</p>
-              <pre><code>ls -l /dev/v4l/by-path/</code></pre>
-              <p><a href="https://www.kernel.org/doc/html/latest/userspace-api/media/v4l/open.html#v4l2-device-node-naming">Linux V4L2 设备节点说明</a></p>
+                <p>CM5 实测可进入预览。编号为 <code>0</code>、<code>2</code>、<code>4</code>、<code>6</code> 的 YLX-4K-S858 采集节点均能出图。</p>
+              </div>
+              <div class="vitacleap-status" data-verification="pending">
+                <p class="vitacleap-status-label">待确认 · 食指编号、单路启动与标记识别</p>
+                <p>点击预览窗口，按 <kbd>N</kbd> 切换下一路。保持灵巧手静止，轻触食指的柔性表面，观察哪路画面随之变化。记下左上角 <code>Camera</code> 后的数字，停在该画面即可查看食指摄像头。</p>
+                <p>如几路画面相似，可退出预览，暂时只接食指摄像头，再用 <code>v4l2-ctl --list-devices</code> 核对设备节点和 USB 端口。一个摄像头可能列出多个 <code>/dev/videoN</code>。可用 <code>v4l2-ctl -d /dev/video4 --list-formats-ext</code> 查看采集格式，其中 <code>4</code> 换成实际编号。</p>
+                <p>重启或重新插拔可能会改变编号。确认食指对应的采集节点后，可记下指向该节点的 <code>by-path</code> 链接，保持摄像头使用同一个 USB 端口和接法。</p>
+                <pre><code>ls -l /dev/v4l/by-path/</code></pre>
+                <p>现有脚本曾在运行 <code>--scan --camera 0</code> 时卡住。可按 <kbd>Ctrl+C</kbd> 退出，再用全量扫描打开预览。单路启动的代码改法待在 CM5 上验证。</p>
+                <p>脚本检测到 ArUco 标记后会在画面中框出标记，并在终端打印 ID。目标标记使用 <code>DICT_5X5_100</code> 字典，ID 为 42。按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出预览，释放摄像头后再启动预测。</p>
+                <p><a href="https://www.kernel.org/doc/html/latest/userspace-api/media/v4l/open.html#v4l2-device-node-naming">Linux V4L2 设备节点说明</a></p>
+              </div>
 
               <h3>用摄像头实时预测力</h3>
-              <pre><code>python predict_force_camera.py</code></pre>
-              <p>直接运行会使用已绑定的摄像头和训练好的模型。更换设备时，先确认 USB 采集节点，再用 <code>--camera</code> 加实际编号重新绑定。</p>
-              <ol>
-                <li>让摄像头稳定拍到 ID 42，卸掉测力结构上的外力。</li>
-                <li>点击摄像头画面，按一次空格，保持空载直到收满 20 个有效帧。</li>
-                <li>看到 <strong>Target OK</strong> 后再施力。画面和终端会显示 Fx、Fy、Fz、Tx、Ty、Tz。</li>
-              </ol>
-              <p>在预测窗口按 <kbd>S</kbd> 保存相机参数，按 <kbd>P</kbd> 打印参数，按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出。调整相机参数或长时间丢失标记后，按提示重新做空载参考。</p>
+              <div class="vitacleap-status" data-verification="pending">
+                <p class="vitacleap-status-label">待确认</p>
+                <pre><code>python predict_force_camera.py</code></pre>
+                <p>直接运行会使用已绑定的摄像头和训练好的模型。更换设备时，先确认 USB 采集节点，再用 <code>--camera</code> 加实际编号重新绑定。</p>
+                <ol>
+                  <li>让摄像头稳定拍到 ID 42，卸掉测力结构上的外力。</li>
+                  <li>点击摄像头画面，按一次空格，保持空载直到收满 20 个有效帧。</li>
+                  <li>看到 <strong>Target OK</strong> 后再施力。画面和终端会显示 Fx、Fy、Fz、Tx、Ty、Tz。</li>
+                </ol>
+                <p>在预测窗口按 <kbd>S</kbd> 保存相机参数，按 <kbd>P</kbd> 打印参数，按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出。调整相机参数或长时间丢失标记后，按提示重新做空载参考。</p>
+              </div>
 
               <h3>常见问题</h3>
               <p>出现 <strong>Target missing</strong> 时，确认 ID 42 完整、清晰可见。相机打开失败时，核对编号，并关闭占用相机的窗口。</p>
@@ -194,8 +204,9 @@ python aruco_camera.py --scan</code></pre>
               </table>
             </section>
 
-            <section id="ssh" aria-labelledby="ssh-title">
+            <section id="ssh" class="vitacleap-status" data-verification="pending" aria-labelledby="ssh-title">
               <h2 id="ssh-title">SSH 远程连接</h2>
+              <p class="vitacleap-status-label">待确认</p>
               <h3>查询树莓派的用户名和主机名</h3>
               <pre><code>whoami
 hostname</code></pre>
