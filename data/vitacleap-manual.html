@@ -59,20 +59,19 @@ python leap_motion_demo.py gesture curl --port /dev/ttyUSB0 --execute</code></pr
               <pre><code>conda activate force-predict
 cd /home/sendl/Documents/vitacleap_ws/predict/cm5_force_predict
 v4l2-ctl --list-devices
-python aruco_camera.py --scan --camera 0</code></pre>
-              <p><code>--list-devices</code> 列出相机及其节点，<code>--scan</code> 打开识别预览，<code>--camera 0</code> 使用 <code>/dev/video0</code>。如果实际节点是 <code>/dev/video2</code>，则填写 <code>--camera 2</code>。</p>
+python aruco_camera.py --scan</code></pre>
+              <p><code>--list-devices</code> 列出相机及其节点。<code>--scan</code> 依次检查采集设备，进入预览后按 <kbd>N</kbd> 切换下一路。</p>
               <p>画面会框出 ArUco 标记，终端会打印检测到的 ID。目标标记使用 <code>DICT_5X5_100</code> 字典，ID 为 42。按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出预览，释放摄像头后再启动预测。</p>
 
               <h3 id="index-camera" data-contents-label="选取食指摄像头">接了四个摄像头，怎样只打开食指的画面？</h3>
               <p>在上面的预测目录，先退出正在使用摄像头的程序，再运行下列命令。第一条列出采集设备，第二条逐个检查并预览可用的摄像头。</p>
               <pre><code>v4l2-ctl --list-devices
 python aruco_camera.py --scan</code></pre>
-              <p>点击预览窗口，按 <kbd>N</kbd> 切换下一路。保持灵巧手静止，在食指镜头前遮一下，或轻触食指的柔性表面，观察哪路画面出现对应的变化。记下画面左上角 <code>Camera</code> 后的数字，再按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出。</p>
-              <p>如果确认食指对应 <code>/dev/video4</code>，打开这一路的命令如下。</p>
-              <pre><code>python aruco_camera.py --scan --camera 4</code></pre>
+              <p>本次 CM5 扫描确认 <code>0</code>、<code>2</code>、<code>4</code>、<code>6</code> 都能出图。如果 <code>--scan --camera 0</code> 卡住，按 <kbd>Ctrl+C</kbd> 退出，然后用上面的 <code>--scan</code> 命令打开预览。</p>
+              <p>点击预览窗口，按 <kbd>N</kbd> 切换下一路。保持灵巧手静止，轻触食指的柔性表面，观察哪路画面随之变化。记下画面左上角 <code>Camera</code> 后的数字，停在这一画面即可查看食指这一支摄像头。按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出。</p>
               <p>一个摄像头可能列出多个 <code>/dev/videoN</code>。如果某个节点打不开，可以用 <code>v4l2-ctl -d /dev/video4 --list-formats-ext</code> 查看它支持的采集格式，其中 <code>4</code> 换成实际编号。</p>
               <p>如果几路画面很相似，可以关闭预览，暂时只接食指摄像头，再通过设备列表确认它所用的 USB 端口。</p>
-              <p>重启或重新插拔可能会改变设备编号。确认食指对应的采集节点后，记下下列输出中指向该节点的 <code>by-path</code> 链接，并保持食指摄像头接在同一个 USB 端口。以后根据这个链接当前指向的 <code>videoN</code>，填写 <code>--camera N</code>。</p>
+              <p>重启或重新插拔可能会改变设备编号。确认食指对应的采集节点后，记下下列输出中指向该节点的 <code>by-path</code> 链接，并保持食指摄像头使用同一个 USB 端口及接法。下次可以用这个链接查到食指当前的 <code>videoN</code>。</p>
               <pre><code>ls -l /dev/v4l/by-path/</code></pre>
               <p><a href="https://www.kernel.org/doc/html/latest/userspace-api/media/v4l/open.html#v4l2-device-node-naming">Linux V4L2 设备节点说明</a></p>
 
