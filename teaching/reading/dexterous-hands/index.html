@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="../../../assets/sensedex-mark-small.png">
     <link rel="stylesheet" href="../../../assets/styles.css?v=20261214-pdf-link">
     <link rel="stylesheet" href="../../../assets/page-contents.css?v=20261211-shared-contents">
-    <link rel="stylesheet" href="../../../assets/dexterous-hands.css?v=2">
+    <link rel="stylesheet" href="../../../assets/dexterous-hands.css?v=3">
     <script src="../../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../../assets/visits.js" defer></script>
   </head>
@@ -60,11 +60,11 @@
           <details open>
             <summary>目录</summary>
             <ul role="list">
+              <li><a href="#commercial-hands">商业型号索引</a></li>
               <li><a href="#foundations">1986–2012</a></li>
               <li><a href="#accessible-hands">2013–2022</a></li>
               <li><a href="#open-platforms">2022–2023</a></li>
-              <li><a href="#integrated-hands">2024–2025</a></li>
-              <li><a href="#commercial-hands">商业灵巧手</a></li>
+              <li><a href="#integrated-hands">2024–2026</a></li>
               <li><a href="#comparison">设计比较</a></li>
               <li><a href="#surveys">参考综述</a></li>
               <li><a href="#figures">原图与尺寸对照</a></li>
@@ -75,28 +75,47 @@
         <article class="hand-review" aria-labelledby="hand-review-title">
           <h1 id="hand-review-title">机器人灵巧手发展综述</h1>
           <p class="hand-review-subtitle" lang="en">A Brief Review of Robotic Dexterous Hands</p>
-          <p class="hand-review-intro">灵巧手的设计涉及关节如何运动、驱动器装在哪里，以及如何感知与物体的接触。早期的 Stanford/JPL Hand 已用三指结构研究运动学和力控制。时间线按原型、发布或论文年份梳理这些设计思路，随后对照商业型号的公开规格。<a href="https://doi.org/10.1177/027836498200100102">Stanford/JPL 原始论文（1982）</a></p>
+          <p class="hand-review-intro">灵巧手的设计涉及关节如何运动、驱动器装在哪里，以及如何感知与物体的接触。早期的 Stanford/JPL Hand 已用三指结构研究运动学和力控制。研究平台和商业型号按论文发表、产品发布或公开展示的时间排列，每个条目附有缩略图和资料出处。<a href="https://doi.org/10.1177/027836498200100102">Stanford/JPL 原始论文（1982）</a></p>
+
+          <nav id="commercial-hands" class="hand-commercial-index" aria-labelledby="commercial-hands-title">
+            <h2 id="commercial-hands-title">商业型号索引</h2>
+            <div>
+              <a href="#inspire">因时机器人 RH56DFX-2L / 2R</a>
+              <a href="#unitree">宇树科技 Dex5-1 / Dex5-1P</a>
+              <a href="#daimon">戴盟机器人 DM-Hand1</a>
+              <a href="#linkerbot">灵心巧手 Linker Hand L20</a>
+              <a href="#wuji">舞肌科技 WUJI Hand</a>
+              <a href="#wuji-2">舞肌科技 WUJI Hand 2</a>
+              <a href="#gli">果力智能 GHand 5（G5-13A18D-S01）</a>
+            </div>
+          </nav>
 
           <div aria-label="发展时间线">
             <section class="hand-period" id="foundations" aria-labelledby="foundations-title">
               <h2 id="foundations-title"><span>1986–2012</span>仿生结构与研究平台</h2>
               <ol class="hand-timeline" role="list">
-              <li id="utah-mit" class="hand-entry hand-entry-text">
+              <li id="utah-mit" class="hand-entry">
+                <a class="hand-thumbnail" href="https://www.robotgrasping.org/1986_utah_mit%40100.jpg" aria-label="查看 Utah/MIT Dextrous Hand 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/utah-mit.webp" loading="lazy" decoding="async" alt="">
+                </a>
                 <div class="hand-entry-body">
                   <p class="hand-date"><time datetime="1986">1986</time><span>ICRA 论文</span></p>
                   <h3 lang="en">Utah/MIT Dextrous Hand</h3>
                   <p class="hand-feature">气动执行器与腱绳传动</p>
                   <p>四指研究平台将气动执行器放在手部之外，经腱绳驱动关节，用于研究多指运动、力控制与触觉感知。</p>
-                  <p class="hand-sources"><a href="https://people.csail.mit.edu/edsinger/raw/jacobsen_design_utah_hand.pdf">原始论文</a></p>
+                  <p class="hand-sources"><a href="https://people.csail.mit.edu/edsinger/raw/jacobsen_design_utah_hand.pdf">原始论文</a><a href="https://www.robotgrasping.org/1986_utah_mit%40100.jpg">图源 · 犹他大学（Robot Grasping 图录）</a></p>
                 </div>
               </li>
-              <li id="robonaut" class="hand-entry hand-entry-text">
+              <li id="robonaut" class="hand-entry">
+                <a class="hand-thumbnail" href="https://www.robotgrasping.org/1999_robonaut%40100.jpg" aria-label="查看 NASA Robonaut Hand 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/robonaut.webp" loading="lazy" decoding="async" alt="">
+                </a>
                 <div class="hand-entry-body">
                   <p class="hand-date"><time datetime="1999">1999</time><span>ICRA 论文</span></p>
                   <h3 lang="en">NASA Robonaut Hand</h3>
                   <p class="hand-feature">适配宇航员工具</p>
                   <p>以戴航天手套的人手为设计参照，五指手连同集成腕部与前臂提供 14 个独立自由度，用于操作原本为宇航员设计的工具和接口。</p>
-                  <p class="hand-sources"><a href="https://graphics.cs.cmu.edu/nsp/course/16899-s10/papers/hands/RobonautHand/robonautHand.pdf">原始论文</a></p>
+                  <p class="hand-sources"><a href="https://graphics.cs.cmu.edu/nsp/course/16899-s10/papers/hands/RobonautHand/robonautHand.pdf">原始论文</a><a href="https://www.robotgrasping.org/1999_robonaut%40100.jpg">图源 · NASA（Robot Grasping 图录）</a></p>
                 </div>
               </li>
               <li id="shadow" class="hand-entry">
@@ -113,22 +132,28 @@
                   <p class="hand-sources"><a href="https://shadowrobot.com/our-roadmap-to-useful-robotics-2/">官方历史</a><a href="https://shadowrobot.com/dexterous-hand-series/">型号规格</a></p>
                 </div>
               </li>
-              <li id="gifu-ii" class="hand-entry hand-entry-text">
+              <li id="gifu-ii" class="hand-entry">
+                <a class="hand-thumbnail" href="https://www.jstage.jst.go.jp/article/kikaic1979/66/651/66_651_3672/_pdf/-char/en#page=2" aria-label="查看 Gifu Hand II 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/gifu-ii.webp" loading="lazy" decoding="async" alt="">
+                </a>
                 <div class="hand-entry-body">
                   <p class="hand-date"><time datetime="2000">2000</time><span>日文论文</span></p>
                   <h3 lang="en">Gifu Hand II</h3>
                   <p class="hand-feature">分布式触觉</p>
                   <p>岐阜大学的五指平台可配置指尖六轴力传感器，并在手表面布置 624 个触觉检测点。英文论文于 2002 年发表。</p>
-                  <p class="hand-sources"><a href="https://doi.org/10.1299/kikaic.66.3672">2000 年原始论文</a><a href="https://www1.gifu-u.ac.jp/~kawalab/plist/index_en.html">岐阜大学文献目录</a></p>
+                  <p class="hand-sources"><a href="https://doi.org/10.1299/kikaic.66.3672">2000 年原始论文</a><a href="https://www1.gifu-u.ac.jp/~kawalab/plist/index_en.html">岐阜大学文献目录</a><a href="https://www.jstage.jst.go.jp/article/kikaic1979/66/651/66_651_3672/_pdf/-char/en#page=2">图源 · Kawasaki 等，图 1</a></p>
                 </div>
               </li>
-              <li id="dlr-hit-ii" class="hand-entry hand-entry-text">
+              <li id="dlr-hit-ii" class="hand-entry">
+                <a class="hand-thumbnail" href="https://www.dlr.de/de/rm/forschung/robotersysteme/hande/dlr-hit-hand-ii" aria-label="查看 DLR/HIT Hand II 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/dlr-hit-ii.webp" loading="lazy" decoding="async" alt="">
+                </a>
                 <div class="hand-entry-body">
                   <p class="hand-date"><time datetime="2008">2008</time><span>IROS 论文</span></p>
                   <h3 lang="en">DLR/HIT Hand II</h3>
                   <p class="hand-feature">模块化手指与机电集成</p>
                   <p>德国宇航中心与哈尔滨工业大学合作的五指手，每指有 3 个主动自由度。驱动器、减速器与电子器件装入手指和手掌。</p>
-                  <p class="hand-sources"><a href="https://elib.dlr.de/55786/">论文与项目资料</a></p>
+                  <p class="hand-sources"><a href="https://elib.dlr.de/55786/">论文与项目资料</a><a href="https://www.dlr.de/de/rm/forschung/robotersysteme/hande/dlr-hit-hand-ii">图源 · DLR（CC BY 3.0）</a></p>
                 </div>
               </li>
               <li id="allegro" class="hand-entry">
@@ -165,40 +190,52 @@
             <section class="hand-period" id="accessible-hands" aria-labelledby="accessible-hands-title">
               <h2 id="accessible-hands-title"><span>2013–2022</span>欠驱动、连杆与软体手</h2>
               <ol class="hand-timeline" role="list">
-              <li id="yale-openhand" class="hand-entry hand-entry-text">
+              <li id="yale-openhand" class="hand-entry">
+                <a class="hand-thumbnail" href="https://www.eng.yale.edu/grablab/openhand/model_t.html" aria-label="查看 Yale OpenHand Model T 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/yale-openhand.webp" loading="lazy" decoding="async" alt="">
+                </a>
                 <div class="hand-entry-body">
                   <p class="hand-date"><time datetime="2013">2013</time><span>ICRA 论文</span></p>
                   <h3 lang="en">Yale OpenHand Model T</h3>
                   <p class="hand-feature">开源欠驱动机构</p>
                   <p>四根手指经滑轮差动机构共用一个执行器，柔顺关节使手指能适应物体外形。项目提供 CAD、装配和制造资料。</p>
-                  <p class="hand-sources"><a href="https://www.eng.yale.edu/grablab/openhand/model_t.html">型号资料与 CAD</a></p>
+                  <p class="hand-sources"><a href="https://www.eng.yale.edu/grablab/openhand/model_t.html">型号资料与 CAD</a><a href="https://www.eng.yale.edu/grablab/openhand/model_t.html">图源 · Yale OpenHand</a></p>
                 </div>
               </li>
-              <li id="pisa-iit" class="hand-entry hand-entry-text">
+              <li id="pisa-iit" class="hand-entry">
+                <a class="hand-thumbnail" href="https://arpi.unipi.it/retrieve/e0d6c92d-adb0-fcf8-e053-d805fe0aa794/PisaIIT_SoftHand_0.pdf#page=1" aria-label="查看 Pisa/IIT SoftHand 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/pisa-iit.webp" loading="lazy" decoding="async" alt="">
+                </a>
                 <div class="hand-entry-body">
                   <p class="hand-date"><time datetime="2014">2014</time><span>IJRR 论文</span></p>
                   <h3 lang="en">Pisa/IIT SoftHand</h3>
                   <p class="hand-feature">自适应协同抓取</p>
                   <p>由单个执行器协调 19 个关节，利用腱绳和柔顺结构形成自适应抓型，是欠驱动设计的代表。</p>
-                  <p class="hand-sources"><a href="https://doi.org/10.1177/0278364913518998">原始论文</a></p>
+                  <p class="hand-sources"><a href="https://doi.org/10.1177/0278364913518998">原始论文</a><a href="https://www.naturalmachinemotioninitiative.com/softhand">图源 · Pisa/IIT SoftHand 项目</a></p>
                 </div>
               </li>
-              <li id="ilda" class="hand-entry hand-entry-text">
+              <li id="ilda" class="hand-entry">
+                <a class="hand-thumbnail" href="https://www.nature.com/articles/s41467-021-27261-0/figures/1" aria-label="查看 ILDA Hand 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/ilda.webp" loading="lazy" decoding="async" alt="">
+                </a>
                 <div class="hand-entry-body">
                   <p class="hand-date"><time datetime="2021">2021</time><span>Nature Communications 论文</span></p>
                   <h3 lang="en">ILDA Hand</h3>
                   <p class="hand-feature">连杆传动与传感集成</p>
                   <p>五指平台将驱动和传感器集成在手内，20 个关节实现 15 个主动自由度。论文用剪刀和镊子展示工具操作。</p>
-                  <p class="hand-sources"><a href="https://www.nature.com/articles/s41467-021-27261-0">开放全文与结构图</a></p>
+                  <p class="hand-sources"><a href="https://www.nature.com/articles/s41467-021-27261-0">开放全文与结构图</a><a href="https://www.nature.com/articles/s41467-021-27261-0/figures/1">图源 · Kim 等，图 1（CC BY 4.0）</a></p>
                 </div>
               </li>
-              <li id="rbo-3" class="hand-entry hand-entry-text">
+              <li id="rbo-3" class="hand-entry">
+                <a class="hand-thumbnail" href="https://arxiv.org/html/2201.10883v1#S1.F1" aria-label="查看 RBO Hand 3 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/rbo-3.webp" loading="lazy" decoding="async" alt="">
+                </a>
                 <div class="hand-entry-body">
                   <p class="hand-date"><time datetime="2022">2022</time><span>IEEE T-RO 论文</span></p>
                   <h3 lang="en">RBO Hand 3</h3>
                   <p class="hand-feature">气动软体手</p>
                   <p>五指气动平台具有 16 个独立驱动自由度。论文用拇指对掌、33 种抓型和手内操作检验灵巧性。</p>
-                  <p class="hand-sources"><a href="https://arxiv.org/abs/2201.10883">作者公开稿</a><a href="https://doi.org/10.1109/TRO.2022.3156806">正式论文</a></p>
+                  <p class="hand-sources"><a href="https://arxiv.org/abs/2201.10883">作者公开稿</a><a href="https://doi.org/10.1109/TRO.2022.3156806">正式论文</a><a href="https://arxiv.org/html/2201.10883v1#S1.F1">图源 · Puhlmann 等，图 1</a></p>
                 </div>
               </li>
               </ol>
@@ -249,19 +286,46 @@
                   <p class="hand-sources"><a href="https://arxiv.org/abs/2309.06440">论文中的对照设计</a></p>
                 </div>
               </li>
+              <li id="inspire" class="hand-entry">
+                <a class="hand-thumbnail" href="https://en.inspire-robots.com/product/rh56dfx/" aria-label="查看 RH56DFX-2L / 2R 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/inspire.webp" loading="lazy" decoding="async" alt="">
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2023-11">2023-11</time><span>商用 · 选型手册收录</span></p>
+                  <h3>因时机器人 <span lang="en">RH56DFX-2L / 2R</span></h3>
+                  <p class="hand-feature">创始人蔡颖鹏，联合创始人房海南</p>
+                  <p>基于微型伺服电缸，独立手型号为 6 个自由度、12 个手指关节。重复定位精度 <strong>±0.20 mm</strong>，抓握力分辨率 <strong>0.50 N</strong>。</p>
+                  <p class="hand-sources"><a href="https://www.inspire-robots.com/news/company%20news/2025-11-17/312.html">蔡颖鹏资料</a><a href="https://paper.people.com.cn/rmrb/pc/attachement/202611/16/52221452-a9fa-4f9c-86d1-315cf40f30e3.pdf">房海南采访</a><a href="https://en.inspire-robots.com/product/rh56dfx/">RH56DFX 官方规格</a><a href="https://www.inspire-robots.com/d/file/p/2023/11-13/%E5%9B%A0%E6%97%B6%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C%20.pdf#page=20">2023 选型手册</a></p>
+                </div>
+              </li>
               </ol>
             </section>
 
             <section class="hand-period" id="integrated-hands" aria-labelledby="integrated-hands-title">
-              <h2 id="integrated-hands-title"><span>2024–2025</span>触觉集成与刚柔混合</h2>
+              <h2 id="integrated-hands-title"><span>2024–2026</span>触觉集成与商业化</h2>
               <ol class="hand-timeline" role="list">
-              <li id="dex-ee" class="hand-entry hand-entry-text">
+              <li id="dex-ee" class="hand-entry">
+                <a class="hand-thumbnail" href="https://shadowrobot.com/dex-ee_series/" aria-label="查看 Shadow DEX-EE 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/dex-ee.webp" loading="lazy" decoding="async" alt="">
+                </a>
                 <div class="hand-entry-body">
                   <p class="hand-date"><time datetime="2024">2024</time><span>ICRA 公开展示</span></p>
                   <h3 lang="en">Shadow DEX-EE</h3>
                   <p class="hand-feature">视觉触觉与实机学习</p>
                   <p>Shadow Robot 与 Google DeepMind 合作开发的三指手，采用双目相机式指尖触觉传感器，面向频繁接触、长时间运行的实机学习。</p>
                   <p class="hand-sources"><a href="https://shadowrobot.com/icra-2024-groundbreaking-return-to-yokohama/">发布资料</a><a href="https://shadowrobot.com/dex-ee_series/">型号规格</a></p>
+                </div>
+              </li>
+              <li id="unitree" class="hand-entry">
+                <a class="hand-thumbnail" href="https://www.unitree.com/cn/Dex5-1/" aria-label="查看 Dex5-1 / Dex5-1P 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/unitree.webp" loading="lazy" decoding="async" alt="">
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2025-03">2025-03</time><span>商用 · 系列发布</span></p>
+                  <h3>宇树科技 <span lang="en">Dex5-1 / Dex5-1P</span></h3>
+                  <p class="hand-feature">创始人 王兴兴</p>
+                  <p>20 个自由度（16 主动、4 耦合），Dex5-1P 配置 94 个压力感知点。两款标称指尖重复定位精度均为 <strong>±1 mm</strong>。</p>
+                  <p class="hand-sources"><a href="https://www.unitree.com/cn/mobile/about/">创立沿革</a><a href="https://www.unitree.com/cn/Dex5-1/">两款官方规格</a><a href="https://www.youtube.com/watch?v=0rwYOa7pJCs">系列发布演示</a></p>
                 </div>
               </li>
               <li id="orca" class="hand-entry">
@@ -271,11 +335,47 @@
                   </span>
                 </a>
                 <div class="hand-entry-body">
-                  <p class="hand-date"><time datetime="2025-04">2025</time><span>4 月预印本</span></p>
+                  <p class="hand-date"><time datetime="2025-04">2025-04</time><span>预印本公开</span></p>
                   <h3 lang="en">ORCA v1</h3>
                   <p class="hand-feature">指尖触觉与可维护性</p>
                   <p>ETH Zurich 团队采用腱绳驱动 16 个手指自由度，并增加 1 个腕部自由度。五个指尖集成薄膜压力传感器用于接触检测，关节可在过载时脱开，腱绳张紧机构和自动校准用于简化装配与维护。论文于同年发表于 IROS。</p>
                   <p class="hand-sources"><a href="https://www.orcahand.com/paper">论文与 v1 资料</a><a href="https://github.com/orcahand">ORCA Dexterity GitHub</a></p>
+                </div>
+              </li>
+              <li id="daimon" class="hand-entry">
+                <a class="hand-thumbnail" href="https://www.prnasia.com/story/485826-1.shtml" aria-label="查看 DM-Hand1 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/daimon.webp" loading="lazy" decoding="async" alt="">
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2025-04-16">2025-04</time><span>商用 · 正式发布</span></p>
+                  <h3>戴盟机器人 <span lang="en">DM-Hand1</span></h3>
+                  <p class="hand-feature">创始人段江哗，联合创始人王煜</p>
+                  <p>五指手，集成毫米级厚度的视触觉指尖模块，支持力位混合控制。整手重复定位精度未见厂商披露。同场发布的独立传感器 DM-Tac W 标称约 <strong>4 万感知单元/cm²</strong>，触觉信号输出 <strong>120 Hz</strong>。</p>
+                  <p class="hand-sources"><a href="https://www.dmrobot.com/news/240.html">创始团队</a><a href="https://www.prnasia.com/story/485826-1.shtml">官方发布与触觉规格</a></p>
+                </div>
+              </li>
+              <li id="linkerbot" class="hand-entry">
+                <a class="hand-thumbnail" href="https://linkerbot.cn/details/LinkerHandL20/" aria-label="查看 Linker Hand L20 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/linkerbot.webp" loading="lazy" decoding="async" alt="">
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2025-07">2025-07</time><span>商用 · 产品资料收录</span></p>
+                  <h3>灵心巧手 <span lang="en">Linker Hand L20</span></h3>
+                  <p class="hand-feature">创始人周永，联合创始人左家平、张延柏</p>
+                  <p>连杆传动与滚珠丝杠结构，21 个自由度（16 主动、5 被动）。重复定位精度 <strong>±0.20 mm</strong>。</p>
+                  <p class="hand-sources"><a href="https://www.jjckb.cn/20260525/ea97394681b748acbb5adf9dc10a961d/c.html">周永与左家平</a><a href="https://xinwen.bjd.com.cn/content/s698ea0f9e4b0cd719e9da070.html">张延柏专访</a><a href="https://linkerbot.cn/details/LinkerHandL20/">L20 官方规格</a><a href="https://www.worldrobotconference.com/profile/robot/download/2025/07/01/%E7%81%B5%E5%BF%83%E5%B7%A7%E6%89%8B%E5%85%AC%E5%8F%B8%E7%AE%80%E4%BB%8B_20250701170402A528.pdf">2025 公开产品资料</a></p>
+                </div>
+              </li>
+              <li id="wuji" class="hand-entry">
+                <a class="hand-thumbnail" href="https://wuji.tech/zh/hand" aria-label="查看 WUJI Hand 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/wuji.webp" loading="lazy" decoding="async" alt="">
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2025-09-17">2025-09</time><span>商用 · 正式发布</span></p>
+                  <h3>舞肌科技 <span lang="en">WUJI Hand</span></h3>
+                  <p class="hand-feature">创始人 潘韫哲</p>
+                  <p>五指、20 个主动自由度，采用串联旋转直驱关节。重复定位精度 <strong>±1 mm</strong>，位置反馈精度 30 角分（0.5°）。</p>
+                  <p class="hand-sources"><a href="https://www.zhenfund.com/zh/company/2085642925802393600">创始人资料</a><a href="https://wuji.tech/zh/hand">一代规格</a><a href="https://community.wuji.tech/t/wuji-hand-frequently-asked-questions-faq/15">一代技术问答</a><a href="https://www.bilibili.com/video/BV18wptzNEhh/">一代发布</a></p>
                 </div>
               </li>
               <li id="leap-v2" class="hand-entry">
@@ -285,104 +385,45 @@
                   </span>
                 </a>
                 <div class="hand-entry-body">
-                  <p class="hand-date"><time datetime="2025">2025</time><span>Humanoids 论文</span></p>
+                  <p class="hand-date"><time datetime="2025-09-30">2025-09</time><span>Humanoids 会议论文</span></p>
                   <h3 lang="en">LEAP Hand V2 Advanced</h3>
                   <p class="hand-feature">刚柔混合与可折叠手掌</p>
                   <p>刚性内骨架提供支撑，柔性外层顺应物体接触。两个独立驱动的掌部关节改变掌形，帮助贴合工具的手柄。项目列出 21 个运动自由度和 17 个驱动电机，部分指间关节采用腱绳耦合。</p>
                   <p class="hand-sources"><a href="https://v2-adv.leaphand.com/">项目主页</a><a href="https://doi.org/10.1109/Humanoids65713.2025.11203038">Humanoids 2025 论文</a></p>
                 </div>
               </li>
+              <li id="wuji-2" class="hand-entry">
+                <a class="hand-thumbnail" href="https://www.wuji.tech/zh/hand2" aria-label="查看 WUJI Hand 2 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/wuji-2.webp" loading="lazy" decoding="async" alt="">
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2026-06">2026-06</time><span>商用 · 公开展示</span></p>
+                  <h3>舞肌科技 <span lang="en">WUJI Hand 2</span></h3>
+                  <p class="hand-feature">创始人 潘韫哲</p>
+                  <p>五指、20 个主动自由度，采用串联旋转直驱关节。厂商给出的关节回差为 <strong>&lt;1°</strong>。</p>
+                  <p class="hand-sources"><a href="https://www.zhenfund.com/zh/company/2085642925802393600">创始人资料</a><a href="https://www.wuji.tech/zh/hand2">二代规格</a><a href="https://www.youtube.com/watch?v=7QYedp3ozjw">二代官方演示</a></p>
+                </div>
+              </li>
+              <li id="gli" class="hand-entry">
+                <a class="hand-thumbnail" href="https://www.glitech.com/" aria-label="查看 GHand 5 的缩略图来源">
+                  <img class="hand-photo" src="../../../assets/reading/dexterous-hands/gli.webp" loading="lazy" decoding="async" alt="">
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2026-09">2026-09</time><span>商用 · CIOE 公开展示</span></p>
+                  <h3>果力智能 <span lang="en">GHand 5（G5-13A18D-S01）</span></h3>
+                  <p class="hand-feature">创始人 刘阳</p>
+                  <p>刚柔软耦合结构，18 个自由度（13 主动、5 被动）。五个指尖触觉阵列合计 162 个压力点。重复定位精度 <strong>0.2 mm</strong>。三维触觉传感的法向力量程为 20 N，切向力量程为 10 N。</p>
+                  <p class="hand-sources"><a href="https://news.xjtu.edu.cn/info/1529/194236.htm">创始人资料</a><a href="https://www.glitech.com/products/pro/">GHand 5 官方规格</a><a href="https://www.glitech.com/news/">CIOE 展示记录</a></p>
+                </div>
+              </li>
               </ol>
-            </section>
-
-            <section id="commercial-hands" class="hand-review-section" aria-labelledby="commercial-hands-title">
-              <h2 id="commercial-hands-title">商业灵巧手</h2>
-              <p class="hand-section-intro">参数按具体型号引用厂商公开资料。重复定位精度描述多次返回同一目标时的位置一致性。关节回差、触觉采样密度、力分辨率和力测量误差各自描述不同性质。横向比较时，应核对测点、姿态、负载与测试方法。</p>
-              <div class="hand-company-grid">
-                <article class="hand-company" id="daimon">
-                  <h3>戴盟机器人 <span lang="en">Daimon Robotics</span></h3>
-                  <p class="hand-company-model" lang="en">DM-Hand1</p>
-                  <dl>
-                    <dt>创始团队</dt>
-                    <dd>创始人段江哗，联合创始人王煜</dd>
-                    <dt>产品特点</dt>
-                    <dd>2025 年发布的五指手，集成毫米级厚度的视触觉指尖模块，支持力位混合控制。</dd>
-                    <dt>精度与感知</dt>
-                    <dd>整手重复定位精度未见厂商披露。同场发布的独立传感器 DM-Tac W 标称约 <strong>4 万感知单元/cm²</strong>，触觉信号输出 <strong>120 Hz</strong>。</dd>
-                  </dl>
-                  <p class="hand-sources"><a href="https://www.dmrobot.com/news/240.html">创始团队</a><a href="https://www.prnasia.com/story/485826-1.shtml">官方发布与触觉规格</a></p>
-                </article>
-                <article class="hand-company" id="wuji">
-                  <h3>舞肌科技 <span lang="en">WUJI TECH</span></h3>
-                  <p class="hand-company-model" lang="en">WUJI Hand / WUJI Hand 2</p>
-                  <dl>
-                    <dt>创始人</dt>
-                    <dd>潘韫哲</dd>
-                    <dt>产品特点</dt>
-                    <dd>两代均为五指、20 个主动自由度，采用串联旋转直驱关节。</dd>
-                    <dt>精度指标</dt>
-                    <dd>一代重复定位精度 <strong>±1 mm</strong>，位置反馈精度 30 角分（0.5°）。二代公开的关节回差为 <strong>&lt;1°</strong>。</dd>
-                  </dl>
-                  <p class="hand-sources"><a href="https://www.zhenfund.com/zh/company/2085642925802393600">创始人资料</a><a href="https://wuji.tech/zh/hand">一代规格</a><a href="https://community.wuji.tech/t/wuji-hand-frequently-asked-questions-faq/15">一代技术问答</a><a href="https://www.wuji.tech/zh/hand2">二代规格</a></p>
-                </article>
-                <article class="hand-company" id="gli">
-                  <h3>果力智能 <span lang="en">GLI</span></h3>
-                  <p class="hand-company-model" lang="en">GHand 5（G5-13A18D-S01）</p>
-                  <dl>
-                    <dt>创始人</dt>
-                    <dd>刘阳</dd>
-                    <dt>产品特点</dt>
-                    <dd>刚柔软耦合结构，18 个自由度（13 主动、5 被动）。五个指尖触觉阵列合计 162 个压力点。</dd>
-                    <dt>精度与感知</dt>
-                    <dd>重复定位精度 <strong>0.2 mm</strong>。三维触觉传感的法向力量程为 20 N，切向力量程为 10 N。</dd>
-                  </dl>
-                  <p class="hand-sources"><a href="https://news.xjtu.edu.cn/info/1529/194236.htm">创始人资料</a><a href="https://www.glitech.com/products/pro/">GHand 5 官方规格</a></p>
-                </article>
-                <article class="hand-company" id="linkerbot">
-                  <h3>灵心巧手 <span lang="en">Linkerbot</span></h3>
-                  <p class="hand-company-model" lang="en">Linker Hand L20</p>
-                  <dl>
-                    <dt>创始团队</dt>
-                    <dd>创始人周永，联合创始人左家平、张延柏</dd>
-                    <dt>产品特点</dt>
-                    <dd>连杆传动与滚珠丝杠结构，21 个自由度（16 主动、5 被动）。</dd>
-                    <dt>精度指标</dt>
-                    <dd>重复定位精度 <strong>±0.20 mm</strong>。</dd>
-                  </dl>
-                  <p class="hand-sources"><a href="https://www.jjckb.cn/20260525/ea97394681b748acbb5adf9dc10a961d/c.html">周永与左家平</a><a href="https://xinwen.bjd.com.cn/content/s698ea0f9e4b0cd719e9da070.html">张延柏专访</a><a href="https://linkerbot.cn/details/LinkerHandL20/">L20 官方规格</a></p>
-                </article>
-                <article class="hand-company" id="inspire">
-                  <h3>因时机器人 <span lang="en">INSPIRE ROBOTS</span></h3>
-                  <p class="hand-company-model" lang="en">RH56DFX-2L / 2R</p>
-                  <dl>
-                    <dt>创始团队</dt>
-                    <dd>创始人蔡颖鹏，联合创始人房海南</dd>
-                    <dt>产品特点</dt>
-                    <dd>基于微型伺服电缸，独立手型号为 6 个自由度、12 个手指关节。</dd>
-                    <dt>精度与感知</dt>
-                    <dd>重复定位精度 <strong>±0.20 mm</strong>，抓握力分辨率 <strong>0.50 N</strong>。</dd>
-                  </dl>
-                  <p class="hand-sources"><a href="https://www.inspire-robots.com/news/company%20news/2025-11-17/312.html">蔡颖鹏资料</a><a href="https://paper.people.com.cn/rmrb/pc/attachement/202611/16/52221452-a9fa-4f9c-86d1-315cf40f30e3.pdf">房海南采访</a><a href="https://inspire-robots.com/dexterous%20hands/rh56dfx-series/">RH56DFX 官方规格</a></p>
-                </article>
-                <article class="hand-company" id="unitree">
-                  <h3>宇树科技 <span lang="en">Unitree Robotics</span></h3>
-                  <p class="hand-company-model" lang="en">Dex5-1 / Dex5-1P</p>
-                  <dl>
-                    <dt>创始人</dt>
-                    <dd>王兴兴</dd>
-                    <dt>产品特点</dt>
-                    <dd>20 个自由度（16 主动、4 耦合），Dex5-1P 配置 94 个压力感知点。</dd>
-                    <dt>精度指标</dt>
-                    <dd>两款标称指尖重复定位精度均为 <strong>±1 mm</strong>。</dd>
-                  </dl>
-                  <p class="hand-sources"><a href="https://www.unitree.com/cn/mobile/about/">创立沿革</a><a href="https://www.unitree.com/cn/Dex5-1/">两款官方规格</a></p>
-                </article>
-              </div>
             </section>
 
             <section id="comparison" class="hand-review-section" aria-labelledby="comparison-title">
               <h2 id="comparison-title">设计比较</h2>
               <dl class="hand-comparison">
+                <dt>精度与感知指标</dt>
+                <dd>工况相近时才适合横向比较重复定位精度，应核对测点、姿态、负载与测试方法。关节回差、触觉采样密度、力分辨率分别描述传动间隙、感知覆盖和可区分的力变化。</dd>
                 <dt>驱动布局</dt>
                 <dd>Allegro 和 LEAP 把电机放在关节处，传动链短，但要在手指中留出电机空间。InMoov、Shadow 和 ORCA 用腱绳把驱动器与关节分开，可以把手指做得更紧凑，同时需要管理腱绳布线与张紧。</dd>
                 <dt>手指和手掌的运动</dt>

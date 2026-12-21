@@ -66,6 +66,7 @@
 }
 .hand-thumbnail {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   height: clamp(85px, 19vw, 132px);
   border: 1px solid #eee8ee;
@@ -75,6 +76,8 @@
 .hand-thumbnail:is(:hover, :focus-visible) { border-color: var(--accent); }
 .hand-photo {
   display: block;
+  min-width: 0;
+  min-height: 0;
   width: calc(100% - 8px);
   height: calc(100% - 8px);
   object-fit: contain;
