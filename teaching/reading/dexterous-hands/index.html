@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="机器人灵巧手发展综述，含代表性平台的时间线、商业灵巧手规格、参考综述与原图对照。">
+    <meta name="description" content="机器人灵巧手发展综述，含代表性平台的时间线、商业灵巧手规格、研究热点演变及具身智能应用。">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#92316f">
     <title>机器人灵巧手发展综述 | SenseDex Lab</title>
@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="../../../assets/sensedex-mark-small.png">
     <link rel="stylesheet" href="../../../assets/styles.css?v=20261214-pdf-link">
     <link rel="stylesheet" href="../../../assets/page-contents.css?v=20261211-shared-contents">
-    <link rel="stylesheet" href="../../../assets/dexterous-hands.css?v=5">
+    <link rel="stylesheet" href="../../../assets/dexterous-hands.css?v=6">
     <script src="../../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../../assets/visits.js" defer></script>
   </head>
@@ -65,6 +65,7 @@
               <li><a href="#accessible-hands">2013–2022</a></li>
               <li><a href="#open-platforms">2022–2023</a></li>
               <li><a href="#integrated-hands">2024–2026</a></li>
+              <li><a href="#research-trends">研究热点与具身智能</a></li>
               <li><a href="#comparison">设计比较</a></li>
               <li><a href="#surveys">参考综述</a></li>
             </ul>
@@ -433,6 +434,40 @@
                 </div>
               </li>
               </ol>
+            </section>
+
+            <section id="research-trends" class="hand-review-section hand-research" aria-labelledby="research-trends-title">
+              <h2 id="research-trends-title">研究热点与具身智能</h2>
+
+              <h3>研究重心的演变</h3>
+              <dl class="hand-comparison">
+                <dt>1980 年代至 2000 年代 · 多指机构、抓握与力控制</dt>
+                <dd>早期研究关注手指关节怎么布置、抓住后怎样保持稳定，以及如何控制多个指尖的接触力。Stanford/JPL Hand 建立了三指手的运动学和力控制范例，Utah/MIT Hand 则作为通用实验平台用于研究多指操作。<a href="https://doi.org/10.1177/027836498200100102">Stanford/JPL 论文</a> · <a href="#utah-mit">Utah/MIT 条目</a></dd>
+                <dt>2010 年代 · 欠驱动、柔顺和自适应抓握</dt>
+                <dd>Pisa/IIT SoftHand 用单个执行器协调 19 个关节，借助结构柔顺性适应物体外形。Yale OpenHand 将欠驱动设计做成可复现的开源平台。<a href="#pisa-iit">Pisa/IIT SoftHand</a> · <a href="#yale-openhand">Yale OpenHand</a></dd>
+                <dt>2010 年代末至 2020 年代初 · 学习手内技能与仿真到实物迁移</dt>
+                <dd>OpenAI Dactyl 在仿真中改变摩擦等物理参数，训练强化学习策略，再用实体 Shadow Hand 调整物体朝向。随后，LEAP Hand 提供低成本硬件和仿真接口，方便不同团队复现实机实验。<a href="https://doi.org/10.1177/0278364919887447">Dactyl（IJRR 2019）</a> · <a href="#leap">LEAP Hand</a></dd>
+                <dt>2025–2026 年 · 接触闭环与任务执行</dt>
+                <dd>近期研究更重视抓取之后的过程。手需要在摩擦、接触位置或物体姿态变化时及时调整夹持力或换握，最终完成旋拧、插接、工具操作等任务。<a href="https://arxiv.org/abs/2611.06724">硬件、学习与评测综述（2026 预印本）</a></dd>
+              </dl>
+
+              <h3>近期代表性方向与工作</h3>
+              <dl class="hand-comparison">
+                <dt>本体和触觉协同设计</dt>
+                <dd>ORCA v1 面向持续实验，强调可维护和低成本复现。F-TAC 把小型视觉触觉传感器布置在手指与掌面，扩大接触感知范围。<a href="#orca">ORCA v1</a> · <a href="https://www.nature.com/articles/s42256-025-01053-3">F-TAC（Nature Machine Intelligence 2025）</a></dd>
+                <dt>视触闭环与手内操作</dt>
+                <dd>视觉提供物体位置和姿态，触觉补充接触位置、受力和滑移信息。Contact-Grounded Policy 预测多指接触反馈，再用柔顺控制执行手内操作。<a href="https://roboticsproceedings.org/rss22/p005.html">Contact-Grounded Policy（RSS 2026）</a></dd>
+                <dt>任务导向抓取与重抓</dt>
+                <dd>OpenDexGrasp 按语言指令选择可支持工具用途的抓姿。REUSE 进一步判断手里的现有抓姿是否适合下一步任务，并在仿真中验证按需换握。<a href="https://opendexgrasp.github.io/">OpenDexGrasp（CoRL 2026）</a> · <a href="https://arxiv.org/abs/2612.16579">REUSE（2026 预印本）</a></dd>
+                <dt>示教采集与跨手型迁移</dt>
+                <dd>DexUMI 用可穿戴手部外骨骼采集人手示范，并适配不同机器人手的运动范围和视觉外观。<a href="https://proceedings.mlr.press/v305/xu25b.html">DexUMI（CoRL 2025）</a></dd>
+                <dt>真机评测与可比实验</dt>
+                <dd>评估逐步覆盖动作完成情况和接触质量。TactiDex 对齐整手触觉、手部运动和物体状态，为比较接触层面的模仿与迁移提供真机数据。<a href="https://arxiv.org/abs/2607.09190">TactiDex（2026 预印本）</a></dd>
+              </dl>
+
+              <h3>灵巧手在具身智能中的位置</h3>
+              <p>灵巧手是具身智能的操作本体。手指结构和材料决定可以建立怎样的接触，视觉与触觉提供反馈，控制器根据反馈更新动作，动作又改变下一时刻的接触。以旋拧瓶盖为例，视觉帮助对准，触觉检测滑移，控制器随即调整各指夹持力，再根据新的反馈继续旋拧。<a href="https://pubmed.ncbi.nlm.nih.gov/18006736/">具身机器人综述（Science 2007）</a></p>
+              <p><strong>柔性视触觉指尖的研究定位。</strong> 在感知层，研究形变如何反映接触位置、受力和初始滑移。在具身操作层，把这些信号接入 LEAP Hand 一类多指平台的闭环控制，对照有无触觉反馈时的掉落率、位姿误差和任务成功率。<a href="https://arxiv.org/abs/2604.20689">FingerEye（CoRL 2026）</a></p>
             </section>
 
             <section id="comparison" class="hand-review-section" aria-labelledby="comparison-title">

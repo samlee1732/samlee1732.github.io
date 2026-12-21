@@ -134,6 +134,11 @@
   gap: .25em 1em;
   font-size: .86em;
 }
+.hand-research h3 {
+  margin: 1.2em 0 .4em;
+  font-size: 1.03em;
+}
+.hand-research > p { margin: .55em 0; }
 .hand-comparison { margin: 0; }
 .hand-comparison dt { margin-top: .75em; font-weight: 650; }
 .hand-comparison dd { margin: .15em 0 0; }
