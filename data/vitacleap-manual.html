@@ -63,8 +63,9 @@ python aruco_camera.py --scan</code></pre>
               <p><code>--list-devices</code> 列出相机及其节点。<code>--scan</code> 依次检查采集设备，进入预览后按 <kbd>N</kbd> 切换下一路。</p>
               <p>画面会框出 ArUco 标记，终端会打印检测到的 ID。目标标记使用 <code>DICT_5X5_100</code> 字典，ID 为 42。按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出预览，释放摄像头后再启动预测。</p>
 
-              <h3 id="index-camera" data-contents-label="选取食指摄像头">接了四个摄像头，怎样只打开食指的画面？</h3>
-              <p>在上面的预测目录，先退出正在使用摄像头的程序，再运行下列命令。第一条列出采集设备，第二条逐个检查并预览可用的摄像头。</p>
+              <h3 id="index-camera" data-contents-label="查看指定摄像头">连接四个摄像头时，如何单独查看指定摄像头的画面？</h3>
+              <p><small>提问时间 <time datetime="2026-12-21T11:14+08:00">2026 年 12 月 21 日 11:14</time>（北京时间）</small></p>
+              <p>以食指摄像头为例。先退出正在使用摄像头的程序，再在上面的预测目录运行下列命令。第一条列出采集设备，第二条逐个检查并预览可用的摄像头。</p>
               <pre><code>v4l2-ctl --list-devices
 python aruco_camera.py --scan</code></pre>
               <p>本次 CM5 扫描确认 <code>0</code>、<code>2</code>、<code>4</code>、<code>6</code> 都能出图。如果 <code>--scan --camera 0</code> 卡住，按 <kbd>Ctrl+C</kbd> 退出，然后用上面的 <code>--scan</code> 命令打开预览。</p>
