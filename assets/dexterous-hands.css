@@ -1,6 +1,6 @@
-.reading-intro:has(+ .reading-review-link) { margin-bottom: .65em; }
-.reading-review-link { margin: 0 0 1.5em; }
-.reading-review-link a {
+.reading-intro:has(+ .reading-resource-links) { margin-bottom: .65em; }
+.reading-resource-links { display: flex; flex-wrap: wrap; gap: .45em; margin: 0 0 1.5em; }
+.reading-resource-links a {
   display: inline-flex;
   align-items: center;
   gap: .5em;
@@ -13,7 +13,7 @@
   font-weight: 600;
   text-decoration: none;
 }
-.reading-review-link a:is(:hover, :focus-visible) { border-color: var(--accent); }
+.reading-resource-links a:is(:hover, :focus-visible) { border-color: var(--accent); }
 
 .hand-review-layout { margin-top: .5em; }
 .hand-review { min-width: 0; line-height: 1.55; }
@@ -22,7 +22,7 @@
 .hand-review-intro { margin: 0; }
 .hand-review a { color: var(--accent); text-decoration: none; }
 .hand-review a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .16em; }
-.hand-review :is(section, li, figure)[id] {
+.hand-review :is(nav, section, li, figure)[id] {
   scroll-margin-top: calc(var(--header-offset, var(--header-height)) + 18px);
 }
 .hand-period, .hand-review-section { margin-top: 2em; }
@@ -54,7 +54,6 @@
   padding-inline-start: .85em;
 }
 .hand-entry + .hand-entry { margin-top: 1.4em; }
-.hand-entry-text { grid-template-columns: minmax(0, 1fr); }
 .hand-entry::before {
   position: absolute;
   inset-block-start: .6em;
@@ -68,12 +67,18 @@
 .hand-thumbnail {
   display: grid;
   place-items: center;
-  min-height: clamp(85px, 19vw, 132px);
+  height: clamp(85px, 19vw, 132px);
   border: 1px solid #eee8ee;
   border-radius: 6px;
   background: #fff;
 }
-.hand-thumbnail:hover { border-color: var(--accent); }
+.hand-thumbnail:is(:hover, :focus-visible) { border-color: var(--accent); }
+.hand-photo {
+  display: block;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  object-fit: contain;
+}
 .hand-crop {
   position: relative;
   width: min(calc(100% - 8px), calc(clamp(76px, 18vw, 122px) * var(--crop-aspect)));
@@ -107,28 +112,20 @@
   font-size: .86em;
 }
 .hand-section-intro { margin: 0 0 1em; }
-.hand-company-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .8em;
-}
-.hand-company {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: .9em 1em;
+.hand-commercial-index {
+  margin-top: 1.3em;
+  padding: .75em .9em;
   border: 1px solid #e9e1e9;
-  border-radius: 8px;
-  background: #fdfbfc;
-  overflow-wrap: anywhere;
+  border-radius: 6px;
+  background: #faf6f9;
 }
-.hand-company h3 { margin: 0; line-height: 1.35; font-size: 1.03em; }
-.hand-company h3 span { color: var(--muted); font-size: .85em; font-weight: 500; }
-.hand-company-model { margin: .18em 0 .6em; color: var(--accent); font-weight: 650; }
-.hand-company dl { margin: 0 0 .6em; font-size: .92em; }
-.hand-company dt { margin-top: .45em; font-weight: 650; }
-.hand-company dd { margin: 0; }
-.hand-company .hand-sources { margin: auto 0 0; }
+.hand-commercial-index h2 { margin: 0 0 .35em; font-size: .95em; }
+.hand-commercial-index div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em 1em;
+  font-size: .86em;
+}
 .hand-comparison { margin: 0; }
 .hand-comparison dt { margin-top: .75em; font-weight: 650; }
 .hand-comparison dd { margin: .15em 0 0; }
@@ -143,7 +140,6 @@
 
 @media (max-width: 550px) {
   .hand-entry { gap: .55em; padding-inline-start: .55em; }
-  .hand-company-grid { grid-template-columns: 1fr; }
   .hand-review-layout .page-contents ul { display: flex; flex-wrap: wrap; gap: .25em; }
   .hand-review-layout .page-contents li { margin: 0; }
   .hand-review-layout .page-contents a { padding: .28em .55em; }

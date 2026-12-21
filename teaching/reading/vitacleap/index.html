@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN" class="compact-page">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ViTacLEAP 的 CM5 开机验收、运动控制、摄像头检测、力预测与 SSH 操作指南。">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#92316f">
+    <title>ViTacLEAP · CM5 操作指南 | SenseDex Lab</title>
+    <link rel="icon" href="../../../assets/sensedex-mark-small.png" type="image/png">
+    <link rel="apple-touch-icon" href="../../../assets/sensedex-mark-small.png">
+    <link rel="stylesheet" href="../../../assets/styles.css?v=20261124-smartcar-guide">
+    <link rel="stylesheet" href="../../../assets/page-contents.css?v=20261211-shared-contents">
+    <script src="../../../assets/page-contents.js?v=20261211-shared-contents" defer></script>
+    <link rel="stylesheet" href="../../../assets/vitacleap-manual.css">
+    <script src="../../../assets/main.js?v=20261124-smartcar-guide" defer></script>
+    <script src="../../../assets/visits.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../../../" aria-label="SenseDex Lab homepage">
+          <span class="brand-heading">
+            <img class="brand-mark" src="../../../assets/sensedex-mark-small.png" alt="" width="192" height="192">
+            <span class="brand-name">SenseDex Lab</span>
+          </span>
+          <span class="brand-subtitle">Sensing and Dexterous Manipulation Laboratory</span>
+          <span class="brand-subtitle-zh" lang="zh-CN">感知与灵巧操作实验室</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
+          <a class="nav-link" href="../../../">Homepage</a>
+          <a class="nav-link" href="../../../publications/">Publication</a>
+          <a class="nav-link" href="../../../team/">Team</a>
+          <a class="nav-link is-current" href="../../../teaching/" aria-current="page">Teaching</a>
+          <a class="nav-link" href="../../../news/">News</a>
+        </nav>
+        <div class="site-search">
+          <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search-panel" aria-label="Open search">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><defs><linearGradient id="search-gradient" x1="0" x2="1"><stop offset="0" stop-color="#d41465"/><stop offset="1" stop-color="#1756a5"/></linearGradient></defs><circle cx="13.5" cy="13.5" r="9.5"/><path d="m21 21 7 7"/></svg>
+          </button>
+          <div id="site-search-panel" class="search-panel" hidden>
+            <form class="search-form" role="search">
+              <label class="visually-hidden" for="site-search-input">Search this website / 搜索本站</label>
+              <input id="site-search-input" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false" maxlength="200" aria-describedby="search-status">
+              <button class="search-submit" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+            </form>
+            <p id="search-status" class="search-status" role="status" aria-live="polite" hidden></p>
+            <ol class="search-results" aria-label="Search results" hidden></ol>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="container main-content news-page contents-page">
+      <a class="paper-back" href="../../../teaching/reading/">← Recent Reads</a>
+      <!-- Page content is maintained in data/vitacleap-manual.html. -->
+      <div class="page-with-contents">
+        <nav class="page-contents" aria-label="目录">
+          <details open data-page-contents>
+            <summary>目录</summary>
+            <ul>
+              <li><a href="#read-only">开机与电机只读验收</a></li>
+              <li><a href="#motion">运动例程</a></li>
+              <li><a href="#camera-force">摄像头检测与力预测</a></li>
+              <li><a href="#parameters">参数速查</a><ul><li><a href="#motor-parameters">电机验收脚本</a></li><li><a href="#force-parameters">力预测脚本</a></li></ul></li>
+              <li><a href="#ssh">SSH 远程连接</a></li>
+            </ul>
+          </details>
+        </nav>
+        <div class="page-contents-body">
+          <article class="publications vitacleap-manual" aria-labelledby="vitacleap-title">
+            <h1 id="vitacleap-title">ViTacLEAP · CM5 操作指南</h1>
+            <p>运动控制、摄像头检测和力预测均使用 <code>force-predict</code> Conda 环境。需要从另一台电脑操作时，可直接查看 <a href="#ssh">SSH 远程连接</a>。</p>
+
+            <section id="read-only" aria-labelledby="read-only-title">
+              <h2 id="read-only-title">开机与电机只读验收</h2>
+              <h3>开机后打开终端</h3>
+              <pre><code>conda activate force-predict
+cd /home/sendl/Documents/vitacleap_ws/LEAP_Hand_API-main/python</code></pre>
+              <p>如果终端找不到 <code>conda</code>，先加载 Miniforge 配置，再激活环境。<code>cd</code> 用于进入脚本所在目录。</p>
+              <pre><code>source /home/sendl/miniforge3/etc/profile.d/conda.sh
+conda activate force-predict</code></pre>
+
+              <h3>验收整只手并保存报告</h3>
+              <p>接好配套电源和 USB 数据线，保持扭矩关闭，退出占用串口的程序。先列出串口，核对 FTDI 设备。</p>
+              <pre><code>python -m serial.tools.list_ports -v
+python readonly_acceptance.py</code></pre>
+              <p><code>-m</code> 运行串口列表模块，<code>-v</code> 显示详细信息。验收脚本预设 FTDI 的 <code>by-id</code> 路径、57600 baud 和 ID 0–15。确认终端发现 ID 0–15 且总结果为 <strong>PASS</strong>。JSON 报告保存在 <code>reports/</code>。</p>
+              <pre><code>python readonly_acceptance.py --device /dev/ttyUSB0 --baud 57600</code></pre>
+              <p><code>--device</code> 用实际串口覆盖默认路径，<code>--baud</code> 指定通信速率。验收只发送 <code>PING</code> 和 <code>READ</code>。</p>
+
+              <h3>快速打印一组状态</h3>
+              <pre><code>python simple_read_motor_data.py
+python simple_read_motor_data.py /dev/ttyUSB0 --ids 0</code></pre>
+              <p>无参数时，脚本选择唯一的 USB 串口并读取 ID 0–15。有多条串口时，直接指定设备路径。<code>--ids 0</code> 只读取 0 号电机。</p>
+              <p>脚本打印型号和固件、模式、扭矩、运动标志、故障码、位置、速度、电流、PWM、电压和温度。</p>
+              <p><a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/#control-table-of-ram-area">ROBOTIS XC330-M288-T 寄存器与单位</a></p>
+            </section>
+
+            <section id="motion" aria-labelledby="motion-title">
+              <h2 id="motion-title">运动例程</h2>
+              <p>先做只读验收，再逐轴检查、小范围回参考位，最后做基础手势。</p>
+              <h3>预览命令</h3>
+              <pre><code>python leap_motion_demo.py axis --id 1 --degrees 4
+python leap_motion_demo.py home
+python leap_motion_demo.py gesture curl</code></pre>
+              <p>预览命令只打印目标。实机执行时，<code>axis</code> 只动指定电机，再回到起点。<code>--id</code> 选择电机，<code>--degrees</code> 指定 3–5 度的幅度。实机单轴测试时可观察哪个关节在动。<code>home</code> 小范围返回张手参考位。<code>curl</code> 让前三指轻屈后再张开，<code>index-curl</code> 可单独演示食指。</p>
+
+              <h3>确认实机条件后再执行</h3>
+              <p>固定手部并空手运行。核对机械安装，确认约 2048 的编码计数对应张手位。所动轴须从参考位约 ±10° 内开始，并已处于电流控制位置模式 5。</p>
+              <pre><code>python leap_motion_demo.py axis --id 1 --port /dev/ttyUSB0 --execute
+python leap_motion_demo.py home --port /dev/ttyUSB0 --execute
+python leap_motion_demo.py gesture curl --port /dev/ttyUSB0 --execute</code></pre>
+              <p><code>--port</code> 填写只读验收通过的设备。加上 <code>--execute</code> 才会发送运动命令。默认速率为 57600 baud。如果验收使用其他速率，两处命令都应加上相同的 <code>--baud</code> 值。</p>
+              <p class="vitacleap-callout">回参考位依据机械安装和 2048 编码计数。程序分步执行，检查位置反馈，读数异常时停止。可用 <kbd>Ctrl+C</kbd> 中断。退出后确认扭矩已关闭。动作异常或无法确认扭矩关闭时，切断手部电源。</p>
+              <p>例程已通过虚拟串口测试，电机应答、关节方向和动作仍待实机验证。</p>
+
+              <h3>原版张手示例</h3>
+              <pre><code>grep -nF 'DynamixelClient(motors' main.py</code></pre>
+              <p><code>-n</code> 显示行号，<code>-F</code> 按原文查找。原版预设 4000000 baud，依次尝试打开 <code>ttyUSB0</code> 和 <code>ttyUSB1</code>。使用原例程前，把串口和波特率固定到只读验收通过的设置。</p>
+              <pre><code>python -u main.py</code></pre>
+              <p>该命令启动张手示例，并立即输出日志。首次试动作时使用前面的逐轴例程。</p>
+            </section>
+
+            <section id="camera-force" aria-labelledby="camera-force-title">
+              <h2 id="camera-force-title">摄像头检测与力预测</h2>
+              <p>在 CM5 桌面终端运行。当前 USB 摄像头 YLX-4K-S858 对应 <code>/dev/video0</code>。</p>
+              <h3>只看画面和 ArUco 检测</h3>
+              <pre><code>conda activate force-predict
+cd /home/sendl/Documents/vitacleap_ws/predict/cm5_force_predict
+v4l2-ctl --list-devices
+python aruco_camera.py --scan --camera 0</code></pre>
+              <p><code>--list-devices</code> 列出相机及其节点，<code>--scan</code> 打开识别预览，<code>--camera 0</code> 使用 <code>/dev/video0</code>。如果实际节点是 <code>/dev/video2</code>，则填写 <code>--camera 2</code>。</p>
+              <p>画面会框出 ArUco 标记，终端会打印检测到的 ID。目标标记使用 <code>DICT_5X5_100</code> 字典，ID 为 42。按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出预览，释放摄像头后再启动预测。</p>
+
+              <h3>用摄像头实时预测力</h3>
+              <pre><code>python predict_force_camera.py</code></pre>
+              <p>直接运行会使用已绑定的摄像头和训练好的模型。更换设备时，先确认 USB 采集节点，再用 <code>--camera</code> 加实际编号重新绑定。</p>
+              <ol>
+                <li>让摄像头稳定拍到 ID 42，卸掉测力结构上的外力。</li>
+                <li>点击摄像头画面，按一次空格，保持空载直到收满 20 个有效帧。</li>
+                <li>看到 <strong>Target OK</strong> 后再施力。画面和终端会显示 Fx、Fy、Fz、Tx、Ty、Tz。</li>
+              </ol>
+              <p>在预测窗口按 <kbd>S</kbd> 保存相机参数，按 <kbd>P</kbd> 打印参数，按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出。调整相机参数或长时间丢失标记后，按提示重新做空载参考。</p>
+
+              <h3>常见问题</h3>
+              <p>出现 <strong>Target missing</strong> 时，确认 ID 42 完整、清晰可见。相机打开失败时，核对编号，并关闭占用相机的窗口。</p>
+              <p>检查环境与模型时，在预测目录运行 <code>python check_runtime.py</code>。输出单位沿用训练数据，用已知载荷验证精度。</p>
+            </section>
+
+            <section id="parameters" aria-labelledby="parameters-title">
+              <h2 id="parameters-title">参数速查</h2>
+              <p>在脚本命令末尾加 <code>--help</code>，可查看该脚本的参数说明。</p>
+              <h3 id="motor-parameters">电机验收脚本</h3>
+              <table aria-labelledby="motor-parameters">
+                <thead><tr><th scope="col">命令或参数</th><th scope="col">用途</th></tr></thead>
+                <tbody>
+                  <tr><td><code>readonly_acceptance.py</code></td><td>完整验收，输出 JSON 报告。默认设备为验收时使用的 FTDI 固定路径。</td></tr>
+                  <tr><td><code>--device /dev/ttyUSB0</code></td><td>在完整验收中覆盖默认设备。</td></tr>
+                  <tr><td><code>--expected-ids 0-15</code></td><td>在完整验收中指定期望的 ID 范围。</td></tr>
+                  <tr><td><code>--ids 0 4 8</code></td><td>在简化版中只读取列出的几个电机。</td></tr>
+                  <tr><td><code>--baud 57600</code></td><td>指定本次通信速率。新例程使用验收的预设。</td></tr>
+                </tbody>
+              </table>
+              <h3 id="force-parameters">力预测脚本</h3>
+              <table aria-labelledby="force-parameters">
+                <thead><tr><th scope="col">参数</th><th scope="col">用途</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--camera 2</code></td><td>选择 <code>/dev/video2</code>，并更新当前相机的绑定记录。</td></tr>
+                  <tr><td><code>--width 1280 --height 720</code></td><td>请求采集尺寸。当前配置为 1280 × 720。</td></tr>
+                  <tr><td><code>--fps 30</code></td><td>请求采集帧率，当前配置为 30。有效预测需要稳定识别标记。</td></tr>
+                  <tr><td><code>--marker-id 42</code></td><td>指定要预测的 ArUco ID。当前装置使用 ID 42。</td></tr>
+                  <tr><td><code>--dictionary DICT_5X5_100</code></td><td>指定 ArUco 字典，须与实际标记一致。</td></tr>
+                  <tr><td><code>--no-tune</code></td><td>关闭调参滑块窗口，主画面仍会显示。</td></tr>
+                  <tr><td><code>--force-smoothing-tau 0</code></td><td>关闭预测值平滑。默认时间常数为 0.15 秒。</td></tr>
+                  <tr><td><code>--reference-loss-timeout 1</code></td><td>默认丢失约 1 秒后清空参考。设为 0 时，漏检后立即清空。</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="ssh" aria-labelledby="ssh-title">
+              <h2 id="ssh-title">SSH 远程连接</h2>
+              <h3>查询树莓派的用户名和主机名</h3>
+              <pre><code>whoami
+hostname</code></pre>
+              <p><code>whoami</code> 显示登录用户名，<code>hostname</code> 显示主机名。SSH 中 <code>@</code> 左侧填写用户名，右侧填写主机名或 IP 地址。本机的用户名为 <code>sendl</code>，主机名为 <code>raspberrypi</code>。</p>
+
+              <h3>在树莓派桌面终端启用 SSH</h3>
+              <pre><code>sudo systemctl enable --now ssh
+systemctl is-active ssh</code></pre>
+              <p><code>enable</code> 设置开机启动，<code>--now</code> 立即启动服务。第二条命令输出 <code>active</code>，表示 SSH 正在运行。</p>
+
+              <h3>查询树莓派的 Wi-Fi IP</h3>
+              <pre><code>ip -4 -br addr show wlan0
+hostname -I
+nmcli -g IP4.ADDRESS device show wlan0</code></pre>
+              <p><code>-4</code> 只显示 IPv4，<code>-br</code> 使用简洁格式。<code>wlan0</code> 是本机的 Wi-Fi 接口。<code>hostname -I</code> 中的 <code>I</code> 须大写。它会列出多个接口的地址，可能包含 VPN。</p>
+              <p><code>nmcli -g</code> 只输出指定字段，这里查询的是 <code>wlan0</code> 的 IPv4 地址。如果结果带有 <code>/23</code> 等后缀，连接时填写斜杠前的 IP 地址。</p>
+
+              <h3>从另一台电脑连接</h3>
+              <p>让两台设备连到同一个 Wi-Fi，在另一台电脑的终端运行以下命令。</p>
+              <pre><code>ssh sendl@raspberrypi.local</code></pre>
+              <p>如果无法解析 <code>raspberrypi.local</code>，用上一步查到的树莓派 IP 地址替换它。</p>
+              <pre><code>ssh sendl@&lt;树莓派 IP 地址&gt;</code></pre>
+              <p>提示输入密码时，填写树莓派上 <code>sendl</code> 账户的登录密码。</p>
+              <p><a href="https://www.raspberrypi.com/documentation/computers/remote-access.html#ssh">树莓派官方远程访问与 SSH 说明</a></p>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

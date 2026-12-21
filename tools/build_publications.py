@@ -26,6 +26,8 @@ CONTROL_LECTURE_TEMPLATE = 'automatic-control-lecture'
 LECTURE_NOTES_VERSION = '20261211-multiple-lectures'
 READING_ROUTE = 'teaching/reading'
 READING_DETAIL_ROUTE = f'{READING_ROUTE}/note'
+VITACLEAP_ROUTE = f'{READING_ROUTE}/vitacleap'
+VITACLEAP_SOURCE = 'vitacleap-manual'
 READING_TITLE = 'Recent Reads'
 READING_DESCRIPTION = 'Papers and articles I’ve been thinking about.'
 PCB_COURSE_ROUTE = 'teaching/pcb-design'
@@ -55,7 +57,7 @@ COURSES = {
     'pcb-design': ('PCB Design', '印制电路板设计'),
 }
 CONTENTS_SOURCES = COURSES.keys() | {f'pcb-{lab}' for lab in PCB_PRACTICES} | {
-    MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, AIC_RESULTS_SLUG,
+    MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, AIC_RESULTS_SLUG, VITACLEAP_SOURCE,
 }
 CONTENTS_VERSION = '20261211-shared-contents'
 esc = html.escape
@@ -597,6 +599,10 @@ def reading_overview():
         <section class="publications reading-page" aria-labelledby="reading-heading">
           <h1 id="reading-heading">{READING_TITLE}</h1>
           <p class="reading-intro">{READING_DESCRIPTION}</p>
+          <p class="reading-resource-links">
+            <a href="dexterous-hands/" lang="zh-CN">机器人灵巧手发展综述</a>
+            <a href="vitacleap/">ViTacLEAP</a>
+          </p>
           <div id="reading-filter" class="reading-filter" hidden>
             <div id="reading-category-filter" class="reading-category-filter" hidden>
               <label for="reading-category">Filter by category</label>
@@ -660,6 +666,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     header = site_header(homepage, prefix, section + '/')
     back_path, back_label = back or (('teaching/', 'Teaching') if is_course else ('', 'Homepage'))
     source = source or slug
+    language = 'zh-CN' if source == VITACLEAP_SOURCE else 'en'
+    skip_label = '跳到正文' if language == 'zh-CN' else 'Skip to content'
     source_extension = 'json' if slug in {READING_ROUTE, READING_DETAIL_ROUTE} else 'html'
     source_notice = '' if is_publications else f'      <!-- Page content is maintained in data/{esc(source)}.{source_extension}. -->\n'
     robots = '' if indexable else '\n    <meta name="robots" content="noindex">'
@@ -672,10 +680,12 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         course_assets += f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
     elif slug == READING_ROUTE:
         contents_class = ' contents-page reading-index-main'
-        course_assets += f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
+        course_assets += (f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
+                          f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands.css?v=reading-resources">')
     elif source in CONTENTS_SOURCES:
         contents_class = ' contents-page'
-        title_in_chinese = source in {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG} or slug.startswith(f'{PCB_COURSE_ROUTE}/')
+        chinese_sources = {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, VITACLEAP_SOURCE}
+        title_in_chinese = source in chinese_sources or slug.startswith(f'{PCB_COURSE_ROUTE}/')
         content = with_page_contents(content, '目录' if title_in_chinese else 'On this page')
         script_version = '20261217-projects' if source == CNC_COMPETITION_SLUG else CONTENTS_VERSION
         course_assets += (f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
@@ -693,8 +703,10 @@ def content_page(homepage, content, slug, title, description, source=None, back=
                          f'\n    <script type="module" src="{prefix}assets/lecture-notes.mjs?v={LECTURE_NOTES_VERSION}"></script>')
     if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
         lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261214-reading-tags"></script>'
+    elif source == VITACLEAP_SOURCE:
+        lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/vitacleap-manual.css">'
     return f'''<!doctype html>
-<html lang="en"{html_class}>
+<html lang="{language}"{html_class}>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -708,7 +720,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     <script src="{prefix}assets/visits.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{skip_label}</a>
 {header}
     <main id="main-content" class="container main-content news-page{contents_class}">
       <a class="paper-back" href="{prefix}{back_path}">← {back_label}</a>
@@ -1062,6 +1074,13 @@ def main():
         homepage, reading_detail(), READING_DETAIL_ROUTE, 'Reading Note',
         'Full reading notes and references from SenseDex Lab.',
         source='reading', back=(READING_ROUTE + '/', READING_TITLE), indexable=False))
+    vitacleap_folder = ROOT / VITACLEAP_ROUTE
+    vitacleap_folder.mkdir(exist_ok=True)
+    vitacleap_content = (ROOT / 'data' / f'{VITACLEAP_SOURCE}.html').read_text(encoding='utf-8')
+    (vitacleap_folder / 'index.html').write_text(content_page(
+        homepage, vitacleap_content, VITACLEAP_ROUTE, 'ViTacLEAP · CM5 操作指南',
+        'ViTacLEAP 的 CM5 开机验收、运动控制、摄像头检测、力预测与 SSH 操作指南。',
+        source=VITACLEAP_SOURCE, back=(READING_ROUTE + '/', READING_TITLE), indexable=False), encoding='utf-8')
     cnc_content = (ROOT / 'data' / f'{CNC_COMPETITION_SLUG}.html').read_text()
     cnc_folder = teaching_folder / CNC_COMPETITION_SLUG
     cnc_folder.mkdir(exist_ok=True)
