@@ -54,6 +54,7 @@
   padding-inline-start: .85em;
 }
 .hand-entry + .hand-entry { margin-top: 1.4em; }
+.hand-entry-text { grid-template-columns: minmax(0, 1fr); }
 .hand-entry::before {
   position: absolute;
   inset-block-start: .6em;
@@ -98,16 +99,43 @@
 }
 .hand-date time { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 650; }
 .hand-entry-body .hand-feature { margin-bottom: .15em; font-weight: 600; }
-.hand-entry-body .hand-sources {
+.hand-review .hand-sources {
   display: flex;
   flex-wrap: wrap;
   gap: .15em .9em;
   margin-top: .4em;
   font-size: .86em;
 }
+.hand-section-intro { margin: 0 0 1em; }
+.hand-company-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8em;
+}
+.hand-company {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: .9em 1em;
+  border: 1px solid #e9e1e9;
+  border-radius: 8px;
+  background: #fdfbfc;
+  overflow-wrap: anywhere;
+}
+.hand-company h3 { margin: 0; line-height: 1.35; font-size: 1.03em; }
+.hand-company h3 span { color: var(--muted); font-size: .85em; font-weight: 500; }
+.hand-company-model { margin: .18em 0 .6em; color: var(--accent); font-weight: 650; }
+.hand-company dl { margin: 0 0 .6em; font-size: .92em; }
+.hand-company dt { margin-top: .45em; font-weight: 650; }
+.hand-company dd { margin: 0; }
+.hand-company .hand-sources { margin: auto 0 0; }
 .hand-comparison { margin: 0; }
 .hand-comparison dt { margin-top: .75em; font-weight: 650; }
 .hand-comparison dd { margin: .15em 0 0; }
+.hand-surveys { margin: 0; padding-inline-start: 1.3em; }
+.hand-surveys li + li { margin-top: .7em; }
+.hand-surveys li > a { font-weight: 650; }
+.hand-surveys li p { margin: .15em 0 0; }
 .hand-review-section figure { margin: .95em 0 1.2em; }
 .hand-full-image { display: inline-block; max-width: 100%; }
 .hand-full-image img { display: block; max-width: 100%; height: auto; }
@@ -115,6 +143,7 @@
 
 @media (max-width: 550px) {
   .hand-entry { gap: .55em; padding-inline-start: .55em; }
+  .hand-company-grid { grid-template-columns: 1fr; }
   .hand-review-layout .page-contents ul { display: flex; flex-wrap: wrap; gap: .25em; }
   .hand-review-layout .page-contents li { margin: 0; }
   .hand-review-layout .page-contents a { padding: .28em .55em; }
