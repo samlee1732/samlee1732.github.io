@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN" class="compact-page">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="机器人灵巧手发展综述，含八款代表性平台的时间线、设计比较与原图对照。">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#92316f">
+    <title>机器人灵巧手发展综述 | SenseDex Lab</title>
+    <link rel="icon" href="../../../assets/sensedex-mark-small.png" type="image/png">
+    <link rel="apple-touch-icon" href="../../../assets/sensedex-mark-small.png">
+    <link rel="stylesheet" href="../../../assets/styles.css?v=20261214-pdf-link">
+    <link rel="stylesheet" href="../../../assets/page-contents.css?v=20261211-shared-contents">
+    <link rel="stylesheet" href="../../../assets/dexterous-hands.css">
+    <script src="../../../assets/main.js?v=20261124-smartcar-guide" defer></script>
+    <script src="../../../assets/visits.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    <header class="site-header" lang="en">
+      <div class="container header-inner">
+        <a class="brand" href="../../../" aria-label="SenseDex Lab homepage">
+          <span class="brand-heading">
+            <img class="brand-mark" src="../../../assets/sensedex-mark-small.png" alt="" width="192" height="192">
+            <span class="brand-name">SenseDex Lab</span>
+          </span>
+          <span class="brand-subtitle">Sensing and Dexterous Manipulation Laboratory</span>
+          <span class="brand-subtitle-zh" lang="zh-CN">感知与灵巧操作实验室</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
+          <a class="nav-link" href="../../../">Homepage</a>
+          <a class="nav-link" href="../../../publications/">Publication</a>
+          <a class="nav-link" href="../../../team/">Team</a>
+          <a class="nav-link is-current" href="../../../teaching/" aria-current="page">Teaching</a>
+          <a class="nav-link" href="../../../news/">News</a>
+        </nav>
+        <div class="site-search">
+          <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search-panel" aria-label="Open search">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><defs><linearGradient id="search-gradient" x1="0" x2="1"><stop offset="0" stop-color="#d41465"/><stop offset="1" stop-color="#1756a5"/></linearGradient></defs><circle cx="13.5" cy="13.5" r="9.5"/><path d="m21 21 7 7"/></svg>
+          </button>
+          <div id="site-search-panel" class="search-panel" hidden>
+            <form class="search-form" role="search">
+              <label class="visually-hidden" for="site-search-input">Search this website / 搜索本站</label>
+              <input id="site-search-input" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false" maxlength="200" aria-describedby="search-status">
+              <button class="search-submit" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+            </form>
+            <p id="search-status" class="search-status" role="status" aria-live="polite" hidden></p>
+            <ol class="search-results" aria-label="Search results" hidden></ol>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="container main-content news-page contents-page hand-review-main">
+      <a class="paper-back" href="../" lang="en">← Recent Reads</a>
+      <div class="page-with-contents hand-review-layout">
+        <nav class="page-contents" aria-label="综述目录">
+          <details open>
+            <summary>目录</summary>
+            <ul role="list">
+              <li><a href="#foundations">2000–2012</a></li>
+              <li><a href="#open-platforms">2022–2023</a></li>
+              <li><a href="#integrated-hands">2025</a></li>
+              <li><a href="#comparison">设计比较</a></li>
+              <li><a href="#figures">原图与尺寸对照</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="hand-review" aria-labelledby="hand-review-title">
+          <h1 id="hand-review-title">机器人灵巧手发展综述</h1>
+          <p class="hand-review-subtitle" lang="en">A Brief Review of Robotic Dexterous Hands</p>
+          <p class="hand-review-intro">灵巧手的设计涉及关节如何运动、驱动器装在哪里，以及如何感知与物体的接触。早期的 Stanford/JPL Hand 已用三指结构研究运动学和力控制。以下以八款平台为例，按所标注的原型、发布或论文年份梳理这些设计思路。<a href="https://doi.org/10.1177/027836498200100102">Stanford/JPL 原始论文（1982）</a></p>
+
+          <div aria-label="发展时间线">
+            <section class="hand-period" id="foundations" aria-labelledby="foundations-title">
+              <h2 id="foundations-title"><span>2000–2012</span>仿生结构与研究平台</h2>
+              <ol class="hand-timeline" role="list">
+              <li id="shadow" class="hand-entry">
+                <a class="hand-thumbnail" href="#figure-leap-v2" aria-label="查看 Shadow Dexterous Hand 的原始对比图">
+                  <span class="hand-crop" style="--crop-aspect: 0.80741; --image-width: 706.422%; --image-left: -277.982%; --image-top: -80.741%">
+                    <img src="../../../assets/reading/dexterous-hands/leap-v2.jpg" width="770" height="301" loading="lazy" decoding="async" alt="">
+                  </span>
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2000">2000</time><span>首款电机驱动版</span></p>
+                  <h3 lang="en">Shadow Dexterous Hand</h3>
+                  <p class="hand-feature">腱绳传动与高自由度</p>
+                  <p>Shadow Robot 从 1987 年的木制原型发展到 2000 年的电机驱动版。后续经典型号用腱绳驱动五指，官方列出 24 个自由度和 20 个独立动作，体现了以接近人手的关节结构支持精细抓握与手内操作的设计路线。</p>
+                  <p class="hand-sources"><a href="https://shadowrobot.com/our-roadmap-to-useful-robotics-2/">官方历史</a><a href="https://shadowrobot.com/dexterous-hand-series/">型号规格</a></p>
+                </div>
+              </li>
+              <li id="allegro" class="hand-entry">
+                <a class="hand-thumbnail" href="#figure-leap-v1" aria-label="查看 Allegro Hand 的原始对比图">
+                  <span class="hand-crop" style="--crop-aspect: 0.59060; --image-width: 803.409%; --image-left: -181.818%; --image-top: -16.779%">
+                    <img src="../../../assets/reading/dexterous-hands/leap-v1.jpg" width="707" height="248" loading="lazy" decoding="async" alt="">
+                  </span>
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2012">2012</time><span>V1.0 发布</span></p>
+                  <h3 lang="en">Allegro Hand</h3>
+                  <p class="hand-feature">四指独立关节驱动</p>
+                  <p>SimLab 发布初代 Allegro Hand。图示系列采用三根手指加一根拇指，每指 4 个主动自由度，关节内集成电机。独立的关节控制使它成为抓取、遥操作与手内操作研究常用的对照平台。</p>
+                  <p class="hand-sources"><a href="https://allegrohand.com/sub/about/allegro.php">官方沿革</a><a href="https://www.allegrohand.com/sub/product/p.php?idx=1">V4 规格</a></p>
+                </div>
+              </li>
+              <li id="inmoov" class="hand-entry">
+                <a class="hand-thumbnail" href="#figure-leap-v1" aria-label="查看 InMoov 的原始对比图">
+                  <span class="hand-crop" style="--crop-aspect: 0.70588; --image-width: 736.458%; --image-left: -443.750%; --image-top: -30.147%">
+                    <img src="../../../assets/reading/dexterous-hands/leap-v1.jpg" width="707" height="248" loading="lazy" decoding="async" alt="">
+                  </span>
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2012">2012</time><span>初代设计</span></p>
+                  <h3 lang="en">InMoov</h3>
+                  <p class="hand-feature">3D 打印与低成本复现</p>
+                  <p>Gaël Langevin 从可打印的手部设计起步，公开了手和前臂的装配资料。图中的手由前臂舵机通过拉线带动手指，每指一台舵机。这种结构把驱动器留在手掌之外，让手部保持轻巧，也便于教学复现。</p>
+                  <p class="hand-sources"><a href="https://inmoov.fr/inmoov-hand/">项目沿革</a><a href="https://inmoov.fr/hand-and-forarm/">原版手部装配</a></p>
+                </div>
+              </li>
+              </ol>
+            </section>
+
+            <section class="hand-period" id="open-platforms" aria-labelledby="open-platforms-title">
+              <h2 id="open-platforms-title"><span>2022–2023</span>模块化、触觉与低成本复现</h2>
+              <ol class="hand-timeline" role="list">
+              <li id="dmanus" class="hand-entry">
+                <a class="hand-thumbnail" href="#figure-leap-v1" aria-label="查看 D’Manus 的原始对比图">
+                  <span class="hand-crop" style="--crop-aspect: 1.00000; --image-width: 433.742%; --image-left: -319.632%; --image-top: -6.748%">
+                    <img src="../../../assets/reading/dexterous-hands/leap-v1.jpg" width="707" height="248" loading="lazy" decoding="async" alt="">
+                  </span>
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2022">2022</time><span>预印本公开</span></p>
+                  <h3 lang="en">D’Manus</h3>
+                  <p class="hand-feature">大面积触觉</p>
+                  <p>三指、10 自由度的模块化平台，以 Dynamixel 舵机驱动关节。ReSkin 磁触觉皮肤覆盖指尖与掌面，研究用它采集接触信息并进行分拣实验。论文于 2023 年正式发表于 IEEE RA-L。</p>
+                  <p class="hand-sources"><a href="https://arxiv.org/abs/2210.15658">2022 预印本</a><a href="https://sites.google.com/view/dmanus">项目与装配资料</a></p>
+                </div>
+              </li>
+              <li id="leap" class="hand-entry">
+                <a class="hand-thumbnail" href="#figure-leap-v1" aria-label="查看 LEAP Hand 的原始对比图">
+                  <span class="hand-crop" style="--crop-aspect: 0.54248; --image-width: 851.807%; --image-left: -409.639%; --image-top: -15.033%">
+                    <img src="../../../assets/reading/dexterous-hands/leap-v1.jpg" width="707" height="248" loading="lazy" decoding="async" alt="">
+                  </span>
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2023">2023</time><span>RSS 论文</span></p>
+                  <h3 lang="en">LEAP Hand</h3>
+                  <p class="hand-feature">关节布局与研究复现</p>
+                  <p>卡内基梅隆大学团队以可采购的标准舵机和 3D 打印件构建四指、16 自由度的灵巧手，并调整掌指关节轴的布局，使手指在更多屈伸姿态下仍能侧摆。项目开放了 CAD、URDF、仿真环境和控制接口。</p>
+                  <p class="hand-sources"><a href="https://roboticsproceedings.org/rss19/p089.html">RSS 2023 论文</a><a href="https://v1.leaphand.com/">项目与装配资料</a></p>
+                </div>
+              </li>
+              <li id="leap-c" class="hand-entry">
+                <a class="hand-thumbnail" href="#figure-leap-v1" aria-label="查看 LEAP-C Hand 的原始对比图">
+                  <span class="hand-crop" style="--crop-aspect: 0.59494; --image-width: 752.128%; --image-left: -261.702%; --image-top: -11.392%">
+                    <img src="../../../assets/reading/dexterous-hands/leap-v1.jpg" width="707" height="248" loading="lazy" decoding="async" alt="">
+                  </span>
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2023">2023</time><span>同篇论文对照</span></p>
+                  <h3 lang="en">LEAP-C Hand</h3>
+                  <p class="hand-feature">关节结构对照</p>
+                  <p>LEAP 团队用相同零件和舵机构建对照原型。LEAP-C 的手指侧摆轴固定在手掌参考系中，手指弯曲后侧摆的作用减弱。与 LEAP Hand 对照，可以单独观察掌指关节轴布置带来的差异。</p>
+                  <p class="hand-sources"><a href="https://arxiv.org/abs/2309.06440">论文中的对照设计</a></p>
+                </div>
+              </li>
+              </ol>
+            </section>
+
+            <section class="hand-period" id="integrated-hands" aria-labelledby="integrated-hands-title">
+              <h2 id="integrated-hands-title"><span>2025</span>触觉集成与刚柔混合</h2>
+              <ol class="hand-timeline" role="list">
+              <li id="orca" class="hand-entry">
+                <a class="hand-thumbnail" href="#figure-orca-v1" aria-label="查看 ORCA v1 的结构原图">
+                  <span class="hand-crop" style="--crop-aspect: 0.55234; --image-width: 201.210%; --image-left: -39.919%; --image-top: 0.000%">
+                    <img src="../../../assets/reading/dexterous-hands/orca-v1.jpg" width="499" height="449" loading="lazy" decoding="async" alt="">
+                  </span>
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2025-04">2025</time><span>4 月预印本</span></p>
+                  <h3 lang="en">ORCA v1</h3>
+                  <p class="hand-feature">指尖触觉与可维护性</p>
+                  <p>ETH Zurich 团队采用腱绳驱动 16 个手指自由度，并增加 1 个腕部自由度。五个指尖集成薄膜压力传感器用于接触检测，关节可在过载时脱开，腱绳张紧机构和自动校准用于简化装配与维护。论文于同年发表于 IROS。</p>
+                  <p class="hand-sources"><a href="https://www.orcahand.com/paper">论文与 v1 资料</a><a href="https://github.com/orcahand">ORCA Dexterity GitHub</a></p>
+                </div>
+              </li>
+              <li id="leap-v2" class="hand-entry">
+                <a class="hand-thumbnail" href="#figure-leap-v2" aria-label="查看 LEAP Hand V2 Advanced 的原始对比图">
+                  <span class="hand-crop" style="--crop-aspect: 0.78621; --image-width: 675.439%; --image-left: -162.281%; --image-top: -73.793%">
+                    <img src="../../../assets/reading/dexterous-hands/leap-v2.jpg" width="770" height="301" loading="lazy" decoding="async" alt="">
+                  </span>
+                </a>
+                <div class="hand-entry-body">
+                  <p class="hand-date"><time datetime="2025">2025</time><span>Humanoids 论文</span></p>
+                  <h3 lang="en">LEAP Hand V2 Advanced</h3>
+                  <p class="hand-feature">刚柔混合与可折叠手掌</p>
+                  <p>刚性内骨架提供支撑，柔性外层顺应物体接触。两个独立驱动的掌部关节改变掌形，帮助贴合工具的手柄。项目列出 21 个运动自由度和 17 个驱动电机，部分指间关节采用腱绳耦合。</p>
+                  <p class="hand-sources"><a href="https://v2-adv.leaphand.com/">项目主页</a><a href="https://doi.org/10.1109/Humanoids65713.2025.11203038">Humanoids 2025 论文</a></p>
+                </div>
+              </li>
+              </ol>
+            </section>
+
+            <section id="comparison" class="hand-review-section" aria-labelledby="comparison-title">
+              <h2 id="comparison-title">设计比较</h2>
+              <dl class="hand-comparison">
+                <dt>驱动布局</dt>
+                <dd>Allegro 和 LEAP 把电机放在关节处，传动链短，但要在手指中留出电机空间。InMoov、Shadow 和 ORCA 用腱绳把驱动器与关节分开，可以把手指做得更紧凑，同时需要管理腱绳布线与张紧。</dd>
+                <dt>手指和手掌的运动</dt>
+                <dd>比较手内操作能力时，要看拇指对掌、手指弯曲时的侧摆，以及掌形能否随工具改变。LEAP-C 给出了关节轴布置的对照，LEAP V2 Advanced 则展示了主动掌关节的作用。</dd>
+                <dt>接触反馈与复现</dt>
+                <dd>D’Manus 关注指尖和掌面的触觉覆盖，ORCA v1 则在各指尖检测接触，并将校准、张紧和检修纳入硬件设计。比较复现难度时，值得同时检查装配文档、仿真模型和控制接口。</dd>
+              </dl>
+            </section>
+
+            <section id="figures" class="hand-review-section" aria-labelledby="figures-title">
+              <h2 id="figures-title">原图与尺寸对照</h2>
+              <p>时间线中的局部图用于辨认型号。尺寸对比请看同一张原图中的标尺或人手参照。</p>
+              <figure id="figure-leap-v1">
+                <a class="hand-full-image" href="../../../assets/reading/dexterous-hands/leap-v1.jpg">
+                  <img src="../../../assets/reading/dexterous-hands/leap-v1.jpg" width="707" height="248" loading="lazy" decoding="async" alt="标尺与人手、Allegro、LEAP-C、LEAP、InMoov 及 D’Manus 的同尺度对照">
+                </a>
+                <figcaption>LEAP Hand 的同尺度对照。<a href="https://www.roboticsproceedings.org/rss19/p089.pdf#page=2">Shaw 等，RSS 2023，图 3</a></figcaption>
+              </figure>
+              <figure id="figure-leap-v2">
+                <a class="hand-full-image" href="../../../assets/reading/dexterous-hands/leap-v2.jpg">
+                  <img src="../../../assets/reading/dexterous-hands/leap-v2.jpg" width="770" height="301" loading="lazy" decoding="async" alt="人手、LEAP V2 Advanced、Shadow、InMoov、LEAP 及 Allegro 的同尺度对照">
+                </a>
+                <figcaption>LEAP Hand V2 Advanced 的同尺度对照。<a href="https://kennyshaw.net/phd_thesis_proposal.pdf#page=120">Shaw 的博士课题报告，图 7.2</a></figcaption>
+              </figure>
+              <figure id="figure-orca-v1">
+                <a class="hand-full-image" href="../../../assets/reading/dexterous-hands/orca-v1.jpg">
+                  <img src="../../../assets/reading/dexterous-hands/orca-v1.jpg" width="499" height="449" loading="lazy" decoding="async" alt="ORCA v1 的指尖传感器、硅胶皮肤、可脱开关节与腱绳张紧结构">
+                </a>
+                <figcaption>ORCA v1 的触觉与机械结构。节选自 <a href="https://arxiv.org/html/2504.04259v2#S1.F1">Christoph 等，图 1A</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。</figcaption>
+              </figure>
+            </section>
+          </div>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>
