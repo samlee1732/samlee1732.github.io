@@ -137,10 +137,13 @@ python aruco_camera.py --scan --camera 0</code></pre>
               <p>画面会框出 ArUco 标记，终端会打印检测到的 ID。目标标记使用 <code>DICT_5X5_100</code> 字典，ID 为 42。按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出预览，释放摄像头后再启动预测。</p>
 
               <h3 id="index-camera" data-contents-label="选取食指摄像头">接了四个摄像头，怎样只打开食指的画面？</h3>
-              <p>在上面的预测目录运行 <code>v4l2-ctl --list-devices</code>，记下列出的采集节点。一个摄像头可能列出多个 <code>/dev/videoN</code>。可以用 <code>v4l2-ctl -d /dev/video4 --list-formats-ext</code> 查看某个节点支持的采集格式，其中 <code>4</code> 换成实际编号。</p>
-              <p>逐个替换 <code>--camera</code> 的数字来预览。保持灵巧手静止，在食指镜头前遮一下，或轻触食指的柔性表面，观察哪路画面出现对应的变化。每看完一路，先按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出，再开下一路。</p>
+              <p>在上面的预测目录，先退出正在使用摄像头的程序，再运行下列命令。第一条列出采集设备，第二条逐个检查并预览可用的摄像头。</p>
+              <pre><code>v4l2-ctl --list-devices
+python aruco_camera.py --scan</code></pre>
+              <p>点击预览窗口，按 <kbd>N</kbd> 切换下一路。保持灵巧手静止，在食指镜头前遮一下，或轻触食指的柔性表面，观察哪路画面出现对应的变化。记下画面左上角 <code>Camera</code> 后的数字，再按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 退出。</p>
               <p>如果确认食指对应 <code>/dev/video4</code>，打开这一路的命令如下。</p>
               <pre><code>python aruco_camera.py --scan --camera 4</code></pre>
+              <p>一个摄像头可能列出多个 <code>/dev/videoN</code>。如果某个节点打不开，可以用 <code>v4l2-ctl -d /dev/video4 --list-formats-ext</code> 查看它支持的采集格式，其中 <code>4</code> 换成实际编号。</p>
               <p>如果几路画面很相似，可以关闭预览，暂时只接食指摄像头，再通过设备列表确认它所用的 USB 端口。</p>
               <p>重启或重新插拔可能会改变设备编号。确认食指对应的采集节点后，记下下列输出中指向该节点的 <code>by-path</code> 链接，并保持食指摄像头接在同一个 USB 端口。以后根据这个链接当前指向的 <code>videoN</code>，填写 <code>--camera N</code>。</p>
               <pre><code>ls -l /dev/v4l/by-path/</code></pre>
