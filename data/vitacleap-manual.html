@@ -7,36 +7,60 @@
               <li data-verification="confirmed">实测可用</li>
             </ul>
 
-            <section id="read-only" class="vitacleap-status" data-verification="pending" aria-labelledby="read-only-title">
+            <section id="read-only" aria-labelledby="read-only-title">
               <h2 id="read-only-title">开机与电机只读验收</h2>
-              <p class="vitacleap-status-label">待确认</p>
               <h3>开机后打开终端</h3>
-              <pre><code>conda activate force-predict
-cd /home/sendl/Documents/vitacleap_ws/LEAP_Hand_API-main/python</code></pre>
-              <p>如果终端找不到 <code>conda</code>，先加载 Miniforge 配置，再激活环境。<code>cd</code> 用于进入脚本所在目录。</p>
-              <pre><code>source /home/sendl/miniforge3/etc/profile.d/conda.sh
-conda activate force-predict</code></pre>
+              <div class="vitacleap-status" data-verification="confirmed">
+                <p class="vitacleap-status-label">实测可用 · 激活 Conda 环境</p>
+                <pre><code>conda activate force-predict</code></pre>
+              </div>
+              <div class="vitacleap-status" data-verification="confirmed">
+                <p class="vitacleap-status-label">实测可用 · 进入电机脚本目录</p>
+                <pre><code>cd /home/sendl/Documents/vitacleap_ws/LEAP_Hand_API-main/python</code></pre>
+              </div>
+              <div class="vitacleap-status" data-verification="pending">
+                <p class="vitacleap-status-label">待确认 · 仅在找不到 conda 时使用</p>
+                <pre><code>source /home/sendl/miniforge3/etc/profile.d/conda.sh</code></pre>
+                <p>加载 Miniforge 配置后，重新执行上面的环境激活和目录切换命令。</p>
+              </div>
 
               <h3>验收整只手并保存报告</h3>
-              <p>接好配套电源和 USB 数据线，保持扭矩关闭，退出占用串口的程序。先列出串口，核对 FTDI 设备。</p>
-              <pre><code>python -m serial.tools.list_ports -v
-python readonly_acceptance.py</code></pre>
-              <p><code>-m</code> 运行串口列表模块，<code>-v</code> 显示详细信息。验收脚本预设 FTDI 的 <code>by-id</code> 路径、57600 baud 和 ID 0–15。确认终端发现 ID 0–15 且总结果为 <strong>PASS</strong>。JSON 报告保存在 <code>reports/</code>。</p>
-              <pre><code>python readonly_acceptance.py --device /dev/ttyUSB0 --baud 57600</code></pre>
-              <p><code>--device</code> 用实际串口覆盖默认路径，<code>--baud</code> 指定通信速率。验收只发送 <code>PING</code> 和 <code>READ</code>。</p>
+              <p>接好配套电源和 USB 数据线，保持扭矩关闭，停止其他控制程序，清空手部活动范围。只读脚本仅发送 <code>PING</code> 和 <code>READ</code>，这些指令仍可能重置已启用的总线看门狗计时器。</p>
+              <div class="vitacleap-status" data-verification="confirmed">
+                <p class="vitacleap-status-label">实测可用 · 列出串口</p>
+                <pre><code>python -m serial.tools.list_ports -v</code></pre>
+                <p><code>-v</code> 显示串口详情。本次列出两个串口，电机使用的是 <code>/dev/ttyUSB0</code>（FTDI，<code>VID:PID=0403:6014</code>），另一个是 <code>/dev/ttyAMA10</code>。</p>
+              </div>
+              <div class="vitacleap-status" data-verification="confirmed">
+                <p class="vitacleap-status-label">实测可用 · 只读验收通过（16/16）</p>
+                <pre><code>python readonly_acceptance.py</code></pre>
+                <p>脚本通过 FTDI 的 <code>by-id</code> 路径以 57600 baud 通信。ID 0–15 全部通过，总结果为 <strong>PASS</strong>。寄存器写入次数为 0，JSON 报告已保存至 <code>reports/</code>。</p>
+                <p>广播 <code>PING</code> 无法排除多个电机使用同一 ID 的情况。</p>
+              </div>
+              <div class="vitacleap-status" data-verification="pending">
+                <p class="vitacleap-status-label">待确认 · 手动指定验收串口和波特率</p>
+                <pre><code>python readonly_acceptance.py --device /dev/ttyUSB0 --baud 57600</code></pre>
+                <p>默认路径不可用时，用 <code>--device</code> 指定实际串口，用 <code>--baud</code> 指定波特率。</p>
+              </div>
 
-              <h3>快速打印一组状态</h3>
-              <pre><code>python simple_read_motor_data.py
-python simple_read_motor_data.py /dev/ttyUSB0 --ids 0</code></pre>
-              <p>无参数时，脚本选择唯一的 USB 串口并读取 ID 0–15。有多条串口时，直接指定设备路径。<code>--ids 0</code> 只读取 0 号电机。</p>
-              <p>脚本打印型号和固件、模式、扭矩、运动标志、故障码、位置、速度、电流、PWM、电压和温度。</p>
-              <p><a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/#control-table-of-ram-area">ROBOTIS XC330-M288-T 寄存器与单位</a></p>
+              <h3>读取电机状态</h3>
+              <div class="vitacleap-status" data-verification="confirmed">
+                <p class="vitacleap-status-label">实测可用 · 读取全部电机（ID 0–15）</p>
+                <pre><code>python simple_read_motor_data.py</code></pre>
+                <p>脚本自动选中唯一的 USB 串口。16 个 ID 均返回状态，型号代码为 1240，固件版本为 52。所有电机均处于模式 5，扭矩关闭，硬件错误码为 <code>0x00</code>。本次电压为 4.7–4.9 V，温度为 24–30 °C。</p>
+              </div>
+              <div class="vitacleap-status" data-verification="confirmed">
+                <p class="vitacleap-status-label">实测可用 · 指定串口读取单个电机（ID 0）</p>
+                <pre><code>python simple_read_motor_data.py /dev/ttyUSB0 --ids 0</code></pre>
+                <p><code>--ids 0</code> 只读取 0 号电机。本次读取成功（1/1），无告警或错误。位置为 118.04°，电压为 4.7 V，温度为 26 °C。</p>
+              </div>
+              <p>两种读取方式均会打印位置、速度、电流、PWM、电压和温度。参见 <a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/#control-table-of-ram-area">ROBOTIS XC330-M288-T 寄存器与单位</a>。</p>
             </section>
 
             <section id="motion" class="vitacleap-status" data-verification="pending" aria-labelledby="motion-title">
               <h2 id="motion-title">运动例程</h2>
               <p class="vitacleap-status-label">待确认</p>
-              <p>先做只读验收，再逐轴检查、小范围回参考位，最后做基础手势。</p>
+              <p>本次只读实测中，示例轴 ID 1 的位置为 160.05°，超出例程预设的起始范围（180° ± 10°）。核对实际张手参考位和各轴起始位置前，仅预览命令，勿加 <code>--execute</code>，也不要运行原版张手示例。</p>
               <h3>预览命令</h3>
               <pre><code>python leap_motion_demo.py axis --id 1 --degrees 4
 python leap_motion_demo.py home
@@ -50,7 +74,7 @@ python leap_motion_demo.py home --port /dev/ttyUSB0 --execute
 python leap_motion_demo.py gesture curl --port /dev/ttyUSB0 --execute</code></pre>
               <p><code>--port</code> 填写只读验收通过的设备。加上 <code>--execute</code> 才会发送运动命令。默认速率为 57600 baud。如果验收使用其他速率，两处命令都应加上相同的 <code>--baud</code> 值。</p>
               <p class="vitacleap-callout">回参考位依据机械安装和 2048 编码计数。程序分步执行，检查位置反馈，读数异常时停止。可用 <kbd>Ctrl+C</kbd> 中断。退出后确认扭矩已关闭。动作异常或无法确认扭矩关闭时，切断手部电源。</p>
-              <p>例程已通过虚拟串口测试，电机应答、关节方向和动作仍待实机验证。</p>
+              <p>例程已通过虚拟串口测试。实机已验证只读通信，运动指令响应、关节方向和实际动作仍待验证。</p>
 
               <h3>原版张手示例</h3>
               <pre><code>grep -nF 'DynamixelClient(motors' main.py</code></pre>
