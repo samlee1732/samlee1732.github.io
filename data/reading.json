@@ -1097,5 +1097,28 @@
     ],
     "createdAt": "2026-12-25T02:46:06.954Z",
     "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/48-2026-C-RSS-WangRelaxationAwareSensing-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
+  },
+  {
+    "id": "attention-is-all-you-need-neurips-2017",
+    "year": 2026,
+    "publicationYear": 2017,
+    "venue": "NeurIPS",
+    "category": "foundation-models",
+    "tag": "",
+    "title": "Attention Is All You Need",
+    "url": "https://arxiv.org/pdf/1706.03762v4",
+    "source": "https://github.com/tensorflow/tensor2tensor",
+    "sourceLabel": "Project Repository",
+    "note": "1. 项目想法：\n把 “The keys to the cabinet in the hallway are missing” 译成德语时，模型需要判断丢失的是钥匙，还是离动词更近的柜子。即使中间隔着好几个词，复数动词也要与“钥匙”一致。Vaswani 等人提出 Transformer，让每个词直接从整句中选取与自己相关的信息，再结合已经译出的内容生成下一个词。\n\n2. 项目需求：\n机器翻译的输入是源语言序列，输出是长度可变的目标语言序列。循环神经网络要按顺序传递状态，句首信息传到句尾要经过许多步，训练时同一句中的计算也难以并行。作者希望缩短远距离词语之间的信息传递路径，同时保留词序，并保证模型在预测下一个词时看不到后面的正确答案。\n\n3. 创新点：\n3.1 缩放点积注意力。每个位置用查询 Q 表示自己要找什么，用键 K 表示自己能匹配什么，用值 V 携带可供读取的内容。计算式为 softmax(QKᵀ / √dₖ)V。每个查询与所有键做点积，按行归一化后对值加权求和。除以键维度 dₖ 的平方根，可以避免维度增大时点积过大，使 softmax 的梯度过小。\n\n3.2 三种信息流。编码器用自注意力让源句各位置相互联系。解码器先对右移后的目标序列做带掩码的自注意力，屏蔽未来位置，再用自己的查询去读取编码器输出的键和值。训练时已知完整译文，可以并行计算各位置的预测。实际翻译时，仍需逐步生成译文。\n\n3.3 多头注意力与位置编码。基础模型的编码器和解码器各有 6 层。每个位置用 512 维向量表示，加入不同频率的正弦、余弦信号来区分词序。8 个注意力头分别在 64 维空间内计算，再拼接并投影。逐位置前馈网络将特征从 512 维扩展到 2048 维再压回 512 维。每个子层都采用残差连接和层归一化。\n\n3.4 长距离依赖的代价。长度为 n、特征维度为 d 时，全局自注意力让任意两个位置在一层内直接交互，但注意力计算量为 O(n²d)。循环层为 O(nd²)，最长信息路径随 n 线性增长。序列很长时，两两匹配本身会成为开销。\n\n4. 目前工作/实机 Demo：\n4.1（训练与评测）论文验证的是机器翻译，未做机器人仿真或实机实验。WMT 2014 英德语料约有 450 万个句对，英法语料约有 3600 万个句子。作者用 8 张 NVIDIA P100 显卡和 Adam 优化器训练，前 4000 步逐步提高学习率。基础模型训练 10 万步，约 12 小时。大模型训练 30 万步，约 3.5 天。测试时分别对最后 5 个和 20 个检查点的参数取平均，采用束宽为 4、长度惩罚系数为 0.6 的束搜索。\n\n4.2（翻译质量）会议版表 2 在 newstest2014 上用 BLEU 衡量译文与参考译文的吻合程度。英德翻译中，基础模型和大模型分别得到 27.3 和 28.4 分，大模型比 ConvS2S 集成模型高 2.04 分。英法翻译中，两者分别得到 38.1 和 41.0 分，大模型高于此前的 MoE 单模型（40.56），仍略低于 ConvS2S 集成模型（41.29）。\n\n4.3（注意力头数）表 3 在英德开发集 newstest2013 上单独比较各项设计，未对检查点取平均。保持总计算量近似不变，使用 1、8、16、32 个头时，BLEU 分别为 24.9、25.8、25.8、25.4。由单头改为 8 头有收益，继续增加头数没有带来进一步提升。\n\n版本说明：笔记与中文译文依据 NeurIPS 2017 会议论文集正式版。英文在线预览采用 arXiv:1706.03762v4，表 2 的翻译分数与会议版一致，另含英语成分句法分析实验和注意力可视化附录。",
+    "images": [
+      {
+        "path": "assets/reading/4607e01a85e743dfec0b83a23ed85f8591dea56f4f166dc07e67e4612a701b2d.webp",
+        "alt": "Figure 1 from Vaswani et al. (2017). The Transformer encoder (left) and autoregressive decoder (right) with multi-head attention and positional encodings.",
+        "width": 877,
+        "height": 1280
+      }
+    ],
+    "createdAt": "2026-12-25T03:37:08.347Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/49-2017-C-NeurIPS-VaswaniAttentionIsAllYouNeed-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   }
 ]
