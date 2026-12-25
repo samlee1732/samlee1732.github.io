@@ -1051,5 +1051,51 @@
     ],
     "createdAt": "2026-12-14T04:36:59Z",
     "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/46-2026-C-CVPR-HanGraspGenX-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
+  },
+  {
+    "id": "active-surface-reconfigurable-gripper-rss-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "RSS",
+    "category": "design-hardware",
+    "tag": "",
+    "title": "Active Surface-Driven Reconfigurable Gripper: Robust Grasping and Sequential Manipulation of Thin Objects",
+    "url": "https://arxiv.org/pdf/2608.26883v1",
+    "source": "https://roboticsproceedings.org/rss22/p200.html",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n一本书平放在桌上，指尖伸不进书底。书竖着挤在书架上，夹爪又很难把它单独抽出来。作者给夹爪的拇指装了一条小型传送带，让书沿着指面移动。取书时把书送进掌内，上架时反向转动传送带，就能把书送到两本邻书之间。\n\n2. 项目需求：\n平放的书很薄，推得太急容易打滑或弯折，从未装订的一侧抓取还可能只掀起几页。竖排取书则要求先分开邻书，再让传送带只接触目标书。夹爪需要根据书厚和摆放方式调整初始姿态，让指尖能贴着桌面滑入书底，也能插进狭窄的书缝。调位时还要维持足够的摩擦力，避免书在带面上打滑。\n\n3. 创新点：\n3.1 让拇指负责送书，另外两指负责引导。传送带表面覆有硅胶，内侧的惰轮支撑带面，增大与书的接触面积。对侧的两个楔形指尖摩擦较小，通过弹簧与连杆相连。指尖碰到桌面时能被动弯曲，书沿斜面滑入，手指再闭合夹紧。调位过程中，机械臂和另外两指都可以保持不动。\n3.2 把手指换位、开合和带面运动分开控制。三台电机各管一个动作。行星齿轮机构使两指对称转动，丝杠和四杆机构负责平行开合。抓桌上的书时，两指与拇指相对。取架上的书时，两指先分开，从目标书两侧插入，待传送带把书带出一段距离后，再转回夹持位置。\n3.3 用力学模型确定指尖角度和初始开距。作者将书视为可弯曲的梁，分析书从沿桌面滑动到爬上指尖的过程。带面所需的切向力不能超过摩擦系数与法向力的乘积。楔角过大或指尖与拇指的水平间距过小，都会增加打滑风险。样机采用 20° 楔角，平放取书时尽量张开手指，有效开距约 40 mm。\n\n4. 目前工作/实机 Demo：\n4.1（桌面取书）将夹爪装在 UR5e 上，拇指接触书面后以 0.036 m/s 的带速拉入书本，再闭合手指。四本书各试 20 次，表 II 分别记录 20、20、20、18 次成功，合计 78/80（97.5%）。两次失败都发生在最厚的书刚接触指尖时。这本书厚 14 mm，抗弯刚度也最大。另从非装订侧取书时，四本书的成功率均为 100%。\n4.2（书架取书）同样四本书各试 20 次，分别成功 18、17、18、16 次，合计 69/80（86.25%）。主要失误发生在插入书缝时，开环定位稍有偏差就会碰到书。成功插入后，作者未观察到后续调位或夹持失败。\n4.3（薄物体与连续取放）在桌面抓取塑料薄膜、织物、A4 纸和鼠标垫，每种均成功 20/20，最薄的试样仅 0.08 mm。作者还演示了从桌面取书上架、从书架取书放回桌面的连续操作。论文未报告整段流程的成功率，视觉定位仍是后续工作。\n版本说明：笔记和译文依据 RSS 2026 会议版。下方英文预览为作者的 arXiv v1，另附 3 页补充材料。",
+    "images": [
+      {
+        "path": "assets/reading/630c7f55ad0e7a73e21603e816c6b6fb597081b4fe0a21dad8baa3ec6a8cbf5d.webp",
+        "alt": "Figure 1. The reconfigurable gripper uses its belt-driven thumb to pick up a book lying flat on a desk and to pull a book from a shelf.",
+        "width": 1273,
+        "height": 1280
+      }
+    ],
+    "createdAt": "2026-12-25T02:46:06.934Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/47-2026-C-RSS-ZhengActiveSurfaceGripper-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
+  },
+  {
+    "id": "relaxation-aware-soft-gripper-rss-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "RSS",
+    "category": "perception-sensing",
+    "tag": "",
+    "title": "Relaxation-Aware Multimodal Sensing of Soft Gripper Driven by Structure-Perception-Learning",
+    "url": "https://arxiv.org/pdf/2608.26622v1",
+    "source": "https://roboticsproceedings.org/rss22/p177.html",
+    "sourceLabel": "Publication Page",
+    "note": "1. 项目想法：\n软体夹爪刚夹住物体时能施加 5 N 的力，保持相同开度几分钟后，实际抓握力却会逐渐下降。作者让夹爪同时观察手指的形变和温度，据此估计接触力随时间衰减了多少，再微调手指开度，把抓握力维持在目标值附近。\n\n2. 项目需求：\n软材料在形变保持不变时，内部应力仍会随时间下降，这种现象称为应力松弛。单看某一帧的手指形状，很难分辨夹爪刚刚接触物体，还是已经握了几分钟。加热和冷却还会改变手指刚度。同一套夹爪既要轻拿容易压瘪的纸杯，又要稳稳托住较重的玻璃杯，因此需要在不同温度和接触阶段持续估计抓握力。\n\n3. 创新点：\n3.1 让手指的刚度可调、形变可见。柔性框架内嵌形状记忆聚合物（SMP）梁，加热后变软，便于贴合物体，冷却后变硬，有利于承载。基座上的 RGB 相机以约 30 Hz 跟踪 ArUco 标记，测量手指位姿变化。红外相机以约 1 Hz 采集温度场，判断各根梁的热状态。\n3.2 把刚接触时的力和持握期间损失的力分开估计。瞬时接触力网络（ICFN）根据位姿和温度估计初始力。松弛补偿力网络（RCFN）再根据温度、初始与当前位姿及位姿变化率，用两个岭回归模型预测松弛幅值 K 和时间常数 τ 的对数。经过时间 t 后，估计损失的力为 K[1 − exp(−t/τ)]。K 决定最终会损失多少力，τ 决定衰减有多快。\n3.3 把补偿后的力用于闭环控制。系统从瞬时力中扣除预计的力损失，再由 PID 控制器根据与目标力的偏差调整电机速度。另一路温控回路调节加热膜。包含标记位姿提取在内，补偿后的力估计耗时约 4.94 ms，两路相机仍按各自的采样频率更新。\n\n4. 目前工作/实机 Demo：\n4.1（力估计与松弛重建）瞬时力数据集含 8,258 个样本，松弛数据集含 810 段各 100 s 的记录。训练、验证、测试按 70%、15%、15% 划分。测试集上瞬时力估计的平均绝对误差（MAE）为 0.651 N，松弛曲线的平均归一化均方根误差为 0.160。\n4.2（连续持握 280 秒）夹爪抓住内置压力传感器的球形测力装置，以传感器读数作为真值。目标力为 5 N，在第 100–280 s 的稳态区间，固定开度、只用瞬时力反馈、加入松弛补偿三种方案的实际持握力相对目标值的 MAE 分别为 0.333、1.327 和 0.066 N。加入补偿后，相对前两种方案分别降低约 80.2% 和 95.0%。同一区间内，估计力与实测力之间的均方根误差为 0.102 N。\n4.3（变刚度操作）夹爪分别以 5 N、6 N 和 0.3 N 的目标力抓取锤子、橙子和气球。在连续任务中，先用红外图像区分热水和常温水，再软化手指，以 1 N 抓起装常温水的纸杯倒水。随后冷却手指，提高刚度，以 6 N 握住玻璃杯递给人。论文展示了动作序列和力曲线，未报告这些任务的重复成功率。",
+    "images": [
+      {
+        "path": "assets/reading/e94780086b57ba315b5aacb5b63691b6c9f96e512108d71bf8e101f707f69e27.webp",
+        "alt": "Figure 1. An octopus-inspired soft gripper combines variable stiffness, visual and thermal sensing, and force feedback for sustained grasping.",
+        "width": 1280,
+        "height": 600
+      }
+    ],
+    "createdAt": "2026-12-25T02:46:06.954Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/48-2026-C-RSS-WangRelaxationAwareSensing-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   }
 ]
