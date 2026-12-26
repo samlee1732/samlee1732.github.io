@@ -227,6 +227,8 @@ a { color: inherit; }
 .publication-resources a { color: var(--accent); text-underline-offset: .16em; }
 .publication-details .publication-note { margin-top: .35em; color: var(--muted); font-size: .8em; }
 .publication-media img, .publication-media video { display: block; width: 100%; height: auto; object-fit: contain; }
+.news-entry .publication-media :is(a, picture) { display: block; }
+.news-entry .publication-media img { aspect-ratio: 7 / 5; background: #f5f5f7; }
 /* Hide the narrow capture border in the 1203x602 ActiveSPN2 GIF. */
 .publication-media img[src$="activespn2.gif"],
 .paper-figure img[src$="activespn2.gif"] { clip-path: inset(1.329% .582% .997% .666%); }
@@ -342,7 +344,7 @@ a { color: inherit; }
   .publication-list { padding-left: 1.5em; }
   .publication-list > li { padding-left: .2em; }
   .publication-row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .news-entry > .publication-media { width: 76.5%; }
+  .news-entry > .publication-media { width: min(76.5%, 320px); }
   .publication-placeholder { font-size: 14px; }
   .paper-heading { margin-top: 24px; }
   .paper-figure { padding: 12px; margin-block: 24px; }

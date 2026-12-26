@@ -651,7 +651,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     section = slug.split('/', 1)[0]
     compact = section in {'publications', 'team', 'teaching', 'news'}
     styles_version = {
-        'news': '20261124-news-images',
+        'news': '20261226-news-thumbnails',
         'team': '20261126-team-photo-backgrounds',
         'teaching': '20261124-smartcar-guide',
     }.get(section, '20261124-compact-pages-2' if compact else '20261114-teaching-competitions')
