@@ -651,7 +651,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     section = slug.split('/', 1)[0]
     compact = section in {'publications', 'team', 'teaching', 'news'}
     styles_version = {
-        'news': '20261226-news-thumbnails',
+        'news': '20261227-news-preview',
         'team': '20261126-team-photo-backgrounds',
         'teaching': '20261124-smartcar-guide',
     }.get(section, '20261124-compact-pages-2' if compact else '20261114-teaching-competitions')
@@ -691,6 +691,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         course_assets += (f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
                           f'\n    <script src="{prefix}assets/page-contents.js?v={script_version}" defer></script>')
     lesson_assets = ''
+    if slug == 'news':
+        lesson_assets = f'\n    <script src="{prefix}assets/news-preview.js?v={styles_version}" defer></script>'
     if source == CNC_COMPETITION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/cnc-reader.css?v=20261217-projects">'
                          f'\n    <script src="{prefix}assets/cnc-reader.js?v=20261217-projects" defer></script>')
