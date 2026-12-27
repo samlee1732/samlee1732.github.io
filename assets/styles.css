@@ -229,6 +229,12 @@ a { color: inherit; }
 .publication-media img, .publication-media video { display: block; width: 100%; height: auto; object-fit: contain; }
 .news-entry .publication-media button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .news-entry .publication-media picture { display: block; }
+.news-entry figure.publication-media { margin: 0; }
+.news-entry figcaption {
+  margin-top: 8px; color: var(--muted); font-size: max(13px, .8em); line-height: 1.6;
+  text-align: center; text-wrap: balance;
+}
+.news-page figcaption span { white-space: nowrap; }
 .news-entry .publication-media img { aspect-ratio: 7 / 5; background: #f5f5f7; }
 /* Extend the stationary edges without re-encoding the 3:2 animation. */
 #aic-qualification-2026 .publication-media img { background: url("news/asmagicforce-aic-edges.webp") center / contain no-repeat; }

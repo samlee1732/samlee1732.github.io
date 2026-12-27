@@ -17,11 +17,8 @@
       preview.src = thumbnail.currentSrc || thumbnail.src;
       const figure = document.createElement('figure');
       figure.append(preview);
-      if (thumbnail.dataset.caption) {
-        const caption = document.createElement('figcaption');
-        caption.textContent = thumbnail.dataset.caption;
-        figure.append(caption);
-      }
+      const caption = thumbnail.closest('figure')?.querySelector('figcaption');
+      if (caption) figure.append(caption.cloneNode(true));
       dialog.append(figure);
       dialog.showModal();
 
