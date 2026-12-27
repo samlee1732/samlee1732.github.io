@@ -15,7 +15,14 @@
       const preview = new Image();
       preview.alt = thumbnail.alt;
       preview.src = thumbnail.currentSrc || thumbnail.src;
-      dialog.append(preview);
+      const figure = document.createElement('figure');
+      figure.append(preview);
+      if (thumbnail.dataset.caption) {
+        const caption = document.createElement('figcaption');
+        caption.textContent = thumbnail.dataset.caption;
+        figure.append(caption);
+      }
+      dialog.append(figure);
       dialog.showModal();
 
       // Keep the thumbnail visible until the optional full-size file is ready.
@@ -30,5 +37,5 @@
 
   // Clicking the photo, the backdrop or the close button dismisses the preview.
   dialog.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => dialog.querySelector('img')?.remove());
+  dialog.addEventListener('close', () => dialog.querySelector('figure')?.remove());
 })();
