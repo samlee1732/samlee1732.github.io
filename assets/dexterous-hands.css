@@ -134,6 +134,68 @@
   gap: .25em 1em;
   font-size: .86em;
 }
+.hand-prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4em .8em;
+  margin-top: 1.4em;
+}
+.hand-prices h2 { margin: 0; font-size: 1.04em; }
+.hand-prices p { flex-basis: 100%; margin: 0; color: #686373; font-size: .9em; }
+.hand-price-toggle { display: none; }
+.hand-prices + #hand-history .hand-period:first-child { margin-top: 1.4em; }
+.hand-entry-body .hand-cost {
+  margin-top: .45em;
+  font-size: .91em;
+  line-height: 1.75;
+  font-variant-numeric: tabular-nums;
+}
+.hand-cost span {
+  display: inline-block;
+  margin-inline-end: .25em;
+  padding: 0 .45em;
+  border-radius: 4px;
+  background: #edf4f3;
+  color: #285d56;
+  font-size: .9em;
+  font-weight: 600;
+}
+.hand-cost strong { white-space: nowrap; }
+.hand-cost a { display: inline-block; max-width: 100%; font-size: .95em; }
+
+@supports selector(:has(:checked)) {
+  .hand-price-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    padding: .25em 0;
+    color: var(--accent);
+    font-size: .9em;
+    cursor: pointer;
+  }
+  .hand-price-toggle input { margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .hand-prices:has(:checked) + #hand-history .hand-entry {
+    display: block;
+    margin: 0;
+    padding: .6em 0 .6em .85em;
+  }
+  .hand-prices:has(:checked) + #hand-history .hand-entry + .hand-entry { border-top: 1px solid #eee8ee; }
+  .hand-prices:has(:checked) + #hand-history .hand-entry::before { top: 1.18em; }
+  .hand-prices:has(:checked) + #hand-history :is(.hand-thumbnail, .hand-entry-body p:not(.hand-cost)) { display: none; }
+  .hand-prices:has(:checked) + #hand-history .hand-entry-body {
+    display: grid;
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+    align-items: baseline;
+    gap: .25em 1em;
+  }
+  .hand-prices:has(:checked) + #hand-history h3 { margin: 0; font-size: .96em; }
+  .hand-prices:has(:checked) + #hand-history .hand-cost { margin: 0; }
+  @media (max-width: 720px) {
+    .hand-prices:has(:checked) + #hand-history .hand-entry-body { grid-template-columns: minmax(0, 1fr); }
+  }
+}
 .hand-research h3 {
   margin: 1.2em 0 .4em;
   font-size: 1.03em;
