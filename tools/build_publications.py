@@ -590,6 +590,9 @@ def publication_overview(papers, reviews, patents, projects):
             + groups + '\n      </section>')
 
 
+READING_UPDATE = '<footer class="page-updated" lang="en" hidden>Last updated <time></time></footer>'
+
+
 def reading_overview():
     return f'''      <div class="page-with-contents reading-layout">
         <nav id="reading-contents" class="page-contents" aria-label="Categories" hidden>
@@ -615,12 +618,13 @@ def reading_overview():
           <p id="reading-status" class="reading-empty" role="status" hidden></p>
           <div id="reading-list" hidden></div>
           <noscript><p>Enable JavaScript to view the reading notes.</p></noscript>
+          {READING_UPDATE}
         </section>
       </div>'''
 
 
 def reading_detail():
-    return '''      <div class="reading-detail-layout">
+    return f'''      <div class="reading-detail-layout">
         <nav id="reading-outline" class="page-contents" aria-label="导读目录" lang="zh-CN" hidden>
           <details>
             <summary>导读目录</summary>
@@ -632,6 +636,7 @@ def reading_detail():
           <p id="reading-status" class="reading-empty" role="status" hidden></p>
           <article id="reading-detail" hidden></article>
           <noscript><p>Enable JavaScript to view the reading note.</p></noscript>
+          {READING_UPDATE}
         </section>
       </div>'''
 
@@ -652,19 +657,6 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     is_publications = slug == 'publications'
     section = slug.split('/', 1)[0]
     compact = section in {'publications', 'team', 'teaching', 'news'}
-    styles_version = {
-        'news': '20261227-news-preview-only',
-        'team': '20261126-team-photo-backgrounds',
-        'teaching': '20261124-smartcar-guide',
-    }.get(section, '20261124-compact-pages-2' if compact else '20261114-teaching-competitions')
-    if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
-        styles_version = '20261214-reading-tags'
-    elif slug == 'teaching':
-        styles_version = 'teaching-dexterous-hands'
-    elif slug == f'teaching/{CAR_RACE_SLUG}':
-        styles_version = '20261209-competition-cover-frame'
-    elif slug == f'news/{AIC_RESULTS_SLUG}':
-        styles_version = '20261209-aic-finalist-post'
     header = site_header(homepage, prefix, section + '/')
     back_path, back_label = back or (('teaching/', 'Teaching') if is_course else ('', 'Homepage'))
     source = source or slug
@@ -677,6 +669,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     course_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/course-syllabus.css?v=20261124-robotics-lecture-resources">'
                      if source == 'robotics-applications' else '')
     contents_class = ''
+    if slug not in {READING_ROUTE, READING_DETAIL_ROUTE}:
+        content = content.rstrip() + '\n      ' + update_footer(content, ROOT / slug / 'index.html')
     if slug == READING_DETAIL_ROUTE:
         contents_class = ' reading-detail-main'
         course_assets += f'\n    <link rel="stylesheet" href="{prefix}assets/page-contents.css?v={CONTENTS_VERSION}">'
@@ -694,13 +688,12 @@ def content_page(homepage, content, slug, title, description, source=None, back=
                           f'\n    <script src="{prefix}assets/page-contents.js?v={script_version}" defer></script>')
     lesson_assets = ''
     if slug == 'news':
-        lesson_assets = f'\n    <script src="{prefix}assets/news-preview.js?v={styles_version}" defer></script>'
+        lesson_assets = f'\n    <script src="{prefix}assets/news-preview.js?v=20261227-news-preview-only" defer></script>'
     if source == CNC_COMPETITION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/cnc-reader.css?v=20261217-projects">'
                          f'\n    <script src="{prefix}assets/cnc-reader.js?v=20261217-projects" defer></script>')
     if source == 'dexterous-hands':
-        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands-course.css?v=20261228-curriculum">'
-                         f'\n    <script src="{prefix}assets/course-updated.js?v=20261228" defer></script>')
+        lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands-course.css?v=20261228-curriculum">'
     if source == MOTOR_SELECTION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={MOTOR_PURCHASE_VERSION}">'
                          f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>'
@@ -709,7 +702,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/lecture-notes.css">'
                          f'\n    <script type="module" src="{prefix}assets/lecture-notes.mjs?v={LECTURE_NOTES_VERSION}"></script>')
     if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
-        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261214-reading-tags"></script>'
+        lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261228-page-updates"></script>'
     elif source == VITACLEAP_SOURCE:
         lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/vitacleap-manual.css?v=20261221-verification">'
     return f'''<!doctype html>
@@ -722,8 +715,9 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     <title>{esc(title)} | SenseDex Lab</title>
     <link rel="icon" href="{prefix}assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="{prefix}assets/sensedex-mark-small.png">
-    <link rel="stylesheet" href="{prefix}assets/styles.css?v={styles_version}">{course_assets}{lesson_assets}
+    <link rel="stylesheet" href="{prefix}assets/styles.css?v=20261228-page-updates">{course_assets}{lesson_assets}
     <script src="{prefix}assets/main.js?v={NAV_SCRIPT_VERSION}" defer></script>
+    <script type="module" src="{prefix}assets/page-updated.js?v=20261228"></script>
     <script src="{prefix}assets/visits.js" defer></script>
   </head>
   <body>
@@ -738,17 +732,25 @@ def content_page(homepage, content, slug, title, description, source=None, back=
 '''
 
 
-def with_course_update(content, output):
-    # Preserve the course date across unrelated site builds and template changes.
-    body = content.rstrip()
+def update_footer(body, output):
+    """Keep the original edit day when only navigation or other pages change."""
+    revision = sha256(body.strip().encode('utf-8')).hexdigest()[:16]
     previous = output.read_text(encoding='utf-8') if output.exists() else ''
-    stamp = re.search(r'<footer class="course-updated" lang="en">Last updated <time datetime="(\d{4}-\d{2}-\d{2})"', previous)
-    if stamp and body in previous:
-        day = stamp[1]
-    else:
-        day = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
-    return (f'{body}\n      <footer class="course-updated" lang="en">Last updated '
+    stamp = re.search(rf'data-revision="{revision}">Last updated <time datetime="([0-9-]+)"', previous)
+    day = stamp[1] if stamp else datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+    return (f'<footer class="page-updated" lang="en" data-revision="{revision}">Last updated '
             f'<time datetime="{day}" title="{day}">{day}</time></footer>')
+
+
+def update_handwritten_page(path, page, closing_tag):
+    # Homepage and review are edited in place. Exclude their previous footer from the fingerprint.
+    page = re.sub(r'(?m)^ +<footer class="page-updated" [^\n]+</footer>\n', '', page)
+    before, end, after = page.rpartition(closing_tag)
+    if not end:
+        raise ValueError(f'Missing {closing_tag} in {path}')
+    body = before.split('<main ', 1)[1].split('>', 1)[1]
+    indent = ' ' * (len(end) - len(end.lstrip()) + 2)
+    return before + indent + update_footer(body, path) + '\n' + end + after
 
 
 def load_control_lectures():
@@ -847,7 +849,7 @@ def pdf_section(p):
 '''
 
 
-def paper_document(homepage, title, description, article, layout='paper-page'):
+def paper_document(homepage, paper_id, title, description, article, layout='paper-page'):
     header = site_header(homepage, '../../', 'publications/')
     return f'''<!doctype html>
 <html lang="en">
@@ -859,8 +861,9 @@ def paper_document(homepage, title, description, article, layout='paper-page'):
     <title>{esc(title)} | SenseDex Lab</title>
     <link rel="icon" href="../../assets/sensedex-mark-small.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/sensedex-mark-small.png">
-    <link rel="stylesheet" href="../../assets/styles.css?v=20261120-paper-resources">
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261228-page-updates">
     <script src="../../assets/main.js?v={NAV_SCRIPT_VERSION}" defer></script>
+    <script type="module" src="../../assets/page-updated.js?v=20261228"></script>
     <script src="../../assets/visits.js" defer></script>
   </head>
   <body>
@@ -871,6 +874,7 @@ def paper_document(homepage, title, description, article, layout='paper-page'):
       <article>
 {article}      </article>
       <a class="paper-back paper-back-bottom" href="../">← All publications</a>
+      {update_footer(article, ROOT / 'publications' / paper_id / 'index.html')}
     </main>
   </body>
 </html>
@@ -940,7 +944,7 @@ def review_detail(p, homepage):
           <p>{esc(p['summary'])}</p>
         </section>
 {resource_section(p)}'''
-    return paper_document(homepage, p['title'], p['summary'], article)
+    return paper_document(homepage, p['id'], p['title'], p['summary'], article)
 
 
 def illustrated_detail(p, homepage):
@@ -972,7 +976,7 @@ def illustrated_detail(p, homepage):
           <pre class="bibtex"><code>{esc(bibtex(p))}</code></pre>
         </section>
 {pdf_section(p)}'''
-    return paper_document(homepage, p['marker'], p['summary'], article,
+    return paper_document(homepage, p['id'], p['marker'], p['summary'], article,
                           layout='paper-page illustrated-paper')
 
 
@@ -1008,7 +1012,7 @@ def detail(p, homepage):
           <pre class="bibtex"><code>{esc(bibtex(p))}</code></pre>
         </section>
 {pdf_section(p)}'''
-    return paper_document(homepage, p['marker'], p['summary'], article, layout='paper-page publication-paper')
+    return paper_document(homepage, p['id'], p['marker'], p['summary'], article, layout='paper-page publication-paper')
 
 
 def main():
@@ -1047,7 +1051,13 @@ def main():
         homepage, count=1)
     if count != 1:
         raise ValueError('Expected the publication anchor list on the homepage.')
+    homepage = update_handwritten_page(homepage_path, homepage, '    </main>')
     homepage_path.write_text(homepage)
+    review_path = ROOT / READING_ROUTE / 'dexterous-hands/index.html'
+    review = review_path.read_text(encoding='utf-8')
+    revised = update_handwritten_page(review_path, review, '        </article>')
+    if revised != review:
+        review_path.write_bytes(revised.encode('utf-8'))
     publications_folder = ROOT / 'publications'
     publications_folder.mkdir(exist_ok=True)
     (publications_folder / 'index.html').write_text(content_page(
@@ -1134,8 +1144,6 @@ def main():
         description = f'{title} at Shenzhen Polytechnic University. {summary}'
         teaching_content += '\n' + course_content
         course_page = course_folder / 'index.html'
-        if course_id == 'dexterous-hands':
-            course_content = with_course_update(course_content, course_page)
         course_page.write_text(content_page(homepage, course_content,
             'teaching/' + course_id, title_zh if course_id == 'dexterous-hands' else title, description, source=course_id))
     lecture_template = Template((ROOT / 'data' / f'{CONTROL_LECTURE_TEMPLATE}.html').read_text(encoding='utf-8'))

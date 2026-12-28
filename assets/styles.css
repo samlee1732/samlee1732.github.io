@@ -69,6 +69,8 @@ a { color: inherit; }
 #about a { text-decoration: none; }
 .section-divider { border: 0; border-top: 3px solid var(--line); margin: clamp(31px, 2.27vw, 62px) 0 clamp(31px, 2.27vw, 62px); }
 .closing-divider { margin-bottom: 0; }
+.page-updated { margin-top: 2.6em; color: #686775; font-size: .875rem; line-height: 1.6; }
+.closing-divider + .page-updated { margin-top: 1.2em; }
 .site-footer { padding-block: 8px 30px; color: var(--muted); font-size: 13px; line-height: 1.8; text-align: center; }
 .visit-counter { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 16px; }
 .visit-metric { white-space: nowrap; }

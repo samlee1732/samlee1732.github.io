@@ -1,3 +1,4 @@
+import { showPageUpdate } from './page-updated.js?v=20261228';
 import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-categories';
 
 (() => {
@@ -433,6 +434,10 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     return section;
   }
 
+  function lastEdit(entry) {
+    return Date.parse(entry.updatedAt) || Date.parse(entry.createdAt);
+  }
+
   function renderDetail(entries) {
     const query = new URLSearchParams(location.search);
     const id = query.get('id');
@@ -462,6 +467,7 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
     detail.hidden = false;
     status.hidden = true;
     renderReadingOutline(sections);
+    showPageUpdate(lastEdit(entry));
     const section = sections.find(({ id }) => location.hash === `#${id}`);
     if (section) document.getElementById(section.id).scrollIntoView();
   }
@@ -526,6 +532,7 @@ import { READING_CATEGORIES } from './reading-categories.js?v=20261211-reading-c
       if (detail) renderDetail(entries);
       else {
         const groups = groupEntries(entries);
+        showPageUpdate(Math.max(...entries.map(lastEdit).filter(Number.isFinite)));
         prepareGroupNavigation(groups);
         prepareSort(groups);
         renderEntries(groups);

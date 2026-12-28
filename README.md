@@ -65,6 +65,12 @@ python3 tools/build_publications.py
 
 The script uses the Python standard library. Commit the edited sources, supporting assets, and generated HTML, BibTeX, and search index together. Changes made only to generated pages may be overwritten the next time the script runs.
 
+### Page update dates
+
+The build keeps a fingerprint of each page's content in its footer. An edit changes that page's date in Shenzhen time. Rebuilding unchanged pages preserves their dates. Run the same build after editing the homepage or the hand-written review in `teaching/reading/dexterous-hands/index.html`.
+
+Recent Reads uses each entry's `updatedAt` timestamp, falling back to `createdAt`. The reading manager maintains these fields. When editing a note directly in `data/reading.json`, set `updatedAt` to the edit time in ISO 8601 format and preserve `createdAt` for sorting.
+
 ### Publications and media
 
 - Keep authors in the confirmed order. Store corresponding authors in `corresponding_authors` and equal contributors in `equal_contributors`; these generate `*` and `#` markers without changing BibTeX author names.
