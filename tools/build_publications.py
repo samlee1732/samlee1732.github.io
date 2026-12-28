@@ -667,7 +667,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     header = site_header(homepage, prefix, section + '/')
     back_path, back_label = back or (('teaching/', 'Teaching') if is_course else ('', 'Homepage'))
     source = source or slug
-    language = 'zh-CN' if source == VITACLEAP_SOURCE else 'en'
+    language = 'zh-CN' if source in {VITACLEAP_SOURCE, 'dexterous-hands'} else 'en'
     skip_label = '跳到正文' if language == 'zh-CN' else 'Skip to content'
     source_extension = 'json' if slug in {READING_ROUTE, READING_DETAIL_ROUTE} else 'html'
     source_notice = '' if is_publications else f'      <!-- Page content is maintained in data/{esc(source)}.{source_extension}. -->\n'
@@ -685,7 +685,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
                           f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands.css?v=reading-resources">')
     elif source in CONTENTS_SOURCES:
         contents_class = ' contents-page'
-        chinese_sources = {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, VITACLEAP_SOURCE}
+        chinese_sources = {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, VITACLEAP_SOURCE, 'dexterous-hands'}
         title_in_chinese = source in chinese_sources or slug.startswith(f'{PCB_COURSE_ROUTE}/')
         content = with_page_contents(content, '目录' if title_in_chinese else 'On this page')
         script_version = '20261217-projects' if source == CNC_COMPETITION_SLUG else CONTENTS_VERSION
@@ -697,6 +697,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if source == CNC_COMPETITION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/cnc-reader.css?v=20261217-projects">'
                          f'\n    <script src="{prefix}assets/cnc-reader.js?v=20261217-projects" defer></script>')
+    if source == 'dexterous-hands':
+        lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands-course.css?v=20261228">'
     if source == MOTOR_SELECTION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={MOTOR_PURCHASE_VERSION}">'
                          f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>'
@@ -1109,7 +1111,7 @@ def main():
         course_folder = teaching_folder / course_id
         course_folder.mkdir(exist_ok=True)
         summary = {
-            'dexterous-hands': 'Course materials include an illustrated history of robotic hands and their designs.',
+            'dexterous-hands': '大三灵巧手课程建议大纲，涵盖手指机构、运动学、抓取控制、触觉感知、手内操作与遥操作，附综合项目和实验记录表。',
             'robotics-applications': 'Course introduction, instructor information, teaching schedule, and robot platform resources.',
             'automatic-control': 'Teaching schedule, lecture slides, and an interactive motor selection lesson.',
             'pcb-design': 'PCB mini labs on STM32 sensor acquisition, integrated motor drive and control, and USB expansion for Raspberry Pi.',

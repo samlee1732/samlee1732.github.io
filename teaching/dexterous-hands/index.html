@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" class="compact-page">
+<html lang="zh-CN" class="compact-page">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Dexterous Hands at Shenzhen Polytechnic University. Course materials include an illustrated history of robotic hands and their designs.">
+    <meta name="description" content="Dexterous Hands at Shenzhen Polytechnic University. 大三灵巧手课程建议大纲，涵盖手指机构、运动学、抓取控制、触觉感知、手内操作与遥操作，附综合项目和实验记录表。">
     <meta name="theme-color" content="#92316f">
     <title>Dexterous Hands | SenseDex Lab</title>
     <link rel="icon" href="../../assets/sensedex-mark-small.png" type="image/png">
@@ -11,11 +11,12 @@
     <link rel="stylesheet" href="../../assets/styles.css?v=20261124-smartcar-guide">
     <link rel="stylesheet" href="../../assets/page-contents.css?v=20261211-shared-contents">
     <script src="../../assets/page-contents.js?v=20261211-shared-contents" defer></script>
+    <link rel="stylesheet" href="../../assets/dexterous-hands-course.css?v=20261228">
     <script src="../../assets/main.js?v=20261124-smartcar-guide" defer></script>
     <script src="../../assets/visits.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">跳到正文</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../../" aria-label="SenseDex Lab homepage">
@@ -56,24 +57,127 @@
       <a class="paper-back" href="../../teaching/">← Teaching</a>
       <!-- Page content is maintained in data/dexterous-hands.html. -->
       <div class="page-with-contents">
-        <nav class="page-contents" aria-label="On this page">
+        <nav class="page-contents" aria-label="目录">
           <details open data-page-contents>
-            <summary>On this page</summary>
+            <summary>目录</summary>
             <ul>
-              <li><a href="#dexterous-hands">Course overview</a></li>
-              <li><a href="#course-materials-heading">Course materials</a></li>
+              <li><a href="#dexterous-hands">课程概览</a></li>
+              <li><a href="#course-schedule">课程章节</a><ul><li><a href="#grasp-types">01 抓型与任务</a></li><li><a href="#mechanisms">02 机构与驱动</a></li><li><a href="#kinematics">03 指尖运动学</a></li><li><a href="#joint-control">04 标定与控制</a></li><li><a href="#contact">05 抓取稳定性</a></li><li><a href="#touch">06 触觉与滑移</a></li><li><a href="#in-hand">07 手内操作</a></li><li><a href="#teleoperation">08 遥操作与示教</a></li></ul></li>
+              <li><a href="#course-project">综合项目</a></li>
+              <li><a href="#course-materials-heading">课程资料</a></li>
+              <li><a href="#reference-courses">参考课程</a></li>
             </ul>
           </details>
         </nav>
         <div class="page-contents-body">
-      <section id="dexterous-hands" class="news course-page" aria-labelledby="course-heading" data-contents-label="Course overview" tabindex="-1">
-        <h1 id="course-heading">Dexterous Hands</h1>
-        <p class="course-subtitle" lang="zh-CN">灵巧手</p>
-        <p>Shenzhen Polytechnic University</p>
+      <section id="dexterous-hands" class="news course-page hand-course" aria-labelledby="course-heading" data-contents-label="课程概览" tabindex="-1">
+        <h1 id="course-heading" lang="en">Dexterous Hands</h1>
+        <p class="course-subtitle">灵巧手 <span lang="en">· Shenzhen Polytechnic University</span></p>
+        <p class="course-plan"><strong>大三 · 教学大纲建议稿</strong> 16 周，共 48 学时（理论 16 学时，实践 32 学时）</p>
+        <p>同样重的两个圆柱，为什么粗的能握稳，细的却会滑落？是关节到了限位，指腹仍未贴合，还是接触后的摩擦力不够？本课程从一根手指的建模开始，逐步搭建多指抓取系统，用实验找出原因并验证改进方案。</p>
+        <p><strong>先修基础</strong>　掌握受力分析、三角函数和矩阵运算，能用 Python 读取数据、绘制曲线。无需深度学习基础。</p>
+        <p><strong>实践平台</strong>　用 Python 建模，在仿真中完成抓取和手内操作。可选用 ViTacLEAP 验证关节与触觉信号。<a href="../reading/dexterous-hands/">课前阅读 · 机器人灵巧手发展综述</a></p>
+
+        <section id="course-schedule" class="course-materials" aria-labelledby="course-schedule-heading">
+          <h2 id="course-schedule-heading" data-contents-label="课程章节">课程章节 <span lang="en">Course Outline</span></h2>
+          <ol class="hand-lessons" role="list">
+            <li id="grasp-types" data-contents-label="01 抓型与任务" data-contents-subsection>
+              <div class="lesson-time">第 1 周<span>3 学时</span></div>
+              <div>
+                <h3>第 1 章　人手结构与抓取任务</h3>
+                <p>观察拇指对掌和多指协同，区分两指捏取、三指捏取与包络抓取。比较平行夹爪和多指手各自适合的任务。</p>
+                <p class="lesson-lab"><strong>实践</strong>分别拿起硬币、笔和水瓶，标出承力手指和接触点，画出三张抓型图。</p>
+              </div>
+            </li>
+            <li id="mechanisms" data-contents-label="02 机构与驱动" data-contents-subsection>
+              <div class="lesson-time">第 2–3 周<span>6 学时</span></div>
+              <div>
+                <h3>第 2 章　手指机构与驱动选型</h3>
+                <p>区分关节数、自由度和驱动器数量。比较腱绳与连杆传动，分析欠驱动手指如何适应不同物体的轮廓。</p>
+                <p class="lesson-lab"><strong>实践</strong>设计一根两关节手指。根据指尖目标力和力臂估算关节力矩，画出传动简图，列出驱动器与材料预算。</p>
+              </div>
+            </li>
+            <li id="kinematics" data-contents-label="03 指尖运动学" data-contents-subsection>
+              <div class="lesson-time">第 4–5 周<span>6 学时</span></div>
+              <div>
+                <h3>第 3 章　指尖运动学与拇指对掌</h3>
+                <p>建立平面两连杆模型，从关节角求指尖位置，再从目标接触点反求关节角。用雅可比矩阵解释指尖速度与关节速度的关系。</p>
+                <p class="lesson-lab"><strong>实践</strong>用 Python 绘制拇指和食指的可达区域。改变拇指安装角，比较两指工作空间的重叠范围。</p>
+              </div>
+            </li>
+            <li id="joint-control" data-contents-label="04 标定与控制" data-contents-subsection>
+              <div class="lesson-time">第 6 周<span>3 学时</span></div>
+              <div>
+                <h3>第 4 章　关节标定与位置控制</h3>
+                <p>核对关节编号、零位、转动方向和限位。通过单关节响应曲线理解比例与微分控制对跟踪误差和超调的影响。</p>
+                <p class="lesson-lab"><strong>实践</strong>在仿真中完成张手、预抓和闭合。对比两组控制参数下的目标角与实际角曲线，解释一次超调或跟踪滞后。</p>
+              </div>
+            </li>
+            <li id="contact" data-contents-label="05 抓取稳定性" data-contents-subsection>
+              <div class="lesson-time">第 7–8 周<span>6 学时</span></div>
+              <div>
+                <h3>第 5 章　接触力学与抓取稳定性</h3>
+                <p>从两指对捏的受力平衡推算防滑所需的最小法向力。用摩擦锥判断接触力方向，理解抓稳一个物体与抵抗任意方向扰动的区别。</p>
+                <p class="lesson-lab"><strong>实践</strong>固定圆柱质量和抓取位置，改变指腹摩擦系数，测出开始滑落时的夹持力，与理论值比较。</p>
+              </div>
+            </li>
+            <li id="touch" data-contents-label="06 触觉与滑移" data-contents-subsection>
+              <div class="lesson-time">第 9–10 周<span>6 学时</span></div>
+              <div>
+                <h3>第 6 章　指尖触觉与滑移检测</h3>
+                <p>比较力传感器与视触觉传感器的输出。从指腹形变图像中提取接触区域，对照物体运动区分接触、稳定持握与滑移。</p>
+                <p class="lesson-lab"><strong>实践</strong>用一段触觉序列设定滑移检测阈值，在另一段带标注的序列上统计误报和漏报，标出判断出错的帧。</p>
+              </div>
+            </li>
+            <li id="in-hand" data-contents-label="07 手内操作" data-contents-subsection>
+              <div class="lesson-time">第 11–12 周<span>6 学时</span></div>
+              <div>
+                <h3>第 7 章　多指协同与手内操作</h3>
+                <p>分析滚动、滑动和换指时接触点如何变化。将动作分成预抓、接触、持握、调整与释放，用接触反馈决定何时切换动作。</p>
+                <p class="lesson-lab"><strong>实践</strong>在仿真中固定手腕，用三指将带标线的圆柱绕自身轴线转动 30°。记录转角误差，回放失去接触的时刻。</p>
+              </div>
+            </li>
+            <li id="teleoperation" data-contents-label="08 遥操作与示教" data-contents-subsection>
+              <div class="lesson-time">第 13 周<span>3 学时</span></div>
+              <div>
+                <h3>第 8 章　遥操作、动作映射与示教</h3>
+                <p>将人手关键点映射到机器人手指，处理指长差异和关节限位。区分轨迹回放与根据当前观测预测动作的模仿学习。</p>
+                <p class="lesson-lab"><strong>实践</strong>从关键点序列提取拇指与食指间距，驱动仿真手完成捏取。改变物体直径，解释同一段示教在哪一步失效。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="course-project" class="course-materials" aria-labelledby="course-project-heading">
+          <h2 id="course-project-heading" data-contents-label="综合项目">综合项目 · 同一只手，握稳两种直径的圆柱 <span>第 14–16 周 · 9 学时</span></h2>
+          <p>选择两根直径不同、质量和表面材质相同的圆柱。固定手腕姿态，将圆柱中心相对掌心横向偏移 −4、−2、0、2、4 毫米。在这五个位置上，比较固定关节角闭合与接触反馈控制的抓取效果。</p>
+          <ol class="project-steps">
+            <li><strong>第 14 周　建立基准。</strong>为两根圆柱设置相同的目标关节角，记录各指接触顺序，找出漏抓或滑落的原因。</li>
+            <li><strong>第 15 周　加入反馈。</strong>各指达到接触阈值后分别保持当前位置。先在一种直径上调好参数，再用另一种直径检验。</li>
+            <li><strong>第 16 周　对照与答辩。</strong>固定两套方案的参数，每种方案对每根圆柱在五个位置各测一次，共 20 次。撤去底部支撑后，连续持握 3 秒且未掉落记为成功。</li>
+          </ol>
+          <p><strong>交付成果</strong>　程序、试验记录和演示视频。分别报告四组成功率和峰值接触力，用失败回放或组间对比说明反馈控制在哪些情况下有效。传感器未经标定时，保留原始读数和单位。</p>
+          <p><a href="../../assets/teaching/dexterous-hands/grasp-trials.csv" download>下载抓取对照实验记录表（CSV，20 次试验）</a></p>
+        </section>
+
         <section class="course-materials" aria-labelledby="course-materials-heading">
-          <h2 id="course-materials-heading" data-contents-label="Course materials">Course Information &amp; Materials <span lang="zh-CN">· 课程资料</span></h2>
+          <h2 id="course-materials-heading" data-contents-label="课程资料">课程资料 <span lang="en">Course Materials</span></h2>
           <ul>
-            <li><a href="../reading/dexterous-hands/"><strong>A Brief Review of Robotic Dexterous Hands</strong> <span lang="zh-CN">· 机器人灵巧手发展综述</span></a></li>
+            <li><a href="../reading/dexterous-hands/">机器人灵巧手发展综述</a> · 比较不同手型的机构、驱动方式与自制成本。</li>
+            <li><a href="../reading/vitacleap/#read-only">ViTacLEAP 操作指南</a> · 查看电机状态和指尖摄像头的使用方法，留意手册中的实测标记。</li>
+            <li><a href="../reading/note/?id=gelsight-geometry-and-force-2017">GelSight 阅读笔记</a> · 从指腹形变图像估计接触几何与力。</li>
+            <li><a href="../reading/note/?id=rotateit-corl-2023">RotateIt 阅读笔记</a> · 看视觉与触觉如何配合完成手内旋转。</li>
+          </ul>
+        </section>
+
+        <section id="reference-courses" class="course-materials" aria-labelledby="reference-courses-heading">
+          <h2 id="reference-courses-heading" data-contents-label="参考课程">参考课程 <span lang="en">Related Courses</span></h2>
+          <ul>
+            <li><a href="https://fxqkz.hit.edu.cn/2023/0710/c17626a320415/page.htm">哈尔滨工业大学《机器人学基础》</a> · 第三章的正逆运动学与雅可比矩阵、第六章的关节控制。</li>
+            <li><a href="https://news.bistu.edu.cn/kjxs/7b4386d32c3940ffa13b00355b6f164a.html">北京信息科技大学《专业实习》灵巧手专题</a> · 大三学生用人手关键点实现遥操作与自适应抓取。</li>
+            <li><a lang="en" href="https://me.berkeley.edu/wp-content/uploads/2019/05/ME-179-Augmenting-Human-Dexterity.pdf">UC Berkeley ME 179 · Augmenting Human Dexterity</a> · 人手生物力学、触觉感知与原型实验。</li>
+            <li><a lang="en" href="https://coursecatalog.web.cmu.edu/schools-colleges/schoolofcomputerscience/robotics/robotics.pdf#page=14">CMU 16-848 · Hands: Design and Control for Dexterous Manipulation</a> · 灵巧手的机构设计、感知与抓取控制。</li>
+            <li><a lang="en" href="https://arm.stanford.edu/courses/robotic-dexterity/">Stanford ME 314 · Robotic Dexterity</a> · 抓放、插销入孔和拾取硬币等操作任务的设计。</li>
           </ul>
         </section>
       </section>
