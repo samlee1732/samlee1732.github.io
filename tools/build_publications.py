@@ -699,7 +699,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/cnc-reader.css?v=20261217-projects">'
                          f'\n    <script src="{prefix}assets/cnc-reader.js?v=20261217-projects" defer></script>')
     if source == 'dexterous-hands':
-        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands-course.css?v=20261228-slides">'
+        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands-course.css?v=20261228-curriculum">'
                          f'\n    <script src="{prefix}assets/course-updated.js?v=20261228" defer></script>')
     if source == MOTOR_SELECTION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={MOTOR_PURCHASE_VERSION}">'

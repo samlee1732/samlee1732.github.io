@@ -51,7 +51,31 @@
 .hand-course .lesson-slides a:is(:hover, :focus-visible) { color: var(--accent); text-decoration-color: currentColor; }
 .course-updated { margin-top: 2.6em; font-size: .875em; color: #686775; }
 .hand-course .project-steps { margin-bottom: .8em; }
+.hand-curriculum { width: 100%; margin-top: 1em; border-collapse: collapse; font-size: .94em; }
+.hand-curriculum :is(th, td) {
+  padding: .7em .8em;
+  border-bottom: 1px solid #e8e2eb;
+  text-align: left;
+  vertical-align: top;
+}
+.hand-curriculum th { color: #302c38; font-weight: 600; }
+.hand-curriculum thead { background: #f8f5f8; }
+.hand-curriculum tr > :nth-child(-n+2) { white-space: nowrap; }
+.hand-curriculum td:first-of-type { color: #26655e; }
 @media (max-width: 680px) {
+  .hand-curriculum, .hand-curriculum tbody { display: block; }
+  .hand-curriculum thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hand-curriculum tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .2em .75em;
+    padding: .8em 0;
+    border-top: 1px solid #e8e2eb;
+  }
+  .hand-curriculum :is(th, td) { padding: 0; border: 0; }
+  .hand-curriculum td:first-of-type { font-size: .92em; }
+  .hand-curriculum td:last-child { flex-basis: 100%; }
   .lesson-slides span { display: block; margin-left: 0; }
   .hand-lessons li { grid-template-columns: 1fr; gap: .25em; }
   .hand-lessons .lesson-time span { display: inline; margin-left: .8em; }
