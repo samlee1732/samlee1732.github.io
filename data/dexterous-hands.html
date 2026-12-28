@@ -15,6 +15,10 @@
                 <h3>第 1 章　人手结构与抓取任务</h3>
                 <p>观察拇指对掌和多指协同，区分两指捏取、三指捏取与包络抓取。比较平行夹爪和多指手各自适合的任务。</p>
                 <p class="lesson-lab"><strong>实践</strong>分别拿起硬币、笔和水瓶，标出承力手指和接触点，画出三张抓型图。</p>
+                <p class="lesson-slides">参考课件：
+                  <a href="https://courses.cs.washington.edu/courses/cse478/20wi/site/resources/lec23_grasping.pdf#page=9" target="_blank" rel="noopener noreferrer" title="Intro to Robotic Grasping · PDF 第 9 页">人手抓型分类</a>
+                  <span>华盛顿大学 · 第 9 页</span>
+                </p>
               </div>
             </li>
             <li id="mechanisms" data-contents-label="02 机构与驱动" data-contents-subsection>
@@ -23,6 +27,11 @@
                 <h3>第 2 章　手指机构与驱动选型</h3>
                 <p>区分关节数、自由度和驱动器数量。比较腱绳与连杆传动，分析欠驱动手指如何适应不同物体的轮廓。</p>
                 <p class="lesson-lab"><strong>实践</strong>设计一根两关节手指。根据指尖目标力和力臂估算关节力矩，画出传动简图，列出驱动器与材料预算。</p>
+                <p class="lesson-slides">参考课件：
+                  <a href="https://courses.cs.umbc.edu/undergraduate/479/spring2021/Slides/11-manip2-grasping-479s21.pdf#page=3" target="_blank" rel="noopener noreferrer" title="Gripping, Grasping, and Chaining · PDF 第 3 页">欠驱动抓手</a>，
+                  <a href="https://courses.cs.umbc.edu/undergraduate/479/spring2021/Slides/11-manip2-grasping-479s21.pdf#page=5" target="_blank" rel="noopener noreferrer" title="Gripping, Grasping, and Chaining · PDF 第 5 页">腱绳传动</a>
+                  <span>马里兰大学巴尔的摩县分校 · 第 3、5 页</span>
+                </p>
               </div>
             </li>
             <li id="kinematics" data-contents-label="03 指尖运动学" data-contents-subsection>
@@ -31,6 +40,10 @@
                 <h3>第 3 章　指尖运动学与拇指对掌</h3>
                 <p>建立平面两连杆模型，从关节角求指尖位置，再从目标接触点反求关节角。用雅可比矩阵解释指尖速度与关节速度的关系。</p>
                 <p class="lesson-lab"><strong>实践</strong>用 Python 绘制拇指和食指的可达区域。改变拇指安装角，比较两指工作空间的重叠范围。</p>
+                <p class="lesson-slides">参考课件：
+                  <a href="https://web.eecs.umich.edu/~ocj/courses/autorob/autorob_11_ik_jacobian.pdf#page=26" target="_blank" rel="noopener noreferrer" title="Inverse Kinematics: Manipulator Jacobian · PDF 第 26 页">平面双连杆的雅可比矩阵</a>
+                  <span>密歇根大学 · 第 26 页</span>
+                </p>
               </div>
             </li>
             <li id="joint-control" data-contents-label="04 标定与控制" data-contents-subsection>
@@ -39,6 +52,10 @@
                 <h3>第 4 章　关节标定与位置控制</h3>
                 <p>核对关节编号、零位、转动方向和限位。通过单关节响应曲线理解比例与微分控制对跟踪误差和超调的影响。</p>
                 <p class="lesson-lab"><strong>实践</strong>在仿真中完成张手、预抓和闭合。对比两组控制参数下的目标角与实际角曲线，解释一次超调或跟踪滞后。</p>
+                <p class="lesson-slides">参考课件：
+                  <a href="https://publish.illinois.edu/ece470-intro-robotics/files/2025/04/ECE470RobotControl.pdf#page=23" target="_blank" rel="noopener noreferrer" title="Introduction to Robotics – Basics of Robot Control · PDF 第 23 页">关节位置的 PD 控制</a>
+                  <span>伊利诺伊大学厄巴纳-香槟分校 · 第 23 页</span>
+                </p>
               </div>
             </li>
             <li id="contact" data-contents-label="05 抓取稳定性" data-contents-subsection>
@@ -47,6 +64,10 @@
                 <h3>第 5 章　接触力学与抓取稳定性</h3>
                 <p>从两指对捏的受力平衡推算防滑所需的最小法向力。用摩擦锥判断接触力方向，理解抓稳一个物体与抵抗任意方向扰动的区别。</p>
                 <p class="lesson-lab"><strong>实践</strong>固定圆柱质量和抓取位置，改变指腹摩擦系数，测出开始滑落时的夹持力，与理论值比较。</p>
+                <p class="lesson-slides">参考课件：
+                  <a href="https://pages.github.berkeley.edu/EECS-106/sp22-site/assets/scribe_notes/scribe_lec_9A.pdf#page=5" target="_blank" rel="noopener noreferrer" title="Introduction to Grasping · PDF 第 5 页">力闭合与摩擦锥</a>
+                  <span>加州大学伯克利分校 · 第 5 页</span>
+                </p>
               </div>
             </li>
             <li id="touch" data-contents-label="06 触觉与滑移" data-contents-subsection>
@@ -55,6 +76,10 @@
                 <h3>第 6 章　指尖触觉与滑移检测</h3>
                 <p>比较力传感器与视触觉传感器的输出。从指腹形变图像中提取接触区域，对照物体运动区分接触、稳定持握与滑移。</p>
                 <p class="lesson-lab"><strong>实践</strong>用一段触觉序列设定滑移检测阈值，在另一段带标注的序列上统计误报和漏报，标出判断出错的帧。</p>
+                <p class="lesson-slides">参考课件：
+                  <a href="https://courses.csail.mit.edu/6.141/spring2012/pub/lectures/Lec14-ManipulationI.pdf#page=16" target="_blank" rel="noopener noreferrer" title="Grasping and Manipulation · PDF 第 16 页">指尖滑移检测</a>
+                  <span>麻省理工学院 · 第 16 页</span>
+                </p>
               </div>
             </li>
             <li id="in-hand" data-contents-label="07 手内操作" data-contents-subsection>
@@ -63,6 +88,10 @@
                 <h3>第 7 章　多指协同与手内操作</h3>
                 <p>分析滚动、滑动和换指时接触点如何变化。将动作分成预抓、接触、持握、调整与释放，用接触反馈决定何时切换动作。</p>
                 <p class="lesson-lab"><strong>实践</strong>在仿真中固定手腕，用三指将带标线的圆柱绕自身轴线转动 30°。记录转角误差，回放失去接触的时刻。</p>
+                <p class="lesson-slides">参考课件：
+                  <a href="https://www.cs.cornell.edu/courses/cs4756/2024sp/assets/slides_notes/lec24_slides.pdf#page=7" target="_blank" rel="noopener noreferrer" title="Sim2Real for Reals · PDF 第 7 页">多指手旋转方块</a>
+                  <span>康奈尔大学 · 第 7 页</span>
+                </p>
               </div>
             </li>
             <li id="teleoperation" data-contents-label="08 遥操作与示教" data-contents-subsection>
@@ -71,6 +100,11 @@
                 <h3>第 8 章　遥操作、动作映射与示教</h3>
                 <p>将人手关键点映射到机器人手指，处理指长差异和关节限位。区分轨迹回放与根据当前观测预测动作的模仿学习。</p>
                 <p class="lesson-lab"><strong>实践</strong>从关键点序列提取拇指与食指间距，驱动仿真手完成捏取。改变物体直径，解释同一段示教在哪一步失效。</p>
+                <p class="lesson-slides">参考课件：
+                  <a href="https://hcr.cs.umass.edu/courses/compsci603/lectures/04-robot_imitation_learning.pdf#page=27" target="_blank" rel="noopener noreferrer" title="Robot Learning · PDF 第 27 页">从示教中学习</a>，
+                  <a href="https://hcr.cs.umass.edu/courses/compsci603/lectures/04-robot_imitation_learning.pdf#page=38" target="_blank" rel="noopener noreferrer" title="Robot Learning · PDF 第 38 页">示教方式</a>
+                  <span>马萨诸塞大学阿默斯特分校 · 第 27、38 页</span>
+                </p>
               </div>
             </li>
           </ol>
@@ -86,6 +120,13 @@
           </ol>
           <p><strong>交付成果</strong>　程序、试验记录和演示视频。分别报告四组成功率和峰值接触力，用失败回放或组间对比说明反馈控制在哪些情况下有效。传感器未经标定时，保留原始读数和单位。</p>
           <p><a href="../../assets/teaching/dexterous-hands/grasp-trials.csv" download>下载抓取对照实验记录表（CSV，20 次试验）</a></p>
+          <p class="lesson-slides">参考课件：
+            <a href="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FmgDm8FaqHY46VugMMhSn%2Fuploads%2F3ot9QFx3115XJexUoz4z%2FExam_reference_Module-02-Data-Thinking.pdf?alt=media&amp;token=b7b43249-6f06-420c-9a45-8cab6dd5b8ba" target="_blank" rel="noopener noreferrer" lang="en">Data Thinking</a>，
+            <a href="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FmgDm8FaqHY46VugMMhSn%2Fuploads%2FQQyzd4qcwkXIGNzTuFqI%2FExam_reference_Module-03-Data-Discovery-EDA.pdf?alt=media&amp;token=449385f4-db6c-441e-bd9a-3bcc5bda2846" target="_blank" rel="noopener noreferrer" lang="en">EDA</a>，
+            <a href="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FmgDm8FaqHY46VugMMhSn%2Fuploads%2FBdR5bFEIaJc0QAfgsoRz%2FExam_reference_Module-03-AB-Testing.pdf?alt=media&amp;token=5fa0b3d0-b7c2-4ef3-92b5-9014c9aa5656" target="_blank" rel="noopener noreferrer" lang="en">A/B Testing</a>，
+            <a href="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FmgDm8FaqHY46VugMMhSn%2Fuploads%2FADFafidvAYH8B2cel42h%2FExam_reference_Module-04-Visual-Encoding-Design.pdf?alt=media&amp;token=f18acab2-2fa7-47bc-9e18-218e2ee188c0" target="_blank" rel="noopener noreferrer" lang="en">Visual Encoding Design</a>
+            <span>数据分析与可视化 · 选读</span>
+          </p>
         </section>
 
         <section class="course-materials" aria-labelledby="course-materials-heading">

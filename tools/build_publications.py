@@ -3,6 +3,7 @@
 import html
 import json
 import re
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
@@ -698,7 +699,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/cnc-reader.css?v=20261217-projects">'
                          f'\n    <script src="{prefix}assets/cnc-reader.js?v=20261217-projects" defer></script>')
     if source == 'dexterous-hands':
-        lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands-course.css?v=20261228">'
+        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands-course.css?v=20261228-slides">'
+                         f'\n    <script src="{prefix}assets/course-updated.js?v=20261228" defer></script>')
     if source == MOTOR_SELECTION_SLUG:
         lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/motor-selection.css?v={MOTOR_PURCHASE_VERSION}">'
                          f'\n    <script src="{prefix}assets/motor-selection.js?v={CONTENTS_VERSION}" defer></script>'
@@ -734,6 +736,19 @@ def content_page(homepage, content, slug, title, description, source=None, back=
   </body>
 </html>
 '''
+
+
+def with_course_update(content, output):
+    # Preserve the course date across unrelated site builds and template changes.
+    body = content.rstrip()
+    previous = output.read_text(encoding='utf-8') if output.exists() else ''
+    stamp = re.search(r'<footer class="course-updated" lang="en">Last updated <time datetime="(\d{4}-\d{2}-\d{2})"', previous)
+    if stamp and body in previous:
+        day = stamp[1]
+    else:
+        day = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+    return (f'{body}\n      <footer class="course-updated" lang="en">Last updated '
+            f'<time datetime="{day}" title="{day}">{day}</time></footer>')
 
 
 def load_control_lectures():
@@ -1117,9 +1132,12 @@ def main():
             'pcb-design': 'PCB mini labs on STM32 sensor acquisition, integrated motor drive and control, and USB expansion for Raspberry Pi.',
         }.get(course_id, 'Course details and materials will be added.')
         description = f'{title} at Shenzhen Polytechnic University. {summary}'
-        (course_folder / 'index.html').write_text(content_page(homepage, course_content,
-            'teaching/' + course_id, title_zh if course_id == 'dexterous-hands' else title, description, source=course_id))
         teaching_content += '\n' + course_content
+        course_page = course_folder / 'index.html'
+        if course_id == 'dexterous-hands':
+            course_content = with_course_update(course_content, course_page)
+        course_page.write_text(content_page(homepage, course_content,
+            'teaching/' + course_id, title_zh if course_id == 'dexterous-hands' else title, description, source=course_id))
     lecture_template = Template((ROOT / 'data' / f'{CONTROL_LECTURE_TEMPLATE}.html').read_text(encoding='utf-8'))
     for lecture in control_lectures:
         route = f"{CONTROL_COURSE_ROUTE}/{lecture['slug']}"

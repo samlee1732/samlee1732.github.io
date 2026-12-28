@@ -25,8 +25,34 @@
 .hand-lessons h3 { margin: 0 0 .3em; color: #302c38; font-size: 1.03em; line-height: 1.5; }
 .hand-lessons .lesson-lab { margin-top: .35em; color: #514e59; font-size: .94em; }
 .hand-lessons .lesson-lab strong { margin-right: .65em; color: #26655e; }
+.hand-course .lesson-slides {
+  margin: .55em 0 0 1.3em;
+  display: list-item;
+  list-style-type: disc;
+  color: #46424d;
+  font-size: .94em;
+  line-height: 1.85;
+}
+.hand-course .lesson-slides::marker { color: #686775; }
+.lesson-slides span { display: inline-block; margin-left: .45em; color: #686775; font-size: .91em; }
+.hand-course .lesson-slides a {
+  display: inline-block;
+  color: #333749;
+  text-decoration: underline #738eca;
+  text-underline-offset: .21em;
+}
+.lesson-slides a::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: .12em;
+  color: #6a7d9e;
+  font-size: .9em;
+}
+.hand-course .lesson-slides a:is(:hover, :focus-visible) { color: var(--accent); text-decoration-color: currentColor; }
+.course-updated { margin-top: 2.6em; font-size: .875em; color: #686775; }
 .hand-course .project-steps { margin-bottom: .8em; }
 @media (max-width: 680px) {
+  .lesson-slides span { display: block; margin-left: 0; }
   .hand-lessons li { grid-template-columns: 1fr; gap: .25em; }
   .hand-lessons .lesson-time span { display: inline; margin-left: .8em; }
   .hand-course .course-plan strong { display: block; }
