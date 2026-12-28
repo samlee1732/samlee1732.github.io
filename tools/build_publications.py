@@ -49,7 +49,7 @@ PCB_PRACTICES = {
     ),
 }
 COURSES = {
-    'dexterous-hands': ('Dexterous Hands', '灵巧手'),
+    'dexterous-hands': ('Technology and Applications of Dexterous Robotic Hands', '机器人灵巧手技术及应用'),
     'robotics-applications': ('Robotics and Applications', '机器人学及应用'),
     'automatic-control': ('Principles of Automatic Control', '自动控制原理'),
     'robot-vision': ('Robot Vision', '机器人视觉'),
@@ -1103,7 +1103,7 @@ def main():
         source=CAR_RACE_SLUG, back=(f'teaching/#{CAR_RACE_SLUG}', 'Teaching')))
     teaching_content += '\n' + cnc_content + '\n' + car_race_content
     control_lectures = load_control_lectures()
-    for course_id, (title, _) in COURSES.items():
+    for course_id, (title, title_zh) in COURSES.items():
         course_content = (ROOT / 'data' / (course_id + '.html')).read_text()
         if course_id == 'automatic-control':
             course_content = course_content.replace(
@@ -1111,14 +1111,14 @@ def main():
         course_folder = teaching_folder / course_id
         course_folder.mkdir(exist_ok=True)
         summary = {
-            'dexterous-hands': '大三灵巧手课程建议大纲，涵盖手指机构、运动学、抓取控制、触觉感知、手内操作与遥操作，附综合项目和实验记录表。',
+            'dexterous-hands': f'《{title_zh}》大三课程建议大纲，涵盖手指机构、运动学、抓取控制、触觉感知、手内操作与遥操作，附综合项目和实验记录表。',
             'robotics-applications': 'Course introduction, instructor information, teaching schedule, and robot platform resources.',
             'automatic-control': 'Teaching schedule, lecture slides, and an interactive motor selection lesson.',
             'pcb-design': 'PCB mini labs on STM32 sensor acquisition, integrated motor drive and control, and USB expansion for Raspberry Pi.',
         }.get(course_id, 'Course details and materials will be added.')
         description = f'{title} at Shenzhen Polytechnic University. {summary}'
         (course_folder / 'index.html').write_text(content_page(homepage, course_content,
-            'teaching/' + course_id, title, description, source=course_id))
+            'teaching/' + course_id, title_zh if course_id == 'dexterous-hands' else title, description, source=course_id))
         teaching_content += '\n' + course_content
     lecture_template = Template((ROOT / 'data' / f'{CONTROL_LECTURE_TEMPLATE}.html').read_text(encoding='utf-8'))
     for lecture in control_lectures:

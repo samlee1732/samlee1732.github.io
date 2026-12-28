@@ -39,7 +39,7 @@ Open [http://127.0.0.1:8080](http://127.0.0.1:8080). Use the local server so tha
 | `data/reading.json` | Recent Reads entries under Teaching. The editor assigns a stable `id` for each detail page. Set `venue` and `publicationYear` to append a citation such as `(IROS 2024)` to the title. The `year` field records the reading year. The first image serves as the list cover. The editor can insert images into the note, with the remaining photos available on its detail page. For a URL in `source`, set `sourceLabel` to give the link a custom label. |
 | `data/team.html` | Team members and alumni |
 | `data/teaching.html` | Teaching overview |
-| `data/dexterous-hands.html` | Dexterous Hands course |
+| `data/dexterous-hands.html` | Technology and Applications of Dexterous Robotic Hands · 机器人灵巧手技术及应用 |
 | `data/robotics-applications.html` | Robotics and Applications course |
 | `data/automatic-control.html` | Automatic Control course |
 | `data/motor-selection.html` | Automatic Control lesson on motor selection and joint torque |
