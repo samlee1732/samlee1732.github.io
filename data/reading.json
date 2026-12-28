@@ -1189,5 +1189,28 @@
     ],
     "createdAt": "2026-12-28T05:59:30.818Z",
     "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/51-2026-C-CVPR-BiMotus-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
+  },
+  {
+    "id": "3d-cal-ral-2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "venue": "RA-L",
+    "category": "perception-sensing",
+    "tag": "",
+    "title": "3D Cal: An Open-Source Software Library for Depth Reconstruction on Vision-Based Tactile Sensors",
+    "url": "https://arxiv.org/pdf/2511.03078v3",
+    "source": "https://rohankotanu.github.io/3DCal/",
+    "sourceLabel": "Project Page",
+    "note": "1. 项目想法：\n给视触觉指尖换一块凝胶后，同一颗小球压在中心和边缘，拍到的颜色可能很不一样。怎样让指尖从这些图像里读出物体压进去了多深？3D Cal 让一台桌面 3D 打印机先打印传感器底座，再带着球形探头逐点按压。采到的图像带有位置和深度标签，可用于训练深度重建网络 TouchNet。\n2. 项目需求：\n视触觉传感器用相机记录受压后凝胶表面的明暗和颜色变化。由于照明不均，局部颜色与表面倾斜程度之间的关系也随位置而变。只标定中心几个点，边缘的深度重建就可能不稳定。手工按压难以反复对准同一位置，机械臂自动标定又需要额外的设备和坐标配准。作者关注两个问题。怎样以较低成本获得已知位置和深度的触觉图像？至少要测多少个位置，才能让整个感测表面的重建误差趋于稳定？\n3. 创新点：\n3.1 用同一台打印机完成定位和探压。Ender 3 在打印平台上原位制作底座，传感器装入后，位置就由打印机坐标系确定。在打印头上安装半径 2 mm 的刚性球形探头，把平面坐标 (x, y) 和压入深度 z 写入 CSV。3D Cal 读取文件，通过 G 代码控制三轴运动并采集图像。表 I 中的 180 美元是打印机价格。\n3.2 先估计坡度，再恢复深度。将 RGB 图像和每个像素的 x、y 坐标拼成五通道输入，九层全卷积网络预测表面沿两个方向的梯度。快速泊松求解器再把局部梯度积分成整幅深度图。作者报告 TouchNet 在普通笔记本电脑上单次推理耗时不足 30 ms，可实时生成每秒 30 帧的深度图。\n3.3 按位置划分训练集和验证集。同一位置的多帧图像归在一起，固定留出全部点位的 20% 做验证，再改变参与训练的点位比例。除平均误差外，还比较不同位置的梯度均方误差分布，检查采样稀疏的地方是否更容易出错。\n4. 目前工作/实机 Demo：\n4.1 两款传感器的自动标定（图 2、3）。在间距为 0.5 mm 的网格上，DIGIT 和 GelSight Mini 分别测试 1,221 和 1,209 个位置，每处采集 30 帧，每款约用 2 小时。仅用 1% 的点位训练时重建明显变差。用 5% 时，胶囊形试件看起来已接近 80% 的结果，但不同位置的误差仍有差异。作者建议这两款传感器至少随机采样约 20% 的点位，即约 240 处。\n4.2 未见形状的深度重建（图 4、5，表 II）。用 80% 的点位训练模型，再把半球阵列、胶囊和国际象棋兵三种 10 mm × 10 mm 的试件手动压入凝胶。用二维互相关对齐预测图与 CAD 真值图，再调节真值模型的压入深度，使两图的均方误差最小。原文未报告每个试件的重复试验次数。\n4.3 误差统计区域。按表 II 复算，只看真值深度非零的像素，三种试件的平均绝对误差取算术平均，DIGIT 约为 156 µm，GelSight Mini 约为 205 µm。若计入整个感测表面，两款传感器在三种试件上的平均绝对误差范围分别为 16.274–52.211 µm 和 22.413–48.821 µm。两者在棋子颈部的阴影和底座的垂直面上都容易失准。\n4.4 磁式触觉传感器扩展（图 6）。作者用 ReSkin 采集了 3,000 多条数据，训练模型预测接触位置。法向力和剪切力标定仍是后续工作。本文验证了传感器标定和深度重建，未测试机器人抓取成功率。",
+    "images": [
+      {
+        "path": "assets/reading/2f4f0359f3c5caa75511953d306fc6b9910bf187feb34134207d406aeb8691e0.webp",
+        "alt": "3D Cal, Figure 1 (Kota et al.). An Ender 3 prints the sensor mount and probes the tactile surface. TouchNet estimates gradients from RGB images and pixel coordinates, and a Poisson solver recovers depth.",
+        "width": 1280,
+        "height": 684
+      }
+    ],
+    "createdAt": "2026-12-28T08:51:45.346Z",
+    "pdf_link": "https://github.com/samlee1732/vitacleap-readings-zh/blob/main/52-2026-J-RA-L-Kota3DCal-%E4%B8%AD%E6%96%87%E5%8F%8C%E6%A0%8F.pdf"
   }
 ]
