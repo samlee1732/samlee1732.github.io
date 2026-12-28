@@ -183,8 +183,8 @@
   },
   {
     "title": "Teaching",
-    "text": "Teaching Teaching and student competition mentorship at Shenzhen Polytechnic University. Robotics and Applications 机器人学及应用 Principles of Automatic Control 自动控制原理 Robot Vision 机器人视觉 Machine Learning 机器学习 Mechanical Design 机械设计 PCB Design 印制电路板设计 教学 课程 授课 责任教师",
-    "description": "Teaching Teaching and student competition mentorship at Shenzhen Polytechnic University. Robotics and Applications 机器人学及应用 Principles of Automatic Control 自动控制原理 Robot Vision 机器人视觉 Machine Learning 机器学习 Mechanical Design 机械设计 PCB Design 印制电路板设计",
+    "text": "Teaching Teaching and student competition mentorship at Shenzhen Polytechnic University. Dexterous Hands 灵巧手 Robotics and Applications 机器人学及应用 Principles of Automatic Control 自动控制原理 Robot Vision 机器人视觉 Machine Learning 机器学习 Mechanical Design 机械设计 PCB Design 印制电路板设计 教学 课程 授课 责任教师",
+    "description": "Teaching Teaching and student competition mentorship at Shenzhen Polytechnic University. Dexterous Hands 灵巧手 Robotics and Applications 机器人学及应用 Principles of Automatic Control 自动控制原理 Robot Vision 机器人视觉 Machine Learning 机器学习 Mechanical Design 机械设计 PCB Design 印制电路板设计",
     "url": "teaching/",
     "kind": "Teaching"
   },
@@ -207,6 +207,13 @@
     "text": "PCB Mini Lab · 树莓派多端口 USB 扩展板设计 实践资料待补充。 教学 PCB 印制电路板 实践",
     "description": "PCB Mini Lab · 树莓派多端口 USB 扩展板设计 实践资料待补充。",
     "url": "teaching/pcb-design/raspberry-pi-usb-expansion-board/",
+    "kind": "Teaching"
+  },
+  {
+    "title": "Dexterous Hands · 灵巧手",
+    "text": "Dexterous Hands 灵巧手 Shenzhen Polytechnic University Course Information & Materials · 课程资料 A Brief Review of Robotic Dexterous Hands · 机器人灵巧手发展综述 教学 课程 灵巧手",
+    "description": "Dexterous Hands 灵巧手 Shenzhen Polytechnic University Course Information & Materials · 课程资料 A Brief Review of Robotic Dexterous Hands · 机器人灵巧手发展综述",
+    "url": "teaching/dexterous-hands/",
     "kind": "Teaching"
   },
   {

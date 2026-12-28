@@ -460,12 +460,14 @@ html:has(#news-preview[open]) { overflow: hidden; }
 .teaching-page .course-link-subtitle { margin-top: 7px; color: #e3ecf3; font-size: clamp(.8125rem, .95vw, .875rem); line-height: 1.4; }
 @media (min-width: 801px) {
   .teaching-page .course-list {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: clamp(10px, 1.1vw, 18px);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    column-gap: 1.4%;
     max-width: 1200px;
   }
-  .teaching-page .course-link { padding: clamp(10px, .9vw, 16px) clamp(8px, .7vw, 16px); }
-  .teaching-page .course-link-title { font-size: clamp(.9375rem, 1.12vw, 1.125rem); }
+  .teaching-page .course-list > li { container-type: inline-size; }
+  .teaching-page .course-link { padding: 7% 6.5%; }
+  .teaching-page .course-link-title { font-size: clamp(.75rem, 12.5cqi, 1.125rem); line-height: 1.13; }
+  .teaching-page .course-link-subtitle { margin-top: .32em; font-size: clamp(.75rem, 10.7cqi, .875rem); line-height: 1.2; }
 }
 .course-materials h2 { margin: 0 0 12px; color: #302c38; font-size: clamp(20px, 1.45vw, 28px); line-height: 1.4; }
 .course-page .course-subtitle { margin-bottom: 8px; color: var(--text); }

@@ -49,6 +49,7 @@ PCB_PRACTICES = {
     ),
 }
 COURSES = {
+    'dexterous-hands': ('Dexterous Hands', '灵巧手'),
     'robotics-applications': ('Robotics and Applications', '机器人学及应用'),
     'automatic-control': ('Principles of Automatic Control', '自动控制原理'),
     'robot-vision': ('Robot Vision', '机器人视觉'),
@@ -658,7 +659,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if slug in {READING_ROUTE, READING_DETAIL_ROUTE}:
         styles_version = '20261214-reading-tags'
     elif slug == 'teaching':
-        styles_version = '20261211-teaching-reading-light-gray'
+        styles_version = 'teaching-dexterous-hands'
     elif slug == f'teaching/{CAR_RACE_SLUG}':
         styles_version = '20261209-competition-cover-frame'
     elif slug == f'news/{AIC_RESULTS_SLUG}':
@@ -1108,6 +1109,7 @@ def main():
         course_folder = teaching_folder / course_id
         course_folder.mkdir(exist_ok=True)
         summary = {
+            'dexterous-hands': 'Course materials include an illustrated history of robotic hands and their designs.',
             'robotics-applications': 'Course introduction, instructor information, teaching schedule, and robot platform resources.',
             'automatic-control': 'Teaching schedule, lecture slides, and an interactive motor selection lesson.',
             'pcb-design': 'PCB mini labs on STM32 sensor acquisition, integrated motor drive and control, and USB expansion for Raspberry Pi.',
