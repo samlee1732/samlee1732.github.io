@@ -694,7 +694,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     if slug == 'news':
         lesson_assets = f'\n    <script src="{prefix}assets/news-preview.js?v=20261227-news-preview-only" defer></script>'
     if source == CNC_COMPETITION_SLUG:
-        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/cnc-reader.css?v=20261217-projects">'
+        lesson_assets = (f'\n    <link rel="stylesheet" href="{prefix}assets/cnc-reader.css?v=20261229-downloads">'
                          f'\n    <script src="{prefix}assets/cnc-reader.js?v=20261217-projects" defer></script>')
     if source == 'dexterous-hands':
         lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands-course.css?v=20261228-curriculum">'

@@ -149,6 +149,28 @@
 #p141 .slide:first-child p { margin-bottom: .85cqw; }
 #p141 .slide:first-child .figure { margin-top: 3cqw; }
 
+.cnc-downloads { scroll-margin-top: 44px; }
+.cnc-downloads ul { list-style: none; margin: 0; padding: 0; }
+.cnc-downloads li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6em 1.4em;
+  padding-block: 1em;
+  line-height: 1.55;
+}
+.cnc-downloads li + li { border-top: 1px solid #eee8ee; }
+.cnc-downloads strong { color: #302c38; }
+.cnc-downloads p { margin: .3em 0 0; font-size: .875rem; color: #686775; }
+.cnc-file-actions { display: flex; gap: 1.2em; }
+.cnc-downloads a { color: var(--accent); font-size: .94rem; text-underline-offset: .2em; }
+.cnc-downloads a:hover { text-decoration-thickness: 2px; }
+
+@media (max-width: 520px) {
+  .cnc-downloads li { flex-direction: column; align-items: flex-start; }
+}
+
 .reader-mode {
   display: none; float: right; padding: 3px 8px;
   border: 1px solid #e9dce7; border-radius: 5px; background: #fff; color: var(--accent);
@@ -204,10 +226,9 @@ html:has(#cnc-zoom[open]) { overflow: hidden; }
 
 @page { size: A4; margin: 0; }
 @media print {
-  .site-header, .skip-link, .paper-back, .page-contents, .reader-mode, #cnc-zoom { display: none !important; }
+  .site-header, .skip-link, .paper-back, .page-contents, .reader-mode, #cnc-zoom, .cnc-downloads, .page-updated { display: none !important; }
   .compact-page .container.contents-page { width: 100%; margin: 0; padding: 0; }
   .page-with-contents { display: block; }
   .sheet { aspect-ratio: auto; height: 296.5mm; border: 0; box-shadow: none; break-inside: avoid; print-color-adjust: exact; }
-  .sheet + .sheet { margin-top: 0; }
-  .sheet:not(:last-child) { break-after: page; }
+  .sheet + .sheet { margin-top: 0; break-before: page; }
 }
