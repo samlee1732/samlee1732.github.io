@@ -29,6 +29,9 @@ READING_ROUTE = 'teaching/reading'
 READING_DETAIL_ROUTE = f'{READING_ROUTE}/note'
 VITACLEAP_ROUTE = f'{READING_ROUTE}/vitacleap'
 VITACLEAP_SOURCE = 'vitacleap-manual'
+JOURNAL_GUIDE_SLUG = 'robotics-journal-guide'
+JOURNAL_GUIDE_ROUTE = f'{READING_ROUTE}/{JOURNAL_GUIDE_SLUG}'
+JOURNAL_GUIDE_TITLE = '机器人期刊投稿指南'
 READING_TITLE = 'Recent Reads'
 READING_DESCRIPTION = 'Papers and articles I’ve been thinking about.'
 PCB_COURSE_ROUTE = 'teaching/pcb-design'
@@ -59,7 +62,7 @@ COURSES = {
     'pcb-design': ('PCB Design', '印制电路板设计'),
 }
 CONTENTS_SOURCES = COURSES.keys() | {f'pcb-{lab}' for lab in PCB_PRACTICES} | {
-    MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, AIC_RESULTS_SLUG, VITACLEAP_SOURCE,
+    MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, AIC_RESULTS_SLUG, VITACLEAP_SOURCE, JOURNAL_GUIDE_SLUG,
 }
 CONTENTS_VERSION = '20261211-shared-contents'
 esc = html.escape
@@ -607,6 +610,7 @@ def reading_overview():
           <p class="reading-resource-links">
             <a href="dexterous-hands/" lang="zh-CN">机器人灵巧手发展综述</a>
             <a href="vitacleap/">ViTacLEAP</a>
+            <a href="{JOURNAL_GUIDE_SLUG}/" lang="zh-CN">{JOURNAL_GUIDE_TITLE}</a>
           </p>
           <div id="reading-filter" class="reading-filter" hidden>
             <div id="reading-category-filter" class="reading-category-filter" hidden>
@@ -660,7 +664,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     header = site_header(homepage, prefix, section + '/')
     back_path, back_label = back or (('teaching/', 'Teaching') if is_course else ('', 'Homepage'))
     source = source or slug
-    language = 'zh-CN' if source in {VITACLEAP_SOURCE, 'dexterous-hands'} else 'en'
+    language = 'zh-CN' if source in {VITACLEAP_SOURCE, JOURNAL_GUIDE_SLUG, 'dexterous-hands'} else 'en'
     skip_label = '跳到正文' if language == 'zh-CN' else 'Skip to content'
     source_extension = 'json' if slug in {READING_ROUTE, READING_DETAIL_ROUTE} else 'html'
     source_notice = '' if is_publications else f'      <!-- Page content is maintained in data/{esc(source)}.{source_extension}. -->\n'
@@ -680,7 +684,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
                           f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands.css?v=reading-resources">')
     elif source in CONTENTS_SOURCES:
         contents_class = ' contents-page'
-        chinese_sources = {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, VITACLEAP_SOURCE, 'dexterous-hands'}
+        chinese_sources = {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, VITACLEAP_SOURCE,
+                           JOURNAL_GUIDE_SLUG, 'dexterous-hands'}
         title_in_chinese = source in chinese_sources or slug.startswith(f'{PCB_COURSE_ROUTE}/')
         content = with_page_contents(content, '目录' if title_in_chinese else 'On this page')
         script_version = '20261217-projects' if source == CNC_COMPETITION_SLUG else CONTENTS_VERSION
@@ -705,6 +710,8 @@ def content_page(homepage, content, slug, title, description, source=None, back=
         lesson_assets = f'\n    <script type="module" src="{prefix}assets/reading.js?v=20261228-page-updates"></script>'
     elif source == VITACLEAP_SOURCE:
         lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/vitacleap-manual.css?v=20261221-verification">'
+    elif source == JOURNAL_GUIDE_SLUG:
+        lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/journal-guide.css">'
     return f'''<!doctype html>
 <html lang="{language}"{html_class}>
   <head>
@@ -1111,6 +1118,13 @@ def main():
         homepage, vitacleap_content, VITACLEAP_ROUTE, 'ViTacLEAP · CM5 操作指南',
         'ViTacLEAP 的 CM5 开机验收、运动控制、摄像头检测、力预测与 SSH 操作指南。',
         source=VITACLEAP_SOURCE, back=(READING_ROUTE + '/', READING_TITLE), indexable=False), encoding='utf-8')
+    journal_guide_folder = ROOT / JOURNAL_GUIDE_ROUTE
+    journal_guide_folder.mkdir(exist_ok=True)
+    journal_guide_content = (ROOT / 'data' / f'{JOURNAL_GUIDE_SLUG}.html').read_text(encoding='utf-8')
+    (journal_guide_folder / 'index.html').write_text(content_page(
+        homepage, journal_guide_content, JOURNAL_GUIDE_ROUTE, JOURNAL_GUIDE_TITLE,
+        '按审稿范围比较机器人与自动化相关期刊，核对影响因子、审稿时间和开放获取费用，附官方投稿入口。',
+        source=JOURNAL_GUIDE_SLUG, back=(READING_ROUTE + '/', READING_TITLE), indexable=False), encoding='utf-8')
     cnc_content = (ROOT / 'data' / f'{CNC_COMPETITION_SLUG}.html').read_text()
     cnc_folder = teaching_folder / CNC_COMPETITION_SLUG
     cnc_folder.mkdir(exist_ok=True)
