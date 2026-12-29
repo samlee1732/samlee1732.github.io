@@ -115,7 +115,7 @@
 .journal-col-fit { width: 10.6rem; }
 .journal-col-sources { width: 7.1rem; }
 
-.journal-notes h2 {
+:is(.journal-notes, .journal-conferences) h2 {
   margin: 1.4em 0 .45em;
   color: #302c38;
   font-size: 1.13em;
@@ -126,11 +126,20 @@
   margin: .5em 0;
 }
 
-.journal-metrics th[scope="row"] small {
+.journal-metrics th[scope="row"] small,
+.conference-metrics td small {
   display: block;
   margin-top: .2em;
   color: var(--muted);
   font-weight: 400;
+}
+
+.conference-metrics {
+  margin-block-start: .6rem;
+}
+
+.conference-metrics table {
+  min-width: 56rem;
 }
 
 .journal-scroll-hint { display: none; }

@@ -710,7 +710,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     elif source == VITACLEAP_SOURCE:
         lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/vitacleap-manual.css?v=20261221-verification">'
     elif source == JOURNAL_GUIDE_SLUG:
-        lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/journal-guide.css?v=20261229-comparison">'
+        lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/journal-guide.css?v=20261229-conferences">'
     return f'''<!doctype html>
 <html lang="{language}"{html_class}>
   <head>
@@ -1122,7 +1122,7 @@ def main():
     journal_guide_content = (ROOT / 'data' / f'{JOURNAL_GUIDE_SLUG}.html').read_text(encoding='utf-8')
     (journal_guide_folder / 'index.html').write_text(content_page(
         homepage, journal_guide_content, JOURNAL_GUIDE_ROUTE, JOURNAL_GUIDE_TITLE,
-        '按审稿范围比较机器人与自动化相关期刊，核对影响因子、审稿时间和开放获取费用，附官方投稿入口。',
+        '比较机器人与自动化相关期刊的影响因子、审稿时间和开放获取费用，附 2027 年会议日历和官方投稿入口。',
         source=JOURNAL_GUIDE_SLUG, back=(READING_ROUTE + '/', READING_TITLE), indexable=False), encoding='utf-8')
     cnc_content = (ROOT / 'data' / f'{CNC_COMPETITION_SLUG}.html').read_text()
     cnc_folder = teaching_folder / CNC_COMPETITION_SLUG
