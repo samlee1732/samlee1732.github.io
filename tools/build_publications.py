@@ -62,7 +62,7 @@ COURSES = {
     'pcb-design': ('PCB Design', '印制电路板设计'),
 }
 CONTENTS_SOURCES = COURSES.keys() | {f'pcb-{lab}' for lab in PCB_PRACTICES} | {
-    MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, AIC_RESULTS_SLUG, VITACLEAP_SOURCE, JOURNAL_GUIDE_SLUG,
+    MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, AIC_RESULTS_SLUG, VITACLEAP_SOURCE,
 }
 CONTENTS_VERSION = '20261211-shared-contents'
 esc = html.escape
@@ -684,8 +684,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
                           f'\n    <link rel="stylesheet" href="{prefix}assets/dexterous-hands.css?v=reading-resources">')
     elif source in CONTENTS_SOURCES:
         contents_class = ' contents-page'
-        chinese_sources = {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, VITACLEAP_SOURCE,
-                           JOURNAL_GUIDE_SLUG, 'dexterous-hands'}
+        chinese_sources = {MOTOR_SELECTION_SLUG, CAR_RACE_SLUG, CNC_COMPETITION_SLUG, VITACLEAP_SOURCE, 'dexterous-hands'}
         title_in_chinese = source in chinese_sources or slug.startswith(f'{PCB_COURSE_ROUTE}/')
         content = with_page_contents(content, '目录' if title_in_chinese else 'On this page')
         script_version = '20261217-projects' if source == CNC_COMPETITION_SLUG else CONTENTS_VERSION
@@ -711,7 +710,7 @@ def content_page(homepage, content, slug, title, description, source=None, back=
     elif source == VITACLEAP_SOURCE:
         lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/vitacleap-manual.css?v=20261221-verification">'
     elif source == JOURNAL_GUIDE_SLUG:
-        lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/journal-guide.css">'
+        lesson_assets = f'\n    <link rel="stylesheet" href="{prefix}assets/journal-guide.css?v=20261229-comparison">'
     return f'''<!doctype html>
 <html lang="{language}"{html_class}>
   <head>
